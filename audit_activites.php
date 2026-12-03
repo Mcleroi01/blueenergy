@@ -2,6 +2,7 @@
 // Module Audit — Journal d'activité (connexions + actions sensibles)
 $mnu_title = "Audit — Journal d'activité";
 $page_title = "Audit — Journal d'activité";
+$parambase = "";
 $active = "audit_activites";
 require_once 'vendor/autoload.php';
 require_once 'loader/init.php';
@@ -60,11 +61,26 @@ function cat_badge($cat)
 	}
 }
 
+function statut_badge($st)
+{
+	switch ($st) {
+		case 'OK': return ['success', 'Réussi'];
+		case 'ECHEC': return ['danger', 'Échec'];
+		case 'REFUSE': return ['dark', 'Refusé (droit)'];
+		case 'INDETERMINE': return ['secondary', 'Indéterminé'];
+		default: return ['light', $st];
+	}
+}
+
 $tab = ($_GET['tab'] ?? 'activite') === 'connexions' ? 'connexions' : 'activite';
 $du = $_GET['du'] ?? date('Y-m-d', strtotime('-7 days'));
 $au = $_GET['au'] ?? date('Y-m-d');
 $fcat = $_GET['cat'] ?? '';
 $fuser = trim($_GET['user'] ?? '');
+$fstat = $_GET['statut'] ?? '';
+if (!in_array($fstat, ['', 'OK', 'ECHEC', 'REFUSE', 'INDETERMINE'], true)) {
+	$fstat = '';
+}
 
 $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 $tables_ok = true;
@@ -80,6 +96,10 @@ try {
 			$where .= " AND categorie = ?";
 			$params[] = $fcat;
 		}
+	}
+	if ($fstat !== '') {
+		$where .= " AND statut = ?";
+		$params[] = $fstat;
 	}
 	if ($fuser !== '') {
 		$where .= " AND (nom_utilisateur LIKE ? OR nom_complet LIKE ?)";
@@ -167,6 +187,12 @@ function qs($extra = [])
 									<?php } ?>
 								</select>
 							<?php } ?>
+							<select name="statut" class="form-control form-control-sm" style="max-width:170px">
+								<option value="">Tous statuts</option>
+								<?php foreach (['OK', 'ECHEC', 'REFUSE', 'INDETERMINE'] as $k) { ?>
+									<option value="<?php echo h($k); ?>" <?php echo $fstat === $k ? 'selected' : ''; ?>><?php echo h(statut_badge($k)[1]); ?></option>
+								<?php } ?>
+							</select>
 							<button class="btn btn-sm btn-primary">Afficher</button>
 						</form>
 
@@ -202,6 +228,7 @@ function qs($extra = [])
 											<th class="col-cat">Catégorie</th>
 											<th>Action</th>
 											<th>Cible</th>
+											<th>Statut</th>
 											<th class="col-ip">IP</th>
 										</tr>
 									<?php } ?>
@@ -209,7 +236,7 @@ function qs($extra = [])
 								<tbody>
 									<?php if (!$rows) { ?>
 										<tr>
-											<td colspan="6" class="text-center text-muted">Aucune activité sur la période</td>
+											<td colspan="7" class="text-center text-muted">Aucune activité sur la période</td>
 										</tr>
 									<?php } ?>
 									<?php foreach ($rows as $r) {
@@ -223,13 +250,15 @@ function qs($extra = [])
 												<td class="col-ip"><?php echo h($r['ip']); ?></td>
 												<td><span class="audit-ua" title="<?php echo h($r['user_agent']); ?>"><?php echo h($r['user_agent']); ?></span></td>
 											</tr>
-										<?php } else { ?>
-											<tr>
+										<?php } else {
+											$sb = statut_badge($r['statut']); ?>
+											<tr<?php echo in_array($r['statut'], ['ECHEC', 'REFUSE'], true) ? ' class="table-danger"' : ''; ?>>
 												<td class="col-date"><?php echo h(date('d/m/Y H:i:s', strtotime($r['date_evt']))); ?></td>
 												<td><?php echo h($who); ?></td>
 												<td class="col-cat"><span class="badge badge-<?php echo cat_badge($r['categorie']); ?>"><?php echo h($cat_labels[$r['categorie']] ?? $r['categorie']); ?></span></td>
 												<td class="audit-action"><?php echo h($r['action']); ?></td>
 												<td class="audit-cible"><?php echo h($r['cible']); ?></td>
+												<td><span class="badge badge-<?php echo $sb[0]; ?>"><?php echo h($sb[1]); ?></span></td>
 												<td class="col-ip"><?php echo h($r['ip']); ?></td>
 											</tr>
 									<?php }

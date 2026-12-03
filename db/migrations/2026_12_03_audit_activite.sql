@@ -14,7 +14,7 @@ CREATE TABLE IF NOT EXISTS t_audit_activite (
   categorie          VARCHAR(30)  NOT NULL,          -- CONNEXION, DECONNEXION, ECHEC_CONNEXION, UTILISATEUR, GROUPE, VALIDATION, SUPPRESSION, ASSIGNATION, IMPORT, INSTALLATION, CONTROLE, PARAM, AUTRE
   action             VARCHAR(100) NOT NULL,          -- libellé lisible de l'action
   cible              VARCHAR(255) NULL,              -- identifiant / libellé de l'élément visé
-  statut             VARCHAR(20)  NOT NULL DEFAULT 'OK',   -- OK | ECHEC
+  statut             VARCHAR(20)  NOT NULL DEFAULT 'OK',   -- OK | ECHEC | REFUSE (droit) | INDETERMINE
   ip                 VARCHAR(45)  NULL,
   user_agent         VARCHAR(255) NULL,
   INDEX idx_aa_date (date_evt),

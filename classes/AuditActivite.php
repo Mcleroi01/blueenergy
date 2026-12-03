@@ -61,13 +61,24 @@ class AuditActivite
         'id', 'ref', 'compteur', 'num_compteur',
     ];
 
+    /** Événement en attente, écrit en fin de requête avec son vrai résultat. */
+    private static $enAttente = null;
+    /** Début de la réponse envoyée au navigateur (pour lire error/message). */
+    private static $sortie = '';
+    private static $obNiveau = 0;
+    private const SORTIE_MAX = 16384;
+
     /**
      * Point d'entrée central appelé dans controller.php avant le switch.
      * Journalise uniquement si $view est une action de la liste blanche.
+     *
+     * L'écriture est différée à la fin de la requête : le statut (OK / ECHEC /
+     * REFUSE) est déduit de la réponse réellement produite par l'action
+     * (JSON {"error":..,"message":..}, redirection, erreur fatale).
      */
     public static function capture($db, $utilisateur, string $view, array $req): void
     {
-        if (!isset(self::$actions[$view])) {
+        if (!isset(self::$actions[$view]) || self::$enAttente !== null) {
             return;
         }
         [$categorie, $libelle] = self::$actions[$view];
@@ -78,15 +89,138 @@ class AuditActivite
                 break;
             }
         }
-        self::log($db, [
-            'code_utilisateur' => $utilisateur->code_utilisateur ?? null,
-            'nom_utilisateur'  => $utilisateur->nom_utilisateur ?? null,
-            'nom_complet'      => $utilisateur->nom_complet ?? null,
-            'categorie'        => $categorie,
-            'action'           => $libelle,
-            'cible'            => $cible,
-            'statut'           => 'OK',
-        ]);
+        // Copie immédiate : le contrôleur réutilise $utilisateur (create_user, edit_user…)
+        // et écrase ses propriétés pendant l'action.
+        self::$enAttente = [
+            'db'    => $db,
+            'ligne' => [
+                'code_utilisateur' => $utilisateur->code_utilisateur ?? null,
+                'nom_utilisateur'  => $utilisateur->nom_utilisateur ?? null,
+                'nom_complet'      => $utilisateur->nom_complet ?? null,
+                'categorie'        => $categorie,
+                'action'           => $libelle,
+                'cible'            => $cible,
+            ],
+        ];
+
+        // Tampon transparent : la sortie part normalement, on en garde juste le début.
+        if (ob_start([self::class, 'tampon'])) {
+            self::$obNiveau = ob_get_level();
+        }
+        register_shutdown_function([self::class, 'finaliser']);
+    }
+
+    /** Callback de tampon de sortie : mémorise le début de la réponse, la renvoie intacte. */
+    public static function tampon($buffer, $phase = 0)
+    {
+        if ($phase & PHP_OUTPUT_HANDLER_CLEAN) {
+            // ob_clean()/ob_end_clean() : ce contenu est jeté, il ne fait pas partie de la réponse.
+            self::$sortie = '';
+            return $buffer;
+        }
+        if (strlen(self::$sortie) < self::SORTIE_MAX) {
+            self::$sortie .= substr((string)$buffer, 0, self::SORTIE_MAX - strlen(self::$sortie));
+        }
+        return $buffer;
+    }
+
+    /** Fonction d'arrêt : détermine le résultat réel de l'action puis écrit la ligne. */
+    public static function finaliser(): void
+    {
+        $e = self::$enAttente;
+        self::$enAttente = null;
+        if ($e === null) {
+            return;
+        }
+        try {
+            // Vide notre tampon (et ceux ouverts au-dessus) pour capter toute la sortie.
+            if (self::$obNiveau > 0) {
+                while (ob_get_level() >= self::$obNiveau) {
+                    if (!@ob_end_flush()) {
+                        break;
+                    }
+                }
+            }
+            [$statut, $detail] = self::resultat();
+            if ($statut === null) {
+                return; // aucune action exécutée (simple affichage GET sans données)
+            }
+            $ligne = $e['ligne'];
+            $ligne['statut'] = $statut;
+            if ($detail !== '') {
+                $ligne['action'] = $ligne['action'] . ' — ' . $detail;
+            }
+            self::log($e['db'], $ligne);
+        } catch (\Throwable $ex) {
+            // jamais bloquant
+        }
+    }
+
+    /**
+     * Déduit [statut, détail] de la fin de requête.
+     * statut : OK | ECHEC | REFUSE | INDETERMINE, ou null si rien n'a été fait.
+     */
+    private static function resultat(): array
+    {
+        $err = error_get_last();
+        if ($err && in_array($err['type'], [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR, E_USER_ERROR], true)) {
+            return ['ECHEC', 'erreur serveur'];
+        }
+
+        $sortie = trim(preg_replace('/^\xEF\xBB\xBF/', '', self::$sortie));
+        $json = self::extraireJson($sortie);
+        if (is_array($json)) {
+            $message = isset($json['message']) && is_scalar($json['message']) ? trim(strip_tags((string)$json['message'])) : '';
+            if (array_key_exists('error', $json)) {
+                $e = $json['error'];
+                $enErreur = !($e === 0 || $e === false || $e === null || $e === '0' || $e === '' || $e === 'false');
+                if ($enErreur) {
+                    if (stripos($message, 'Droit non attribu') !== false) {
+                        return ['REFUSE', 'droit non attribué'];
+                    }
+                    return ['ECHEC', $message];
+                }
+                return ['OK', ''];
+            }
+            if (array_key_exists('success', $json)) {
+                return $json['success'] ? ['OK', ''] : ['ECHEC', $message];
+            }
+        }
+
+        $code = http_response_code();
+        if (is_int($code) && $code >= 400) {
+            return ['ECHEC', 'HTTP ' . $code];
+        }
+        foreach (headers_list() as $h) {
+            if (stripos($h, 'Location:') === 0) {
+                return ['OK', '']; // ex. grant_law : redirection après enregistrement
+            }
+        }
+        if ($sortie === '' && empty($_POST) && empty($_FILES)) {
+            return [null, '']; // l'action n'a rien reçu, rien n'a été fait
+        }
+        return ['INDETERMINE', ''];
+    }
+
+    /** Décode la réponse JSON, même précédée d'avertissements/espaces parasites. */
+    private static function extraireJson(string $s)
+    {
+        if ($s === '') {
+            return null;
+        }
+        $j = json_decode($s, true);
+        if (is_array($j)) {
+            return $j;
+        }
+        $deb = strpos($s, '{');
+        $fin = strrpos($s, '}');
+        if ($deb !== false && $fin !== false && $fin > $deb) {
+            $j = json_decode(substr($s, $deb, $fin - $deb + 1), true);
+            if (is_array($j)) {
+                return $j;
+            }
+        }
+        return null;
     }
 
     /** Connexion réussie. */

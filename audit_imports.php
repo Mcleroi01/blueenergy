@@ -2,6 +2,7 @@
 // Module Audit — Journal des imports (assignation en masse)
 $mnu_title = "Audit — Journal des imports";
 $page_title = "Audit — Journal des imports";
+$parambase = "";
 $active = "audit_imports";
 require_once 'vendor/autoload.php';
 require_once 'loader/init.php';
