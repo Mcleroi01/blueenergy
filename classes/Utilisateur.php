@@ -703,6 +703,67 @@ INNER JOIN t_utilisateurs ON t_utilisateurs.id_group = ts_group_user.id_group";
 		return $row['total_rows'];
 	}
 
+	/** Droit « Consulter le journal d'audit » (créé par db/migrations/2026_12_03_droit_audit.sql). */
+	const DROIT_AUDIT = '10_1000';
+
+	/** Cache par requête des droits avec repli (la barre latérale les consulte à chaque page). */
+	private $cacheDroitAudit = null;
+
+	/**
+	 * Vrai si l'utilisateur peut consulter le journal d'audit, c.-à-d. si son groupe
+	 * a le droit DROIT_AUDIT (attribuable dans l'écran des privilèges des groupes).
+	 *
+	 * Transition : tant que la migration du droit n'est pas exécutée (droit absent de
+	 * ts_droits), on garde l'ancien contrôle par nom de groupe d'administration.
+	 * Nécessite readOne() au préalable (id_group renseigné).
+	 */
+	function estAdministration()
+	{
+		return $this->aDroitAvecRepliAdmin(self::DROIT_AUDIT);
+	}
+
+	/** Droit « Récupérer les compteurs disparus » (db/migrations/2026_12_03_compteurs_disparus.sql). */
+	const DROIT_DISPARUS = '10_1010';
+
+	function peutRecupererDisparus()
+	{
+		return $this->aDroitAvecRepliAdmin(self::DROIT_DISPARUS);
+	}
+
+	/**
+	 * Vrai si le groupe de l'utilisateur a le droit $code.
+	 * Transition : tant que le droit n'existe pas encore dans ts_droits (migration
+	 * non exécutée), on accepte les groupes d'administration par leur nom.
+	 * Résultat mis en cache pour la requête (appelé par la barre latérale).
+	 */
+	function aDroitAvecRepliAdmin($code)
+	{
+		if (!is_array($this->cacheDroitAudit)) {
+			$this->cacheDroitAudit = [];
+		}
+		if (isset($this->cacheDroitAudit[$code])) {
+			return $this->cacheDroitAudit[$code];
+		}
+		$ok = false;
+		try {
+			if ($this->HasDroits($code)) {
+				$ok = true;
+			} else {
+				$st = $this->conn->prepare("SELECT COUNT(*) FROM ts_droits WHERE id_module = ?");
+				$st->execute([$code]);
+				if ((int)$st->fetchColumn() === 0) {
+					$st = $this->conn->prepare("SELECT intitule FROM ts_group_user WHERE id_group = ?");
+					$st->execute([$this->id_group]);
+					$g = mb_strtolower(trim((string)$st->fetchColumn()));
+					$ok = in_array($g, ['administrateur', 'administrateur principal'], true);
+				}
+			}
+		} catch (\Throwable $e) {
+			$ok = false;
+		}
+		return $this->cacheDroitAudit[$code] = $ok;
+	}
+
 	function HasDroits($code_droit)
 	{
 
@@ -769,6 +830,9 @@ INNER JOIN t_utilisateurs ON t_utilisateurs.id_group = ts_group_user.id_group";
 	{
 		if (!isset($_SESSION)) {
 			session_start();
+		}
+		if (!empty($_SESSION['uSession'])) {
+			AuditActivite::deconnexion($this->conn, $_SESSION['uSession']);
 		}
 		try {
 			session_destroy();
@@ -853,9 +917,16 @@ INNER JOIN t_utilisateurs ON t_utilisateurs.id_group = ts_group_user.id_group";
 					// session_regenerate_id();
 					$_SESSION['logged_in'] = true;
 					$_SESSION['last_login'] = time();
-					$_SESSION['user_agent'] = $_SERVER['HTTP_USER_AGENT'];
+					$_SESSION['user_agent'] = $_SERVER['HTTP_USER_AGENT'] ?? '';
 					$result["login"] = true;
 					$result["message"] = "Opération effectuée avec succès";
+					AuditActivite::log($this->conn, [
+						'code_utilisateur' => $userRow['code_utilisateur'],
+						'nom_utilisateur'  => $userRow['nom_utilisateur'],
+						'categorie'        => 'CONNEXION',
+						'action'           => 'Connexion',
+						'statut'           => 'OK',
+					]);
 					//return true;
 				} else {
 					//header("Location: login.php?error=100");
@@ -864,6 +935,7 @@ INNER JOIN t_utilisateurs ON t_utilisateurs.id_group = ts_group_user.id_group";
 					$result["login"] = false;
 					$result["error"] = 100;
 					$result["message"] = "Mot de passe ou compte non valide";
+					AuditActivite::echecConnexion($this->conn, (string)$email, 'mot de passe incorrect');
 				}
 			} else {
 				//header("Location: login.php?error=105");
@@ -871,11 +943,13 @@ INNER JOIN t_utilisateurs ON t_utilisateurs.id_group = ts_group_user.id_group";
 				$result["login"] = false;
 				$result["error"] = 105;
 				$result["message"] = "Compte non activé";
+				AuditActivite::echecConnexion($this->conn, (string)$email, 'compte non activé');
 			}
 		} else {
 			$result["login"] = false;
 			$result["error"] = 110;
 			$result["message"] = "Accès non autorisé";
+			AuditActivite::echecConnexion($this->conn, (string)$email, 'utilisateur inconnu');
 			//header("Location: login.php?error=110");
 			//exit;
 		}

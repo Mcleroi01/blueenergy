@@ -49,10 +49,19 @@
                         <li class="nav-item">
                             <a class="nav-link <?php echo $active == "users" ? " active" : ""; ?>" href="users.php<?php echo $is_mobile; ?>"><i class=' fas fa-user nav_icon'></i> <span class="nav_name">Utilisateurs</span></a>
                         </li> <?php }
+                        if ($utilisateur->estAdministration()) { ?>
+                        <li class="nav-item">
+                            <a class="nav-link <?php echo ($active == "audit_activites" || $active == "audit_imports") ? " active" : ""; ?>" href="audit_activites.php<?php echo $is_mobile; ?>"><i class='fas fa-clipboard-check nav_icon'></i> <span class="nav_name">Audit</span></a>
+                        </li> <?php }
 
                             if ($utilisateur->HasDroits("10_480")) { ?>
                         <li class="nav-item">
                             <a class="nav-link <?php echo $active == "lst_assign_control" ? " active" : ""; ?>" href="lst_assign_control.php<?php echo $is_mobile; ?>"><i class='fas fa-calendar-check nav_icon'></i> <span class="nav_name">Assignation pour contrôle</span></a>
+                        </li> <?php }
+
+                            if ($utilisateur->peutRecupererDisparus()) { ?>
+                        <li class="nav-item">
+                            <a class="nav-link <?php echo $active == "compteurs_disparus" ? " active" : ""; ?>" href="compteurs_disparus.php<?php echo $is_mobile; ?>"><i class='fas fa-search nav_icon'></i> <span class="nav_name">Compteurs disparus</span></a>
                         </li> <?php }
 
                             if ($utilisateur->HasDroits("10_500")) { ?>
