@@ -31,6 +31,10 @@ spl_autoload_register(function ($c) use ($root) {
 
 $db = new PDO("mysql:host=$host;port=$port;dbname=$cliDb;charset=utf8", $user, $pass);
 $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_WARNING); // comme classes/Database.php
+// Reproduire le sql_mode d'un serveur (ex. MySQL 8 par défaut) : SIM_SQL_MODE=...
+if (($mode = getenv('SIM_SQL_MODE')) !== false) {
+    $db->exec("SET SESSION sql_mode = " . $db->quote($mode));
+}
 $GLOBALS['db'] = $db;
 
 // ------------------------------------------------------------

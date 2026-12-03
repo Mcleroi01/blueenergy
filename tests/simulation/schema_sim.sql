@@ -100,3 +100,32 @@ CREATE TABLE t_param_liste_compteurs (
   ref_produit_series VARCHAR(50),
   log_type VARCHAR(5)
 );
+
+-- Tables des droits (utilisées par les migrations 2026_12_03_droit_audit / compteurs_disparus)
+CREATE TABLE ts_group_user (
+  id_group VARCHAR(60) PRIMARY KEY,
+  intitule VARCHAR(255),
+  id_service VARCHAR(10)
+);
+CREATE TABLE ts_droits (
+  id_module VARCHAR(255) NOT NULL DEFAULT '2',
+  intutile VARCHAR(255),
+  id_ser VARCHAR(255),
+  is_main VARCHAR(255) DEFAULT '0',
+  DateSyS VARCHAR(22) DEFAULT '',
+  DateLastUpdate VARCHAR(22) DEFAULT '',
+  stateUpdate VARCHAR(1) DEFAULT 'N',
+  souscrit INT DEFAULT 0,
+  order_number INT DEFAULT 0
+) CHARSET=latin1;
+CREATE TABLE ts_assignation_group (
+  id_assign VARCHAR(255) NOT NULL,
+  id_group_ VARCHAR(255),
+  id_droit VARCHAR(255),
+  datesys VARCHAR(22) DEFAULT '',
+  datelastupdate VARCHAR(22) DEFAULT '',
+  stateupdate VARCHAR(1) DEFAULT 'N',
+  n_user_create VARCHAR(255),
+  code_user_create VARCHAR(255)
+) CHARSET=latin1;
+INSERT INTO ts_group_user VALUES ('GRP_ADMIN', 'Administrateur Principal', '3');
