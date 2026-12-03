@@ -3388,6 +3388,7 @@ exit();*/
 				$arr_chef_equipe_control = array();
 				$arr_controleur = array();
 				$arr_cas_fraude = array();
+				$arr_approbation = array();
 				$filtres = explode(',', $_GET['filtre']);
 				foreach ($filtres as $k_ => $v_) {
 					$filter_item = explode('=', $v_);
@@ -3403,6 +3404,12 @@ exit();*/
 						$arr_chef_equipe_control[] = $v_;
 					} else if ($filter_item[0] == 't_log_controle.controleur') {
 						$arr_controleur[] = $v_;
+					} else if ($filter_item[0] == 'TATAPPROVE') {
+						$arr_approbation[] = "(t_log_controle.is_draft_control='0' AND t_log_controle.approbation_control='1')";
+					} else if ($filter_item[0] == 'TATDRAFT') {
+						$arr_approbation[] = "(t_log_controle.is_draft_control='1')";
+					} else if ($filter_item[0] == 'TATNOTAPPROVE') {
+						$arr_approbation[] = "(t_log_controle.is_draft_control='0' AND (t_log_controle.approbation_control IS NULL OR t_log_controle.approbation_control='0'))";
 					}
 				}
 
@@ -3412,13 +3419,26 @@ exit();*/
 					$len_ = count($arr_cas_fraude);
 					$contexte_ctr = 0;
 					foreach ($arr_cas_fraude as $est_item) {
-						//$len_moins = $len_ - 1;
+						//$len_moins = $len_ - TAT
 						if ($contexte_ctr == 0) {
 							$filtre .=  $est_item . "";
 						} else {
 							$filtre .= " Or " . $est_item . "";
 						}
 
+						$contexte_ctr++;
+					}
+					$filtre .= ")";
+				}
+				if (count($arr_approbation) > 0) {
+					$filtre .= " and (";
+					$contexte_ctr = 0;
+					foreach ($arr_approbation as $est_item) {
+						if ($contexte_ctr == 0) {
+							$filtre .=  $est_item . "";
+						} else {
+							$filtre .= " Or " . $est_item . "";
+						}
 						$contexte_ctr++;
 					}
 					$filtre .= ")";
@@ -3655,6 +3675,7 @@ exit();*/
 				$arr_controleur = array();
 				$arr_cas_fraude = array();
 				$arr_sites = [];
+				$arr_approbation = array();
 
 				$filtres = explode(',', $_GET['filtre']);
 				foreach ($filtres as $k_ => $v_) {
@@ -3671,6 +3692,12 @@ exit();*/
 						$arr_chef_equipe_control[] = $v_;
 					} else if ($filter_item[0] == 't_log_controle.controleur') {
 						$arr_controleur[] = $v_;
+					} else if ($filter_item[0] == 'TATAPPROVE') {
+						$arr_approbation[] = "(t_log_controle.is_draft_control='0' AND t_log_controle.approbation_control='1')";
+					} else if ($filter_item[0] == 'TATDRAFT') {
+						$arr_approbation[] = "(t_log_controle.is_draft_control='1')";
+					} else if ($filter_item[0] == 'TATNOTAPPROVE') {
+						$arr_approbation[] = "(t_log_controle.is_draft_control='0' AND (t_log_controle.approbation_control IS NULL OR t_log_controle.approbation_control='0'))";
 					} else if ($filter_item[0] == 't_log_controle.ref_site_controle') {
 						$arr_sites[] = $v_;
 					}
@@ -3698,13 +3725,26 @@ exit();*/
 					$len_ = count($arr_cas_fraude);
 					$contexte_ctr = 0;
 					foreach ($arr_cas_fraude as $est_item) {
-						//$len_moins = $len_ - 1;
+						//$len_moins = $len_ - TAT
 						if ($contexte_ctr == 0) {
 							$filtre .=  $est_item . "";
 						} else {
 							$filtre .= " Or " . $est_item . "";
 						}
 
+						$contexte_ctr++;
+					}
+					$filtre .= ")";
+				}
+				if (count($arr_approbation) > 0) {
+					$filtre .= " and (";
+					$contexte_ctr = 0;
+					foreach ($arr_approbation as $est_item) {
+						if ($contexte_ctr == 0) {
+							$filtre .=  $est_item . "";
+						} else {
+							$filtre .= " Or " . $est_item . "";
+						}
 						$contexte_ctr++;
 					}
 					$filtre .= ")";
@@ -6769,7 +6809,10 @@ DroitsNotGranted();
 			if ($result_array["error"] == 0) {
 				//UPLOAD FAIL
 				//$filename=$result_array["id"].'.jpeg'; 
-				processCaptureControl($_FILES, $item->ref_fiche_controle, $item->photo_compteur);
+				$failedImages = processCaptureControl($_FILES, $item->ref_fiche_controle, $item->photo_compteur);
+				if ($failedImages > 0) {
+					$result_array["message"] = (isset($result_array["message"]) ? $result_array["message"] : "") . " (Attention : " . $failedImages . " image(s) non enregistrée(s), veuillez les reprendre)";
+				}
 			}
 			echo json_encode($result_array);
 		}
@@ -6927,7 +6970,10 @@ DroitsNotGranted();
 							}*/
 
 				//$filename=$result_array["id"].'.jpeg'; 
-				processCaptureControl($_FILES, $item->ref_fiche_controle, $item->photo_compteur);
+				$failedImages = processCaptureControl($_FILES, $item->ref_fiche_controle, $item->photo_compteur);
+				if ($failedImages > 0) {
+					$result_array["message"] = (isset($result_array["message"]) ? $result_array["message"] : "") . " (Attention : " . $failedImages . " image(s) non enregistrée(s), veuillez les reprendre)";
+				}
 			}
 			echo json_encode($result_array);
 		}
@@ -8064,8 +8110,6 @@ function processCaptureInstall($FILES, $id_install)
 
 function processCaptureControl($FILES, $ref_fiche_controle, $photo_compteur)
 {
-
-
 	Utils::F_Exist('pictures');
 	Utils::F_Exist('pictures_temp');
 
@@ -8078,56 +8122,115 @@ function processCaptureControl($FILES, $ref_fiche_controle, $photo_compteur)
 		'photo_sceller_deux' => '_CTL_SC2',
 		'photo_signature_client' => '_CTL_SGN'
 	);
+	// Anciens suffixes encore présents sur le disque
+	$legacySuffixes = array('_CTL_CTR' => array('_ctl'));
+	$maxImages = 4;
+	$failed = 0; // images envoyées mais rejetées / non enregistrées
 
 	foreach ($imageFields as $fieldName => $suffix) {
-		$uploadedCount = 0;
-
+		// 1) Nouveaux fichiers envoyés pour ce champ
+		$newFiles = array();
 		if (isset($FILES[$fieldName]) && is_array($FILES[$fieldName]['name'])) {
-			// Multi-image mode: process each uploaded file
 			$count = count($FILES[$fieldName]['name']);
 			for ($i = 0; $i < $count; $i++) {
 				if (!empty($FILES[$fieldName]['name'][$i]) && $FILES[$fieldName]['error'][$i] === UPLOAD_ERR_OK) {
-					if ($uploadedCount === 0) {
-						$filename = $ref_fiche_controle . $suffix . '.png';
-					} else {
-						$filename = $ref_fiche_controle . $suffix . '_' . ($uploadedCount + 1) . '.png';
-					}
-					$source_image = 'pictures_temp/' . $filename;
-					$image_destination = 'pictures/' . $filename;
-					if (move_uploaded_file($FILES[$fieldName]['tmp_name'][$i], $source_image)) {
-						Utils::compress2($source_image, $image_destination, 50);
-						unlink($source_image);
-					}
-					$uploadedCount++;
+					$newFiles[] = $FILES[$fieldName]['tmp_name'][$i];
+				} elseif ($FILES[$fieldName]['error'][$i] !== UPLOAD_ERR_NO_FILE) {
+					$failed++;
 				}
-		}
+			}
 		} elseif (isset($FILES[$fieldName]) && !is_array($FILES[$fieldName]['name'])) {
-			// Single image mode (backward compatible)
-			$filename = $ref_fiche_controle . $suffix . '.png';
 			if (!empty($FILES[$fieldName]['name']) && $FILES[$fieldName]['error'] === UPLOAD_ERR_OK) {
-				$source_image = 'pictures_temp/' . $filename;
-				$image_destination = 'pictures/' . $filename;
-				if (move_uploaded_file($FILES[$fieldName]['tmp_name'], $source_image)) {
-					Utils::compress2($source_image, $image_destination, 50);
-					unlink($source_image);
-				}
-				$uploadedCount = 1;
+				$newFiles[] = $FILES[$fieldName]['tmp_name'];
+			} elseif ($FILES[$fieldName]['error'] !== UPLOAD_ERR_NO_FILE) {
+				$failed++;
 			}
 		}
 
-		// Clean up old images beyond the uploaded count
-		// e.g. if uploadedCount=2, clean _3, _4. If uploadedCount=0, clean all.
-		for ($j = $uploadedCount; $j < 4; $j++) {
-			if ($j === 0) {
-				$oldFile = 'pictures/' . $ref_fiche_controle . $suffix . '.png';
-			} else {
-				$oldFile = 'pictures/' . $ref_fiche_controle . $suffix . '_' . ($j + 1) . '.png';
+		// Images annoncées par le client mais absentes de $_FILES (ex. max_file_uploads dépassé)
+		if (isset($_POST[$fieldName . '_slots']) && is_array($_POST[$fieldName . '_slots'])) {
+			$expectedNew = count(array_keys($_POST[$fieldName . '_slots'], '__new__', true));
+			$received = isset($FILES[$fieldName]['name']) ? count((array)$FILES[$fieldName]['name']) : 0;
+			if ($expectedNew > $received) {
+				$failed += $expectedNew - $received;
 			}
-			if (file_exists($oldFile)) {
-				unlink($oldFile);
+		}
+
+		// 2) Ordre des slots envoyé par le formulaire web : nom d'une image existante à conserver, ou "__new__"
+		$hasSlotInfo = isset($_POST[$fieldName . '_slots']) && is_array($_POST[$fieldName . '_slots']);
+		$slots = $hasSlotInfo ? $_POST[$fieldName . '_slots'] : array();
+
+		// Sans info de slots (ancien client / mobile) et sans nouveau fichier : ne rien toucher
+		if (!$hasSlotInfo && count($newFiles) === 0) {
+			continue;
+		}
+		// Sans info de slots mais avec nouveaux fichiers : remplacement complet (comportement d'origine)
+		if (!$hasSlotInfo) {
+			$slots = array_fill(0, count($newFiles), '__new__');
+		}
+
+		// Fichiers existants autorisés pour ce champ (évite toute manipulation de chemin)
+		$allowedExisting = array();
+		$allSuffixes = array_merge(array($suffix), isset($legacySuffixes[$suffix]) ? $legacySuffixes[$suffix] : array());
+		foreach ($allSuffixes as $sfx) {
+			for ($n = 1; $n <= $maxImages; $n++) {
+				$name = $ref_fiche_controle . $sfx . ($n === 1 ? '' : '_' . $n) . '.png';
+				if (file_exists('pictures/' . $name) && filesize('pictures/' . $name) > 0) {
+					$allowedExisting[$name] = true;
+				}
+			}
+		}
+
+		// 3) Préparer la liste finale dans pictures_temp (pour pouvoir réordonner sans écraser)
+		$staged = array();
+		$newIdx = 0;
+		$uid = uniqid('', true);
+		foreach ($slots as $slot) {
+			if (count($staged) >= $maxImages) break;
+			$slot = basename((string)$slot);
+			if ($slot === '__new__') {
+				if (!isset($newFiles[$newIdx])) continue;
+				$tmp = 'pictures_temp/' . $ref_fiche_controle . $suffix . '_new_' . $uid . '_' . $newIdx . '.png';
+				$newIdx++;
+				if (move_uploaded_file($newFiles[$newIdx - 1], $tmp)) {
+					$staged[] = array('path' => $tmp, 'compress' => true);
+				} else {
+					$failed++;
+				}
+			} elseif (isset($allowedExisting[$slot])) {
+				$tmp = 'pictures_temp/' . $ref_fiche_controle . $suffix . '_keep_' . $uid . '_' . count($staged) . '.png';
+				if (copy('pictures/' . $slot, $tmp)) {
+					$staged[] = array('path' => $tmp, 'compress' => false);
+				}
+				unset($allowedExisting[$slot]); // éviter les doublons
+			}
+		}
+
+		// 4) Supprimer les anciens fichiers de ce champ (nouveau et ancien suffixe)
+		foreach ($allSuffixes as $sfx) {
+			for ($n = 1; $n <= $maxImages; $n++) {
+				$old = 'pictures/' . $ref_fiche_controle . $sfx . ($n === 1 ? '' : '_' . $n) . '.png';
+				if (file_exists($old)) {
+					unlink($old);
+				}
+			}
+		}
+
+		// 5) Écrire les images finales dans l'ordre : ref_SUFFIX.png, ref_SUFFIX_2.png, ...
+		foreach ($staged as $k => $st) {
+			$dest = 'pictures/' . $ref_fiche_controle . $suffix . ($k === 0 ? '' : '_' . ($k + 1)) . '.png';
+			if ($st['compress']) {
+				Utils::compress2($st['path'], $dest, 50);
+				if (file_exists($st['path'])) unlink($st['path']);
+			} else {
+				rename($st['path'], $dest);
+			}
+			if (!file_exists($dest) || filesize($dest) <= 0) {
+				$failed++;
 			}
 		}
 	}
+	return $failed;
 }
 function getMultiImageHtml($ref, $suffix, $label, $maxImages = 4)
 {
