@@ -67,6 +67,10 @@ class AuditActivite
     private static $sortie = '';
     private static $obNiveau = 0;
     private const SORTIE_MAX = 16384;
+    /** Purge automatique : 1 chance sur N à chaque écriture, par lots bornés. */
+    private const PURGE_FREQUENCE = 500;
+    private const PURGE_LOT = 5000;
+    private const PURGE_LOT_IMPORTS = 200;
 
     /**
      * Point d'entrée central appelé dans controller.php avant le switch.
@@ -287,6 +291,10 @@ class AuditActivite
                 self::cut($_SERVER['REMOTE_ADDR'] ?? null, 45),
                 self::cut($_SERVER['HTTP_USER_AGENT'] ?? null, 255),
             ]);
+            // Purge occasionnelle (≈ 1 écriture sur 500) : garde les journaux à taille stable sans tâche planifiée.
+            if (mt_rand(1, self::PURGE_FREQUENCE) === 1) {
+                self::purger($db);
+            }
         } catch (\Throwable $ex) {
             // Table absente ou autre souci : on ignore, l'action métier continue.
         } finally {
@@ -297,6 +305,73 @@ class AuditActivite
                 }
             }
         }
+    }
+
+    /**
+     * Supprime les entrées plus anciennes que la durée de conservation, par petits lots
+     * pour ne jamais bloquer le serveur (au plus PURGE_LOT lignes d'activité et
+     * PURGE_LOT_IMPORTS imports par appel ; les appels suivants terminent le travail).
+     * Durées réglables par variables d'environnement :
+     *   AUDIT_RETENTION_MOIS (défaut 12)  — journal d'activité
+     *   AUDIT_IMPORT_RETENTION_MOIS (défaut 24) — journal des imports et leurs lignes
+     * Peut aussi être appelée à la main / par une tâche planifiée. Retourne le nombre de lignes supprimées.
+     */
+    public static function purger($db): array
+    {
+        $res = ['activite' => 0, 'imports' => 0, 'lignes_import' => 0];
+        if (!($db instanceof PDO)) {
+            return $res;
+        }
+        $ancienMode = $db->getAttribute(PDO::ATTR_ERRMODE);
+        $verrou = false;
+        try {
+            $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+            // Une seule purge à la fois sur le serveur ; si une autre tourne, on ne fait rien.
+            $verrou = (string)$db->query("SELECT GET_LOCK('audit_purge', 0)")->fetchColumn() === '1';
+            if (!$verrou) {
+                return $res;
+            }
+            $moisAct = self::moisRetention('AUDIT_RETENTION_MOIS', 12);
+            $moisImp = self::moisRetention('AUDIT_IMPORT_RETENTION_MOIS', 24);
+
+            $res['activite'] = $db->exec("DELETE FROM t_audit_activite
+                WHERE date_evt < DATE_SUB(NOW(), INTERVAL $moisAct MONTH) LIMIT " . self::PURGE_LOT);
+
+            $ids = $db->query("SELECT id_import FROM t_audit_import
+                WHERE date_debut < DATE_SUB(NOW(), INTERVAL $moisImp MONTH) LIMIT " . self::PURGE_LOT_IMPORTS)
+                ->fetchAll(PDO::FETCH_COLUMN);
+            if ($ids) {
+                $in = implode(',', array_fill(0, count($ids), '?'));
+                $st = $db->prepare("DELETE FROM t_audit_import_ligne WHERE id_import IN ($in)");
+                $st->execute($ids);
+                $res['lignes_import'] = $st->rowCount();
+                $st = $db->prepare("DELETE FROM t_audit_import WHERE id_import IN ($in)");
+                $st->execute($ids);
+                $res['imports'] = $st->rowCount();
+            }
+        } catch (\Throwable $ex) {
+            // Tables absentes, droits insuffisants… : la purge est facultative.
+        } finally {
+            if ($verrou) {
+                try {
+                    $db->query("SELECT RELEASE_LOCK('audit_purge')");
+                } catch (\Throwable $ignore) {
+                }
+            }
+            try {
+                $db->setAttribute(PDO::ATTR_ERRMODE, $ancienMode);
+            } catch (\Throwable $ignore) {
+            }
+        }
+        return $res;
+    }
+
+    private static function moisRetention(string $var, int $defaut): int
+    {
+        $v = getenv($var);
+        $v = ($v === false || $v === '') ? ($_ENV[$var] ?? $_SERVER[$var] ?? $defaut) : $v;
+        $v = (int)$v;
+        return $v >= 1 ? $v : $defaut;   // jamais 0 : on ne vide pas tout par erreur de configuration
     }
 
     private static function cut($v, int $max): ?string

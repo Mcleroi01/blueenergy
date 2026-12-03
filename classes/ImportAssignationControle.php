@@ -175,7 +175,11 @@ class ImportAssignationControle
             return $this->err(self::WARN_DEJA_ASSIGNE, $msg, $numero, 'warning');
         }
 
-        // Écriture : tout ou rien
+        // Écriture : tout ou rien.
+        // t_param_assignation / t_main_data sont en MyISAM : le rollBack n'annule rien sur ces tables,
+        // donc si la mise à jour du marqueur échoue on supprime explicitement l'assignation créée.
+        $idAssign = null;
+        $insere = false;
         try {
             $this->db->beginTransaction();
             $idAssign = $this->nouvelId();
@@ -191,6 +195,7 @@ class ImportAssignationControle
                 ':id_controleur_quality' => '',
                 ':id_technicien' => $ctl['code_utilisateur'],
             ]);
+            $insere = true;
             $up = $this->db->prepare("UPDATE t_main_data SET deja_assigner = 1 WHERE id_ = :id_");
             $up->execute([':id_' => $fiche['id_']]);
             $this->db->commit();
@@ -198,7 +203,16 @@ class ImportAssignationControle
             if ($this->db->inTransaction()) {
                 $this->db->rollBack();
             }
-            return $this->err(self::ERR_ECRITURE, $this->messageEcriture($e, $ctl), $numero);
+            $message = $this->messageEcriture($e, $ctl);
+            if ($insere) {
+                try {
+                    $this->db->prepare("DELETE FROM t_param_assignation WHERE id_assign = ?")->execute([$idAssign]);
+                } catch (\Throwable $e2) {
+                    $message .= " (ATTENTION : l'assignation $idAssign a été créée alors que l'import a échoué : "
+                        . "la vérifier ou l'annuler dans la liste des assignations)";
+                }
+            }
+            return $this->err(self::ERR_ECRITURE, $message, $numero);
         }
 
         return [

@@ -30,6 +30,9 @@ class CompteursDisparus
     const S_IGNORE = 'IGNORE';
     const S_RESOLU = 'RESOLU';
 
+    /** Nom du verrou MySQL (GET_LOCK) qui empêche deux analyses simultanées. */
+    const VERROU_ANALYSE = 'compteurs_disparus_analyse';
+
     /** Raisons => [libellé court, explication, corrigeable par simple réassignation] */
     const RAISONS = [
         'CONTROLEUR'     => ['Aucun contrôleur valide', "Le contrôleur de l'assignation n'existe plus (ou n'a jamais été renseigné) : personne ne la voit sur le terrain.", true],
@@ -297,6 +300,21 @@ class CompteursDisparus
     public function analyser(): array
     {
         return $this->avecExceptions(function () {
+            // Verrou serveur : une seule analyse à la fois (les lectures sur les tables MyISAM sont lourdes).
+            $verrou = $this->q("SELECT GET_LOCK('" . self::VERROU_ANALYSE . "', 0)")->fetchColumn();
+            if ((string)$verrou !== '1') {
+                throw new \RuntimeException("Une analyse est déjà en cours (lancée par un autre utilisateur). Réessayez dans quelques minutes.");
+            }
+            try {
+                return $this->analyserSansVerrou();
+            } finally {
+                $this->db->query("SELECT RELEASE_LOCK('" . self::VERROU_ANALYSE . "')");
+            }
+        });
+    }
+
+    private function analyserSansVerrou(): array
+    {
             $t0 = microtime(true);
             $detectes = $this->detecterInvisibles() + $this->detecterNonEnregistres();
 
@@ -377,7 +395,6 @@ class CompteursDisparus
             $r = ['detectes' => count($detectes), 'nouveaux' => $nouveaux, 'resolus' => $resolus, 'rouverts' => $rouverts, 'duree_ms' => $duree];
             $this->audit('Analyse des compteurs disparus', "détectés={$r['detectes']} nouveaux=$nouveaux résolus=$resolus");
             return $r;
-        });
     }
 
     public function derniereAnalyse(): ?array
@@ -612,9 +629,25 @@ class CompteursDisparus
                     continue;
                 }
 
+                // t_param_assignation et t_main_data sont en MyISAM : le rollBack ne les annule pas.
+                // Chaque écriture sur ces tables enregistre ici son « annulation » explicite.
+                $annulations = [];
                 try {
                     $this->db->beginTransaction();
                     if ($c['type_cas'] === self::T_INVISIBLE) {
+                        $avant = $this->db->prepare("SELECT id_technicien, id_chef_operation, id_organe, n_user_update, date_update
+                            FROM t_param_assignation WHERE id_assign = ?");
+                        $avant->execute([$c['id_assign']]);
+                        $av = $avant->fetch(PDO::FETCH_ASSOC);
+                        if (!$av) {
+                            throw new \RuntimeException("L'assignation n'existe plus");
+                        }
+                        $annulations[] = function () use ($av, $c) {
+                            $this->db->prepare("UPDATE t_param_assignation SET id_technicien = ?, id_chef_operation = ?, id_organe = ?,
+                                    n_user_update = ?, date_update = ? WHERE id_assign = ?")
+                                ->execute([$av['id_technicien'], $av['id_chef_operation'], $av['id_organe'],
+                                    $av['n_user_update'], $av['date_update'], $c['id_assign']]);
+                        };
                         $u = $this->db->prepare("UPDATE t_param_assignation SET id_technicien = :t, id_chef_operation = :ch,
                                 id_organe = :o, n_user_update = :u, date_update = NOW()
                             WHERE id_assign = :id AND COALESCE(annule, 0) = 0 AND COALESCE(is_valid, 1) = 1");
@@ -645,6 +678,10 @@ class CompteursDisparus
                                 ':id_chef' => $ctl['chef_equipe_id'],
                                 ':id_technicien' => $ctl['code_utilisateur'],
                             ]);
+                        $annulations[] = function () use ($idAssign) {
+                            $this->db->prepare("DELETE FROM t_param_assignation WHERE id_assign = ?")->execute([$idAssign]);
+                        };
+                        $annulations[] = $this->annulationDejaAssigner((string)$c['id_fiche']);
                         $this->db->prepare("UPDATE t_main_data SET deja_assigner = 1 WHERE id_ = ?")->execute([$c['id_fiche']]);
                         $detail = "Nouvelle assignation créée pour « $nomCtl »";
                     }
@@ -658,7 +695,8 @@ class CompteursDisparus
                     if ($this->db->inTransaction()) {
                         $this->db->rollBack();
                     }
-                    $out['refus'][] = ['compteur' => $num, 'message' => $e instanceof \RuntimeException ? $e->getMessage() : "Échec d'enregistrement : " . $e->getMessage()];
+                    $out['refus'][] = ['compteur' => $num, 'message' => ($e instanceof \RuntimeException ? $e->getMessage() : "Échec d'enregistrement : " . $e->getMessage())
+                        . $this->compenser($annulations, "réassignation compteur=$num")];
                 }
             }
             return $out;
@@ -681,9 +719,21 @@ class CompteursDisparus
                     $out['refus'][] = ['compteur' => $num, 'message' => 'Déjà traité'];
                     continue;
                 }
+                $annulations = [];   // écritures MyISAM à défaire explicitement en cas d'échec
                 try {
                     $this->db->beginTransaction();
                     if ($c['type_cas'] === self::T_INVISIBLE) {
+                        $avant = $this->db->prepare("SELECT annule, motif_annule, n_user_annule, n_user_update, date_update
+                            FROM t_param_assignation WHERE id_assign = ?");
+                        $avant->execute([$c['id_assign']]);
+                        if ($av = $avant->fetch(PDO::FETCH_ASSOC)) {
+                            $annulations[] = function () use ($av, $c) {
+                                $this->db->prepare("UPDATE t_param_assignation SET annule = ?, motif_annule = ?, n_user_annule = ?,
+                                        n_user_update = ?, date_update = ? WHERE id_assign = ?")
+                                    ->execute([$av['annule'], $av['motif_annule'], $av['n_user_annule'],
+                                        $av['n_user_update'], $av['date_update'], $c['id_assign']]);
+                            };
+                        }
                         $this->db->prepare("UPDATE t_param_assignation SET annule = 1, motif_annule = :m, n_user_annule = :u,
                                 n_user_update = :u2, date_update = NOW()
                             WHERE id_assign = :id AND COALESCE(annule, 0) = 0")
@@ -695,6 +745,7 @@ class CompteursDisparus
                         $v = $this->db->prepare("SELECT 1 FROM t_param_assignation WHERE id_fiche_identif = ? AND COALESCE(annule, 0) = 0 AND COALESCE(is_valid, 1) = 1 LIMIT 1");
                         $v->execute([$c['id_fiche']]);
                         if (!$v->fetchColumn()) {
+                            $annulations[] = $this->annulationDejaAssigner((string)$c['id_fiche']);
                             $this->db->prepare("UPDATE t_main_data SET deja_assigner = 0 WHERE id_ = ?")->execute([$c['id_fiche']]);
                         }
                     }
@@ -709,11 +760,46 @@ class CompteursDisparus
                     if ($this->db->inTransaction()) {
                         $this->db->rollBack();
                     }
-                    $out['refus'][] = ['compteur' => $num, 'message' => "Échec : " . $e->getMessage()];
+                    $out['refus'][] = ['compteur' => $num, 'message' => "Échec : " . $e->getMessage()
+                        . $this->compenser($annulations, "libération compteur=$num")];
                 }
             }
             return $out;
         });
+    }
+
+    /** Prépare la remise de t_main_data.deja_assigner à sa valeur actuelle (lue maintenant). */
+    private function annulationDejaAssigner(string $idFiche): callable
+    {
+        $st = $this->db->prepare("SELECT deja_assigner FROM t_main_data WHERE id_ = ?");
+        $st->execute([$idFiche]);
+        $ancien = $st->fetchColumn();
+        return function () use ($idFiche, $ancien) {
+            if ($ancien !== false) {
+                $this->db->prepare("UPDATE t_main_data SET deja_assigner = ? WHERE id_ = ?")->execute([$ancien, $idFiche]);
+            }
+        };
+    }
+
+    /**
+     * Défait, dans l'ordre inverse, les écritures MyISAM déjà faites (le rollBack ne les couvre pas).
+     * Retourne un complément de message si une annulation elle-même échoue (rare ; journalisé).
+     */
+    private function compenser(array $annulations, string $contexte): string
+    {
+        $echecs = [];
+        foreach (array_reverse($annulations) as $annuler) {
+            try {
+                $annuler();
+            } catch (\Throwable $e) {
+                $echecs[] = $e->getMessage();
+            }
+        }
+        if (!$echecs) {
+            return '';
+        }
+        $this->audit('Compteur disparu : annulation incomplète', "$contexte — " . implode(' | ', $echecs), 'ECHEC');
+        return ' (ATTENTION : retour arrière incomplet, relancer une analyse pour contrôler ce compteur)';
     }
 
     public function ignorer(array $ids, string $motif): array
@@ -794,7 +880,7 @@ class CompteursDisparus
         return $id;
     }
 
-    private function audit(string $action, string $cible): void
+    private function audit(string $action, string $cible, string $statut = 'OK'): void
     {
         if (class_exists('AuditActivite')) {
             AuditActivite::log($this->db, [
@@ -804,7 +890,7 @@ class CompteursDisparus
                 'categorie' => 'ASSIGNATION',
                 'action' => $action,
                 'cible' => $cible,
-                'statut' => 'OK',
+                'statut' => $statut,
             ]);
         }
     }
