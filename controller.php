@@ -179,6 +179,10 @@ session_start();*/
 // }else			
 // {
 
+// Journal d'activité — journalise les actions sensibles (liste blanche dans la classe).
+// Défensif : n'interrompt jamais le traitement si la table d'audit est absente.
+AuditActivite::capture($db, $utilisateur, $view, $_REQUEST);
+
 switch ($view) {
 	case "reconnect":
 		if (isset($_POST['username']) && isset($_POST['password'])) {
@@ -3119,15 +3123,19 @@ exit();*/
 			// 1) Statuts d'installation (table paramétrique, ~5 lignes)
 			$batch_statuts = [];
 			$batch_statuts_q = $db->query("SELECT code, libelle FROM t_param_statut_installation");
-			while ($sr = $batch_statuts_q->fetch(PDO::FETCH_ASSOC)) {
-				$batch_statuts[$sr['code']] = $sr['libelle'];
+			if ($batch_statuts_q !== false) {
+				while ($sr = $batch_statuts_q->fetch(PDO::FETCH_ASSOC)) {
+					$batch_statuts[$sr['code']] = $sr['libelle'];
+				}
 			}
 
 			// 2) Motifs en cours (table paramétrique)
 			$batch_motifs = [];
 			$batch_motifs_q = $db->query("SELECT code, libelle FROM t_param_motif_en_cours");
-			while ($mr = $batch_motifs_q->fetch(PDO::FETCH_ASSOC)) {
-				$batch_motifs[$mr['code']] = $mr['libelle'];
+			if ($batch_motifs_q !== false) {
+				while ($mr = $batch_motifs_q->fetch(PDO::FETCH_ASSOC)) {
+					$batch_motifs[$mr['code']] = $mr['libelle'];
+				}
 			}
 
 			// 3) Installateurs supplémentaires (1 seule requête au lieu de N)
