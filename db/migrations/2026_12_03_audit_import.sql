@@ -18,7 +18,7 @@ CREATE TABLE IF NOT EXISTS t_audit_import (
   statut             VARCHAR(255) NOT NULL DEFAULT 'EN_COURS',
   INDEX idx_ai_date (date_debut),
   INDEX idx_ai_user (n_user_create)
-) ENGINE=InnoDB;  -- jeu de caractères = celui de la base (comme les autres tables)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;  -- utf8mb4 explicite : ne dépend pas du jeu de caractères de la base
 
 CREATE TABLE IF NOT EXISTS t_audit_import_ligne (
   id                 BIGINT       NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -35,4 +35,4 @@ CREATE TABLE IF NOT EXISTS t_audit_import_ligne (
   INDEX idx_ail_import (id_import),
   INDEX idx_ail_code (code_resultat),
   INDEX idx_ail_compteur (compteur_normalise)
-) ENGINE=InnoDB;  -- jeu de caractères = celui de la base (comme les autres tables)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;  -- utf8mb4 explicite : ne dépend pas du jeu de caractères de la base

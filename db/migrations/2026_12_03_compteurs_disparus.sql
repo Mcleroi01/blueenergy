@@ -34,7 +34,7 @@ CREATE TABLE IF NOT EXISTS t_compteur_disparu (
   INDEX idx_cd_type (type_cas),
   INDEX idx_cd_site (site_fiche),
   INDEX idx_cd_compteur (compteur)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;  -- utf8mb4 explicite : les textes contiennent « » — ≠
 
 -- 2) Historique des analyses
 CREATE TABLE IF NOT EXISTS t_compteur_disparu_analyse (
@@ -48,7 +48,7 @@ CREATE TABLE IF NOT EXISTS t_compteur_disparu_analyse (
   nb_rouverts     INT          NOT NULL DEFAULT 0,
   duree_ms        INT          NOT NULL DEFAULT 0,
   INDEX idx_cda_date (date_analyse)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;  -- utf8mb4 explicite : les textes contiennent « » — ≠
 
 -- 3) Droit d'accès 10_1010 « Récupérer les compteurs disparus »
 --    (rubrique des assignations pour contrôle), donné aux groupes d'administration.

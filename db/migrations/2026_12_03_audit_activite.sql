@@ -21,4 +21,4 @@ CREATE TABLE IF NOT EXISTS t_audit_activite (
   INDEX idx_aa_user (code_utilisateur),
   INDEX idx_aa_cat (categorie),
   INDEX idx_aa_stat (statut)
-) ENGINE=InnoDB;  -- jeu de caractères = celui de la base (comme les autres tables)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;  -- utf8mb4 explicite : ne dépend pas du jeu de caractères de la base
