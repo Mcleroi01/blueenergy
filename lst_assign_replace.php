@@ -37,6 +37,9 @@ $type_usage = new Param_TypeUsage($db);
 $marquecompteur = new MarqueCompteur($db);
 
 $adress_item = new  AdresseEntity($db);
+$communeEntity = new AdresseEntity($db);
+$site = new Site($db);
+$province = new AdresseEntity($db);
 if ($utilisateur->is_logged_in() == false) {
     $utilisateur->redirect('login.php');
 }
@@ -96,14 +99,121 @@ $collapsed = "";
 } else {*/
 $collapse = "collapse";
 $collapsed = "collapsed";
+$records_per_page = 30;
 
-if ($search_term == '') {
-    $stmt = $Abonne->readAll($from_record_num, $records_per_page, $utilisateur);
-    $total_rows = $Abonne->countAll($utilisateur);
+$filtre = '';
+
+$filtre_raw = isset($_GET['filtre-search']) ? $_GET['filtre-search'] : [];
+if (!is_array($filtre_raw)) $filtre_raw = [$filtre_raw];
+if (count($filtre_raw) > 0) {
+    $statut_assign_ = array();
+    $e_commune = array();
+    $param_cvs = array();
+    $arr_installateur = array();
+    $chef_equipe_ident_ = array();
+    $organisme_ = array();
+    $arr_sites = array();
+
+    $filtres = $filtre_raw;
+
+    foreach ($filtres as $k_ => $v_) {
+        $filter_item = explode('=', $v_);
+
+        if ($filter_item[0] == 't_param_assignation.statut_') {
+            $statut_assign_[] = $v_;
+        } else if ($filter_item[0] == 'e_commune.code') {
+            $e_commune[] = $v_;
+        } else if ($filter_item[0] == 't_main_data.cvs_id') {
+            $param_cvs[] = $v_;
+        } else if ($filter_item[0] == 't_log_installation.installateur') {
+            $arr_installateur[] = $v_;
+        } else if ($filter_item[0] == 't_chef_equipe.code_utilisateur') {
+            $chef_equipe_ident_[] = $v_;
+        } else if ($filter_item[0] == 't_param_assignation.id_organe') {
+            $organisme_[] = $v_;
+        } else if ($filter_item[0] == 't_main_data.ref_site_identif') {
+            $arr_sites[] = $v_;
+        }
+    }
+
+    if (count($organisme_) > 0) {
+        $filtre .= " and (";
+        $contexte_ctr = 0;
+        foreach ($organisme_ as $est_item) {
+            $filtre .= ($contexte_ctr == 0) ? $est_item : " or " . $est_item;
+            $contexte_ctr++;
+        }
+        $filtre .= ")";
+    }
+    if (count($statut_assign_) > 0) {
+        $filtre .= " and (";
+        $contexte_ctr = 0;
+        foreach ($statut_assign_ as $est_item) {
+            $filtre .= ($contexte_ctr == 0) ? $est_item : " or " . $est_item;
+            $contexte_ctr++;
+        }
+        $filtre .= ")";
+    }
+    if (count($chef_equipe_ident_) > 0) {
+        $filtre .= " and (";
+        $contexte_ctr = 0;
+        foreach ($chef_equipe_ident_ as $est_item) {
+            $filtre .= ($contexte_ctr == 0) ? $est_item : " or " . $est_item;
+            $contexte_ctr++;
+        }
+        $filtre .= ")";
+    }
+    if (count($arr_installateur) > 0) {
+        $filtre .= " and (";
+        $contexte_ctr = 0;
+        foreach ($arr_installateur as $est_item) {
+            $filtre .= ($contexte_ctr == 0) ? $est_item : " or " . $est_item;
+            $contexte_ctr++;
+        }
+        $filtre .= ")";
+    }
+    if (count($e_commune) > 0) {
+        $filtre .= " and (";
+        $contexte_ctr = 0;
+        foreach ($e_commune as $est_item) {
+            $filtre .= ($contexte_ctr == 0) ? $est_item : " or " . $est_item;
+            $contexte_ctr++;
+        }
+        $filtre .= ")";
+    }
+    if (count($arr_sites) > 0) {
+        $filtre .= " and (";
+        $contexte_ctr = 0;
+        foreach ($arr_sites as $est_item) {
+            $filtre .= ($contexte_ctr == 0) ? $est_item : " or " . $est_item;
+            $contexte_ctr++;
+        }
+        $filtre .= ")";
+    }
+    if (count($param_cvs) > 0) {
+        $filtre .= " and (";
+        $contexte_ctr = 0;
+        foreach ($param_cvs as $est_item) {
+            $filtre .= ($contexte_ctr == 0) ? $est_item : " or " . $est_item;
+            $contexte_ctr++;
+        }
+        $filtre .= ")";
+    }
+}
+$du = isset($_GET['Du']) ? Utils::ClientToDbDateFormat($_GET['Du']) : "";
+$au = isset($_GET['Au']) ? Utils::ClientToDbDateFormat($_GET['Au']) : "";
+
+if ($search_term == '' and $du == "" and $au == "") {
+    $stmt = $Abonne->readAll($from_record_num, $records_per_page, $utilisateur, $filtre);
+    $total_rows = $Abonne->countAll($utilisateur, $filtre);
+} else if ($search_term and $du == "" and $au == "") {
+    $page_url .= "s={$search_term}&";
+    $stmt = $Abonne->searchWithoutDate($search_term, $from_record_num, $records_per_page, $utilisateur, $filtre);
+    $total_rows = $Abonne->countAll_BySearchWithoutDate($search_term, $utilisateur, $filtre);
 } else {
     $page_url .= "s={$search_term}&";
-    $stmt = $Abonne->search($search_term, $from_record_num, $records_per_page, $utilisateur);
-    $total_rows = $Abonne->countAll_BySearch(null, null, $search_term, $utilisateur);
+    $stmt = $Abonne->search($du, $au, $search_term, $from_record_num, $records_per_page, $utilisateur, $filtre);
+    $total_rows = $Abonne->countAll_BySearch($du, $au, $search_term, $utilisateur, $filtre);
 }
 $search_value = isset($search_term) ? "value='{$search_term}'" : "";
 //}
@@ -741,6 +851,10 @@ $search_value = isset($search_term) ? "value='{$search_term}'" : "";
                     });
                 });
 
+                $('#filtre-search').select2({
+                    placeholder: "Filtre Statut, Organisme, CVS, Chef équipe, ....",
+                    multiple: true
+                });
 
 
 
