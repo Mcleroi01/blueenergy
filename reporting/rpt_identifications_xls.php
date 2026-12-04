@@ -39,14 +39,31 @@ $du = isset($_POST['Du']) ? Utils::ClientToDbDateFormat($_POST['Du']) : "";
 $au = isset($_POST['Au']) ? Utils::ClientToDbDateFormat($_POST['Au']) : "";
 $du_ = isset($_POST['Du']) ? ($_POST['Du']) : "";
 $au_ = isset($_POST['Au']) ? ($_POST['Au']) : "";
-$utilisateur->is_logged_in();
+// Le rapport contient des données personnelles (noms, téléphones, GPS) : connexion et droit obligatoires.
+if (!$utilisateur->is_logged_in()) {
+    http_response_code(403);
+    exit('Session expirée : reconnectez-vous puis relancez l\'extraction.');
+}
 $utilisateur->readOne();
+if (!$utilisateur->HasDroits("10_350")) {
+    http_response_code(403);
+    exit('Droit non attribué pour ce rapport.');
+}
+if (!is_array($site) || $du === "" || $au === "") {
+    exit('Choisissez un site et une période.');
+}
 
 try {
+    // Sites que l'utilisateur a le droit de voir : on ignore tout autre code envoyé dans le formulaire.
+    $sites_autorises = $cls_report->GetAll_AccessibleUSerSite($utilisateur->code_utilisateur);
+    if (!empty($utilisateur->site_id)) {
+        $sites_autorises[] = $utilisateur->site_id;
+    }
+    $sites_autorises = array_values(array_unique(array_map('strval', $sites_autorises)));
     if (in_array($MULTI_ACCESS_SITE_CODE, $site)) {
-        $liste_site = $cls_report->GetAll_AccessibleUSerSite($utilisateur->code_utilisateur);
+        $liste_site = $sites_autorises;
     } else {
-        $liste_site = $site;
+        $liste_site = array_values(array_unique(array_intersect(array_map('strval', $site), $sites_autorises)));
     }
 
     // Helper functions
@@ -102,9 +119,37 @@ try {
         ]);
     }
 
+    // ============= FILTRE COMMUN : SITE(S) + PÉRIODE =============
+    // Toutes les feuilles (statistiques et liste) portent sur les mêmes identifications :
+    // fiches non annulées, finalisées (pas brouillon), du/des site(s) choisi(s),
+    // identifiées entre « Du » et « Au » inclus.
+    if (!is_array($liste_site)) {
+        $liste_site = array();
+    }
+    $liste_site = array_values(array_filter(array_map('strval', $liste_site), 'strlen'));
+    $filtre_params = array(':f_du' => $du . ' 00:00:00', ':f_au' => $au . ' 23:59:59');
+    $marques_site = array();
+    foreach ($liste_site as $i => $code_site) {
+        $marques_site[] = ':f_site' . $i;
+        $filtre_params[':f_site' . $i] = $code_site;
+    }
+    $filtre_sql = "t_main_data.annule = 0 AND COALESCE(t_main_data.is_draft, 0) = 0"
+        . " AND t_main_data.date_identification >= :f_du AND t_main_data.date_identification <= :f_au"
+        . " AND t_main_data.ref_site_identif IN (" . ($marques_site ? implode(',', $marques_site) : "NULL") . ")";
+
+    // Exécute une requête de statistiques avec le filtre commun
+    function executerFiltre($db, $sql, $params, $extra = array()) {
+        $st = $db->prepare($sql);
+        foreach ($params + $extra as $k => $v) {
+            $st->bindValue($k, $v);
+        }
+        $st->execute();
+        return $st;
+    }
+
     // ============= RÉCUPÉRATION DES DONNÉES =============
 
-    // 1. Données globales - Sans filtre sur date_fin_identification
+    // 1. Données globales (site(s) + période choisis)
     $query_global = "SELECT 
         COUNT(*) as total_clients,
         COUNT(CASE WHEN num_compteur_actuel IS NOT NULL AND num_compteur_actuel != '' THEN 1 END) as total_compteurs,
@@ -116,14 +161,13 @@ try {
         COUNT(CASE WHEN num_scelle_cpteur_un_install IS NULL OR num_scelle_cpteur_un_install = '' THEN 1 END) as sans_scelle,
         COUNT(CASE WHEN num_scelle_cpteur_un_install IS NOT NULL AND num_scelle_cpteur_un_install != '' THEN 1 END) as avec_scelle,
         COUNT(CASE WHEN marque_compteur_rpl IS NOT NULL AND marque_compteur_rpl != '' THEN 1 END) as avec_marque,
-        COUNT(CASE WHEN (marque_compteur_rpl IS NULL OR marque_compteur_rpl = '') AND (marque_compteur_mecanique IS NULL OR marque_compteur_mecanique = '') THEN 1 END) as sans_marque,
+        COUNT(CASE WHEN (marque_compteur_rpl IS NULL OR marque_compteur_rpl = '') AND (marque_cpteur_mecanique IS NULL OR marque_cpteur_mecanique = '') THEN 1 END) as sans_marque,
         COUNT(CASE WHEN date_fin_identification IS NOT NULL THEN 1 END) as avec_date_identification,
         COUNT(CASE WHEN date_fin_identification IS NULL THEN 1 END) as sans_date_identification
     FROM t_main_data 
-    WHERE annule = 0";
+    WHERE $filtre_sql";
 
-    $stmt = $db->prepare($query_global);
-    $stmt->execute();
+    $stmt = executerFiltre($db, $query_global, $filtre_params);
     $global_data = $stmt->fetch(PDO::FETCH_ASSOC);
     
     // Si pas de données, on met des valeurs par défaut
@@ -163,12 +207,10 @@ try {
                 COUNT(CASE WHEN num_scelle_cpteur_un_install IS NULL OR num_scelle_cpteur_un_install = '' THEN 1 END) as sans_scelle,
                 COUNT(CASE WHEN num_compteur_actuel IS NULL OR num_compteur_actuel = '' THEN 1 END) as sans_numero
             FROM t_main_data 
-            WHERE annule = 0 
+            WHERE $filtre_sql
             AND cvs_id = :cvs_id";
             
-            $stmt_cvs = $db->prepare($query_cvs);
-            $stmt_cvs->bindValue(":cvs_id", $cvs_item["code"]);
-            $stmt_cvs->execute();
+            $stmt_cvs = executerFiltre($db, $query_cvs, $filtre_params, array(':cvs_id' => $cvs_item["code"]));
             $cvs_data[$cvs_item["libelle"]] = $stmt_cvs->fetch(PDO::FETCH_ASSOC);
         }
     }
@@ -180,12 +222,11 @@ try {
         COUNT(CASE WHEN t_main_data.est_installer = 1 THEN 1 END) as installes
     FROM t_main_data
     INNER JOIN t_param_organisme ON t_main_data.id_equipe_identification = t_param_organisme.ref_organisme
-    WHERE t_main_data.annule = 0
+    WHERE $filtre_sql
     GROUP BY t_main_data.id_equipe_identification
     ORDER BY total_identifications DESC";
 
-    $stmt_equipe = $db->prepare($query_equipe);
-    $stmt_equipe->execute();
+    $stmt_equipe = executerFiltre($db, $query_equipe, $filtre_params);
     $equipe_data = $stmt_equipe->fetchAll(PDO::FETCH_ASSOC);
 
     // 4. Données par identificateur
@@ -194,13 +235,12 @@ try {
         COUNT(t_main_data.id_) as total_identifications
     FROM t_main_data
     INNER JOIN t_utilisateurs ON t_main_data.identificateur = t_utilisateurs.code_utilisateur
-    WHERE t_main_data.annule = 0
+    WHERE $filtre_sql
     GROUP BY t_main_data.identificateur
     ORDER BY total_identifications DESC
     LIMIT 10";
 
-    $stmt_identificateur = $db->prepare($query_identificateur);
-    $stmt_identificateur->execute();
+    $stmt_identificateur = executerFiltre($db, $query_identificateur, $filtre_params);
     $identificateur_data = $stmt_identificateur->fetchAll(PDO::FETCH_ASSOC);
 
     // 5. Données par type client
@@ -208,12 +248,11 @@ try {
         type_client,
         COUNT(*) as total
     FROM t_main_data
-    WHERE annule = 0 
+    WHERE $filtre_sql
     AND type_client IS NOT NULL
     GROUP BY type_client";
 
-    $stmt_type_client = $db->prepare($query_type_client);
-    $stmt_type_client->execute();
+    $stmt_type_client = executerFiltre($db, $query_type_client, $filtre_params);
     $type_client_data = $stmt_type_client->fetchAll(PDO::FETCH_ASSOC);
 
     // 6. Données par marque
@@ -221,15 +260,14 @@ try {
         marque_compteur_rpl as marque,
         COUNT(*) as total
     FROM t_main_data
-    WHERE annule = 0 
+    WHERE $filtre_sql
     AND marque_compteur_rpl IS NOT NULL
     AND marque_compteur_rpl != ''
     GROUP BY marque_compteur_rpl
     ORDER BY total DESC
     LIMIT 10";
 
-    $stmt_marque = $db->prepare($query_marque);
-    $stmt_marque->execute();
+    $stmt_marque = executerFiltre($db, $query_marque, $filtre_params);
     $marque_data = $stmt_marque->fetchAll(PDO::FETCH_ASSOC);
 
     // 7. Données par état de compteur
@@ -237,12 +275,11 @@ try {
         etat_compteur as etat,
         COUNT(*) as total
     FROM t_main_data
-    WHERE annule = 0 
+    WHERE $filtre_sql
     AND etat_compteur IS NOT NULL
     GROUP BY etat_compteur";
 
-    $stmt_etat = $db->prepare($query_etat);
-    $stmt_etat->execute();
+    $stmt_etat = executerFiltre($db, $query_etat, $filtre_params);
     $etat_data = $stmt_etat->fetchAll(PDO::FETCH_ASSOC);
 
     // 8. Données par site
@@ -252,12 +289,49 @@ try {
         COUNT(CASE WHEN t_main_data.num_compteur_actuel IS NOT NULL AND t_main_data.num_compteur_actuel != '' THEN 1 END) as compteurs
     FROM t_main_data
     INNER JOIN t_param_site_production ON t_main_data.ref_site_identif = t_param_site_production.code_site
-    WHERE t_main_data.annule = 0
+    WHERE $filtre_sql
     GROUP BY t_main_data.ref_site_identif";
 
-    $stmt_site = $db->prepare($query_site);
-    $stmt_site->execute();
+    $stmt_site = executerFiltre($db, $query_site, $filtre_params);
     $site_data = $stmt_site->fetchAll(PDO::FETCH_ASSOC);
+
+    // 9. Liste détaillée des identifications (une ligne par fiche)
+    // Plafond : au-delà, le fichier dépasserait ~650 Mo de mémoire serveur et plusieurs minutes de calcul.
+    $LISTE_MAX = 40000;
+    $nb_liste = (int)($global_data['total_clients'] ?? 0);   // même filtre que la liste
+    $liste_trop_grande = $nb_liste > $LISTE_MAX;
+    @set_time_limit(0);
+    @ini_set('memory_limit', '2048M');
+    $query_liste = "SELECT
+        t_main_data.id_, t_main_data.date_identification, t_main_data.ref_site_identif, t_main_data.cvs_id,
+        t_main_data.p_a, t_main_data.num_compteur_actuel, t_main_data.tarif_identif, t_main_data.type_client,
+        t_main_data.est_installer, t_main_data.identificateur, t_main_data.id_equipe_identification,
+        t_main_data.gps_latitude, t_main_data.gps_longitude, t_main_data.reference_appartement,
+        adr.commune_id, adr.quartier_id, adr.avenue, adr.numero, adr.gps_lat AS adr_lat, adr.gps_long AS adr_long,
+        cli.nom, cli.postnom, cli.prenom, cli.phone_number, cli.num_piece_identity
+    FROM t_main_data
+    LEFT JOIN t_log_adresses adr ON adr.id = t_main_data.adresse_id
+    LEFT JOIN t_param_identite cli ON cli.id = t_main_data.client_id
+    WHERE $filtre_sql
+    ORDER BY t_main_data.date_identification, t_main_data.id_";
+    $stmt_liste = $liste_trop_grande ? null : executerFiltre($db, $query_liste, $filtre_params);
+
+    // Libellés chargés une fois (évite une requête par ligne et les jointures latin1/utf8)
+    function chargerLibelles($db, $sql) {
+        $map = array();
+        $st = $db->query($sql);
+        if ($st) {
+            foreach ($st->fetchAll(PDO::FETCH_NUM) as $r) {
+                $map[(string)$r[0]] = (string)$r[1];
+            }
+        }
+        return $map;
+    }
+    $lib_entite = chargerLibelles($db, "SELECT code, libelle FROM t_param_adresse_entity");
+    $lib_cvs = chargerLibelles($db, "SELECT code, libelle FROM t_param_cvs");
+    $lib_site = chargerLibelles($db, "SELECT code_site, intitule_site FROM t_param_site_production");
+    $lib_user = chargerLibelles($db, "SELECT code_utilisateur, COALESCE(NULLIF(nom_complet, ''), nom_utilisateur) FROM t_utilisateurs");
+    $lib_equipe = chargerLibelles($db, "SELECT ref_organisme, denomination FROM t_param_organisme");
 
     // ============= CRÉATION DU TABLEAU DE BORD =============
     $objPHPExcel = new Spreadsheet();
@@ -380,7 +454,129 @@ try {
     $newsheet->getColumnDimension('D')->setAutoSize(true);
     $newsheet->getColumnDimension('E')->setAutoSize(true);
 
-    // ==================== FEUILLE 2 : SYNTHESE ====================
+    // ==================== FEUILLE 2 : LISTE DES IDENTIFICATIONS ====================
+    // Une ligne par identification : client, adresse complète, coordonnées GPS (avec lien carte),
+    // compteur, identificateur et équipe — sur le modèle des rapports d'installation et de contrôle.
+    $sheetListe = $objPHPExcel->createSheet();
+    $sheetListe->setTitle("LISTE IDENTIFICATIONS");
+    $type_client_lib = array('0' => 'Résidentiel', '1' => 'Commercial', '2' => 'Industriel', '3' => 'Administration', '4' => 'Autre');
+    $entetes_liste = array(
+        "N°", "Date identification", "Site", "CVS", "Commune", "Quartier", "Avenue", "N° parcelle",
+        "Nom", "Postnom", "Prénom", "Téléphone", "N° pièce d'identité", "Type client", "Tarif", "PA (POC)",
+        "N° compteur", "Installé", "Latitude", "Longitude", "Voir sur la carte", "Identificateur", "Equipe d'identification",
+        "Réf. appartement", "Réf. fiche"
+    );
+    $derniere_col = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex(count($entetes_liste));
+    $col_carte = 'U';   // colonne « Voir sur la carte »
+
+    $sheetListe->mergeCells('A1:' . $derniere_col . '1');
+    $sheetListe->setCellValue('A1', 'LISTE DES IDENTIFICATIONS');
+    cellStyle($sheetListe, 'A1', 14);
+    cellColor($sheetListe, 'A1:' . $derniere_col . '1', '4472C4');
+    $sheetListe->getStyle('A1')->getFont()->getColor()->setARGB('FFFFFFFF');
+    $noms_sites = array();
+    foreach ($liste_site as $code_site) {
+        $noms_sites[] = $lib_site[$code_site] ?? $code_site;
+    }
+    $sheetListe->setCellValue('A2', 'Période : du ' . $du_ . ' au ' . $au_ . '   —   Site(s) : ' . implode(', ', $noms_sites));
+    cellStyle($sheetListe, 'A2', 11);
+
+    $ligne_entete = 4;
+    $sheetListe->fromArray($entetes_liste, null, 'A' . $ligne_entete);
+    $plage_entete = 'A' . $ligne_entete . ':' . $derniere_col . $ligne_entete;
+    cellStyle($sheetListe, $plage_entete, 10);
+    cellColor($sheetListe, $plage_entete, 'ffc107');
+    $sheetListe->getStyle($plage_entete)->getBorders()->getAllBorders()->setBorderStyle(Border::BORDER_THIN);
+
+    $ligne = $ligne_entete + 1;
+    $num = 0;
+    $lot = array();
+    $liens = array();
+    $ecrireLot = function () use (&$lot, &$liens, &$ligne, $sheetListe, $col_carte) {
+        if (!$lot) {
+            return;
+        }
+        // Écriture en texte (binder posé autour de la boucle) : numéros de compteur, téléphones
+        // et coordonnées gardent leurs zéros de tête et toutes leurs décimales.
+        $sheetListe->fromArray($lot, null, 'A' . $ligne, true);
+        foreach ($liens as $l => $url) {
+            $sheetListe->getCell($col_carte . $l)->getHyperlink()->setUrl($url);
+        }
+        $ligne += count($lot);
+        $lot = array();
+        $liens = array();
+    };
+    \PhpOffice\PhpSpreadsheet\Cell\Cell::setValueBinder(new \PhpOffice\PhpSpreadsheet\Cell\StringValueBinder());
+    while ($stmt_liste && ($r = $stmt_liste->fetch(PDO::FETCH_ASSOC))) {
+        $num++;
+        $lat = trim((string)($r['gps_latitude'] ?: $r['adr_lat']));
+        $lng = trim((string)($r['gps_longitude'] ?: $r['adr_long']));
+        $gps_ok = is_numeric($lat) && is_numeric($lng) && ((float)$lat != 0.0 || (float)$lng != 0.0);
+        if ($gps_ok) {
+            $liens[$ligne + count($lot)] = 'https://www.google.com/maps?q=' . $lat . ',' . $lng;
+        }
+        $date = $r['date_identification'] ? date('d/m/Y H:i', strtotime($r['date_identification'])) : '';
+        $lot[] = array(
+            (string)$num,
+            $date,
+            $lib_site[(string)$r['ref_site_identif']] ?? (string)$r['ref_site_identif'],
+            $lib_cvs[(string)$r['cvs_id']] ?? '',
+            $lib_entite[(string)$r['commune_id']] ?? '',
+            $lib_entite[(string)$r['quartier_id']] ?? '',
+            $lib_entite[(string)$r['avenue']] ?? '',
+            (string)$r['numero'],
+            (string)$r['nom'],
+            (string)$r['postnom'],
+            (string)$r['prenom'],
+            (string)$r['phone_number'],
+            (string)$r['num_piece_identity'],
+            $type_client_lib[(string)$r['type_client']] ?? '',
+            (string)$r['tarif_identif'],
+            (string)$r['p_a'],
+            (string)$r['num_compteur_actuel'],
+            ((string)$r['est_installer'] === '1') ? 'Oui' : 'Non',
+            $gps_ok ? $lat : '',
+            $gps_ok ? $lng : '',
+            $gps_ok ? 'Ouvrir la carte' : 'GPS absent',
+            $lib_user[(string)$r['identificateur']] ?? (string)$r['identificateur'],
+            $lib_equipe[(string)$r['id_equipe_identification']] ?? '',
+            (string)$r['reference_appartement'],
+            (string)$r['id_'],
+        );
+        if (count($lot) >= 1000) {
+            $ecrireLot();
+        }
+    }
+    $ecrireLot();
+    if ($stmt_liste) {
+        $stmt_liste->closeCursor();
+    }
+    \PhpOffice\PhpSpreadsheet\Cell\Cell::setValueBinder(new \PhpOffice\PhpSpreadsheet\Cell\DefaultValueBinder());
+
+    if ($liste_trop_grande) {
+        $sheetListe->setCellValue('A' . $ligne, number_format($nb_liste, 0, ',', ' ') . ' identifications : trop pour un seul fichier (maximum '
+            . number_format($LISTE_MAX, 0, ',', ' ') . "). Relancez l'extraction sur une période plus courte ou un seul site.");
+        $sheetListe->mergeCells('A' . $ligne . ':' . $derniere_col . $ligne);
+        $sheetListe->getStyle('A' . $ligne)->getFont()->setBold(true)->getColor()->setARGB('FFC00000');
+    } elseif ($num === 0) {
+        $sheetListe->setCellValue('A' . $ligne, 'Aucune identification sur cette période pour ce(s) site(s).');
+        $sheetListe->mergeCells('A' . $ligne . ':' . $derniere_col . $ligne);
+    } else {
+        $fin = $ligne - 1;
+        $sheetListe->setAutoFilter('A' . $ligne_entete . ':' . $derniere_col . $fin);
+        $sheetListe->getStyle($col_carte . ($ligne_entete + 1) . ':' . $col_carte . $fin)->getFont()->setUnderline(true)->getColor()->setARGB('FF0563C1');
+        $sheetListe->setCellValue('A3', $num . ' identification(s)');
+        cellStyle($sheetListe, 'A3', 11);
+    }
+    $sheetListe->freezePane('B' . ($ligne_entete + 1));
+    $largeurs = array('A' => 7, 'B' => 17, 'C' => 16, 'D' => 18, 'E' => 18, 'F' => 20, 'G' => 26, 'H' => 10,
+        'I' => 18, 'J' => 18, 'K' => 18, 'L' => 15, 'M' => 18, 'N' => 14, 'O' => 12, 'P' => 14, 'Q' => 16, 'R' => 9,
+        'S' => 13, 'T' => 13, 'U' => 16, 'V' => 24, 'W' => 24, 'X' => 14, 'Y' => 34);
+    foreach ($largeurs as $c => $w) {
+        $sheetListe->getColumnDimension($c)->setWidth($w);
+    }
+
+    // ==================== FEUILLE 3 : SYNTHESE ====================
     $newsheet2 = $objPHPExcel->createSheet();
     $newsheet2->setTitle("SYNTHESE");
 
@@ -697,7 +893,7 @@ try {
         $sheet = $objPHPExcel->getSheetByName($sheet_name);
         if ($sheet) {
             $highestRow = $sheet->getHighestRow();
-            if ($highestRow <= 3) {
+            if ($highestRow <= 3 && $sheet_name !== 'LISTE IDENTIFICATIONS') {
                 $objPHPExcel->removeSheetByIndex($objPHPExcel->getIndex($sheet));
             }
         }
@@ -708,7 +904,7 @@ try {
 
     // Envoyer le fichier
     header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-    header('Content-Disposition: attachment;filename="tableau_bord_compteurs.xlsx"');
+    header('Content-Disposition: attachment;filename="rapport_identifications_' . date('Ymd_His') . '.xlsx"');
     header('Cache-Control: max-age=0');
     header('Cache-Control: no-cache, must-revalidate');
     header('Pragma: public');
