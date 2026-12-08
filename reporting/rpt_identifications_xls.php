@@ -307,6 +307,7 @@ try {
         t_main_data.p_a, t_main_data.num_compteur_actuel, t_main_data.tarif_identif, t_main_data.type_client,
         t_main_data.est_installer, t_main_data.identificateur, t_main_data.id_equipe_identification,
         t_main_data.gps_latitude, t_main_data.gps_longitude, t_main_data.reference_appartement,
+        t_main_data.cabine_id, t_main_data.numero_depart, t_main_data.type_compteur, t_main_data.type_raccordement_identif,
         adr.commune_id, adr.quartier_id, adr.avenue, adr.numero, adr.gps_lat AS adr_lat, adr.gps_long AS adr_long,
         cli.nom, cli.postnom, cli.prenom, cli.phone_number, cli.num_piece_identity
     FROM t_main_data
@@ -332,6 +333,9 @@ try {
     $lib_site = chargerLibelles($db, "SELECT code_site, intitule_site FROM t_param_site_production");
     $lib_user = chargerLibelles($db, "SELECT code_utilisateur, COALESCE(NULLIF(nom_complet, ''), nom_utilisateur) FROM t_utilisateurs");
     $lib_equipe = chargerLibelles($db, "SELECT ref_organisme, denomination FROM t_param_organisme");
+    $lib_cabine = chargerLibelles($db, "SELECT code, libelle FROM t_param_cabine");
+    $lib_branchement = chargerLibelles($db, "SELECT code, libelle FROM t_param_type_compteur");
+    $lib_raccordement = chargerLibelles($db, "SELECT code, libelle FROM t_param_type_raccordement");
 
     // ============= CRÉATION DU TABLEAU DE BORD =============
     $objPHPExcel = new Spreadsheet();
@@ -463,11 +467,12 @@ try {
     $entetes_liste = array(
         "N°", "Date identification", "Site", "CVS", "Commune", "Quartier", "Avenue", "N° parcelle",
         "Nom", "Postnom", "Prénom", "Téléphone", "N° pièce d'identité", "Type client", "Tarif", "PA (POC)",
+        "Cabine", "Départ", "Type de branchement", "Type de raccordement",
         "N° compteur", "Installé", "Latitude", "Longitude", "Voir sur la carte", "Identificateur", "Equipe d'identification",
         "Réf. appartement", "Réf. fiche"
     );
     $derniere_col = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex(count($entetes_liste));
-    $col_carte = 'U';   // colonne « Voir sur la carte »
+    $col_carte = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex(array_search('Voir sur la carte', $entetes_liste) + 1);
 
     $sheetListe->mergeCells('A1:' . $derniere_col . '1');
     $sheetListe->setCellValue('A1', 'LISTE DES IDENTIFICATIONS');
@@ -533,6 +538,10 @@ try {
             $type_client_lib[(string)$r['type_client']] ?? '',
             (string)$r['tarif_identif'],
             (string)$r['p_a'],
+            $lib_cabine[(string)$r['cabine_id']] ?? (string)$r['cabine_id'],
+            (string)$r['numero_depart'],
+            $lib_branchement[(string)$r['type_compteur']] ?? '',
+            $lib_raccordement[(string)$r['type_raccordement_identif']] ?? '',
             (string)$r['num_compteur_actuel'],
             ((string)$r['est_installer'] === '1') ? 'Oui' : 'Non',
             $gps_ok ? $lat : '',
@@ -570,8 +579,8 @@ try {
     }
     $sheetListe->freezePane('B' . ($ligne_entete + 1));
     $largeurs = array('A' => 7, 'B' => 17, 'C' => 16, 'D' => 18, 'E' => 18, 'F' => 20, 'G' => 26, 'H' => 10,
-        'I' => 18, 'J' => 18, 'K' => 18, 'L' => 15, 'M' => 18, 'N' => 14, 'O' => 12, 'P' => 14, 'Q' => 16, 'R' => 9,
-        'S' => 13, 'T' => 13, 'U' => 16, 'V' => 24, 'W' => 24, 'X' => 14, 'Y' => 34);
+        'I' => 18, 'J' => 18, 'K' => 18, 'L' => 15, 'M' => 18, 'N' => 14, 'O' => 12, 'P' => 14, 'Q' => 18, 'R' => 9,
+        'S' => 20, 'T' => 20, 'U' => 16, 'V' => 9, 'W' => 13, 'X' => 13, 'Y' => 16, 'Z' => 24, 'AA' => 24, 'AB' => 14, 'AC' => 34);
     foreach ($largeurs as $c => $w) {
         $sheetListe->getColumnDimension($c)->setWidth($w);
     }
