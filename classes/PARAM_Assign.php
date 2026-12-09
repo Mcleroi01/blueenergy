@@ -824,6 +824,8 @@ INNER JOIN t_param_adresse_entity AS e_ville ON t_log_adresses.ville_id = e_vill
 			ON t_log_adresses.commune_id = e_commune.`code`  
 		INNER JOIN t_param_adresse_entity AS e_avenue 
 			ON t_log_adresses.avenue = e_avenue.`code` 
+		LEFT JOIN t_param_adresse_entity AS e_ville 
+			ON t_log_adresses.ville_id = e_ville.`code` 
 		INNER JOIN t_utilisateurs as t_identificateur 
 			ON t_main_data.identificateur = t_identificateur.code_utilisateur 
 		LEFT JOIN t_utilisateurs as t_chef_equipe 
@@ -846,6 +848,10 @@ INNER JOIN t_param_adresse_entity AS e_ville ON t_log_adresses.ville_id = e_vill
 			Like :search_term or t_log_adresses.numero 
 			Like :search_term or t_main_data.reference_appartement 
 			Like :search_term or t_param_assignation.id_assign 
+			Like :search_term or t_chef_equipe.nom_complet 
+			Like :search_term or t_identificateur.nom_complet 
+			Like :search_term or t_controleur.nom_complet 
+			Like :search_term or t_tech.nom_complet 
 			Like :search_term) 
 			and (DATE_FORMAT(t_param_assignation.datesys,'%Y-%m-%d') between :du and :au)  " . $user_filtre .
 			" ORDER BY t_param_assignation.datesys  DESC LIMIT :from, :offset";
@@ -910,6 +916,8 @@ INNER JOIN t_param_adresse_entity AS e_ville ON t_log_adresses.ville_id = e_vill
 					ON t_log_adresses.commune_id = e_commune.`code`  
 				INNER JOIN t_param_adresse_entity AS e_avenue 
 					ON t_log_adresses.avenue = e_avenue.`code` 
+				LEFT JOIN t_param_adresse_entity AS e_ville 
+					ON t_log_adresses.ville_id = e_ville.`code` 
 				INNER JOIN t_utilisateurs as t_identificateur 
 					ON t_main_data.identificateur = t_identificateur.code_utilisateur 
 				LEFT JOIN t_utilisateurs as t_chef_equipe 
@@ -969,6 +977,8 @@ INNER JOIN t_param_adresse_entity AS e_ville ON t_log_adresses.ville_id = e_vill
 					ON t_log_adresses.commune_id = e_commune.`code`  
 				INNER JOIN t_param_adresse_entity AS e_avenue 
 					ON t_log_adresses.avenue = e_avenue.`code` 
+				LEFT JOIN t_param_adresse_entity AS e_ville 
+					ON t_log_adresses.ville_id = e_ville.`code` 
 				INNER JOIN t_utilisateurs as t_identificateur 
 					ON t_main_data.identificateur = t_identificateur.code_utilisateur 
 				left JOIN t_utilisateurs as t_chef_equipe 
@@ -993,6 +1003,8 @@ INNER JOIN t_param_adresse_entity AS e_ville ON t_log_adresses.ville_id = e_vill
 						Like :search_term or t_log_adresses.numero 
 						Like :search_term or t_main_data.reference_appartement 
 						Like :search_term or t_param_assignation.id_assign 
+					Like :search_term or t_controleur.nom_complet 
+					Like :search_term or t_tech.nom_complet 
 						Like :search_term)   " . $user_filtre . " ";
 		$stmt = $this->connection->prepare($query);
 		$search_term = "%{$search_term}%";
@@ -1023,6 +1035,8 @@ INNER JOIN t_param_adresse_entity AS e_ville ON t_log_adresses.ville_id = e_vill
 					ON t_log_adresses.commune_id = e_commune.`code`  
 				INNER JOIN t_param_adresse_entity AS e_avenue 
 					ON t_log_adresses.avenue = e_avenue.`code` 
+				LEFT JOIN t_param_adresse_entity AS e_ville 
+					ON t_log_adresses.ville_id = e_ville.`code` 
 				INNER JOIN t_utilisateurs as t_identificateur 
 					ON t_main_data.identificateur = t_identificateur.code_utilisateur 
 				left JOIN t_utilisateurs as t_chef_equipe 
@@ -1048,6 +1062,8 @@ INNER JOIN t_param_adresse_entity AS e_ville ON t_log_adresses.ville_id = e_vill
 						Like :search_term or t_log_adresses.numero 
 						Like :search_term or t_main_data.reference_appartement 
 						Like :search_term or t_param_assignation.id_assign 
+					Like :search_term or t_controleur.nom_complet 
+					Like :search_term or t_tech.nom_complet 
 						Like :search_term)   " . $user_filtre . " ";
 		$stmt = $this->connection->prepare($query);
 		$search_term = "%{$search_term}%";
