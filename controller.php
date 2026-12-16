@@ -59,8 +59,8 @@ if (isset($_REQUEST["view"]))
 
 if ($view == "reconnect") {
 	if (isset($_POST['username']) && isset($_POST['password'])) {
-		$email = addslashes($_POST['username']);
-		$upass = addslashes($_POST['password']);
+		$email = $_POST['username'];
+		$upass = $_POST['password'];
 		//if(filter_var($email,FILTER_VALIDATE_EMAIL)) { 
 		$response = $utilisateur->login($email, $upass);
 		if (isset($response['login']) && $response['login'] == true) {
@@ -183,11 +183,16 @@ session_start();*/
 // Défensif : n'interrompt jamais le traitement si la table d'audit est absente.
 AuditActivite::capture($db, $utilisateur, $view, $_REQUEST);
 
+if (!AccesActions::autorise($utilisateur, $view)) {
+	DroitsNotGranted();
+	exit;
+}
+
 switch ($view) {
 	case "reconnect":
 		if (isset($_POST['username']) && isset($_POST['password'])) {
-			$email = addslashes($_POST['username']);
-			$upass = addslashes($_POST['password']);
+			$email = $_POST['username'];
+			$upass = $_POST['password'];
 			//if(filter_var($email,FILTER_VALIDATE_EMAIL)) { 
 			$response = $utilisateur->login($email, $upass);
 			if (isset($response['login']) && $response['login'] == true) {
@@ -2278,7 +2283,7 @@ exit();*/
 			$identificateurs_arr = array();
 			$arr_sites =  [];
 
-			$filtres = explode(',', $_GET['filtre']);
+			$filtres = FiltreSql::nettoyer($_GET['filtre']);
 			foreach ($filtres as $k_ => $v_) {
 				$filter_item = explode('=', $v_);
 				if ($filter_item[0] == 'est_installer') {
@@ -2754,7 +2759,7 @@ exit();*/
 			$arr_drafted = [];
 			$arr_motif_enCours = [];
 			$compteur_desaffecte = [];
-			$filtres = explode(',', $_GET['filtre']);
+			$filtres = FiltreSql::nettoyer($_GET['filtre']);
 
 			foreach ($filtres as $k_ => $v_) {
 				$filter_item = explode('=', $v_);
@@ -3397,7 +3402,7 @@ exit();*/
 				$arr_controleur = array();
 				$arr_cas_fraude = array();
 				$arr_approbation = array();
-				$filtres = explode(',', $_GET['filtre']);
+				$filtres = FiltreSql::nettoyer($_GET['filtre']);
 				foreach ($filtres as $k_ => $v_) {
 					$filter_item = explode('=', $v_);
 					if ($filter_item[0] == 'e_commune.code') {
@@ -3685,7 +3690,7 @@ exit();*/
 				$arr_sites = [];
 				$arr_approbation = array();
 
-				$filtres = explode(',', $_GET['filtre']);
+				$filtres = FiltreSql::nettoyer($_GET['filtre']);
 				foreach ($filtres as $k_ => $v_) {
 					$filter_item = explode('=', $v_);
 					if ($filter_item[0] == 'e_commune.code') {
@@ -5574,7 +5579,11 @@ exit();*/
 			$np = isset($_POST["np"]) ? $_POST["np"] : "";
 			$rp = isset($_POST["rp"]) ? $_POST["rp"] : "";
 
-			$result_array = $utilisateur->UpdatePwd($user, $cp, $np);
+			if ($np !== $rp) {
+				echo json_encode(["error" => 1, "message" => "Les deux nouveaux mots de passe sont différents"]);
+				break;
+			}
+			$utilisateur->UpdatePwd($user, $cp, $np);
 		}
 		break;
 		/*   START AVISTECHNIQUE   */
@@ -6053,7 +6062,6 @@ DroitsNotGranted();
 		/*if($utilisateur->HasDroits("12_24"))
 		
 		{	*/
-		$utilisateur = new Utilisateur($db);
 		$Abonne = new PARAM_Assign($db);
 		$Abonne->type_assignation = '1';
 		$ids_ =  [];
@@ -6061,14 +6069,17 @@ DroitsNotGranted();
 		if ($_SERVER['REQUEST_METHOD'] == "POST" and isset($_POST['query']) and !empty($_POST['query'])) {
 			$query_data = json_decode($_POST['query']);
 
-			$method = $query_data->method;
-			$params = $query_data->params;
+			$method = $query_data->method ?? '';
+			$params = $query_data->params ?? [];
+
+			// Le filtre revient du navigateur : refuser tout ce que la page n'a pas pu produire,
+			// et ne jamais élargir la sélection à annuler.
+			if (!in_array($method, ['readAll', 'searchWithoutDate', 'search'], true) || !FiltreSql::estAssembleValide(end($params))) {
+				echo json_encode(["error" => 1, "message" => "Sélection non valide : rechargez la page"]);
+				break;
+			}
 
 			if ($method == 'readAll') {
-				$code_utilisateur = $query_data->params[2]->code_utilisateur;
-				$utilisateur->code_utilisateur = $code_utilisateur;
-				$utilisateur->readOne();
-
 				$stmt = $Abonne->readAll(
 					$params[0],
 					$params[1],
@@ -6076,10 +6087,6 @@ DroitsNotGranted();
 					$params[3]
 				);
 			} else if ($method == 'searchWithoutDate') {
-				$code_utilisateur = $query_data->params[3]->code_utilisateur;
-				$utilisateur->code_utilisateur = $code_utilisateur;
-				$utilisateur->readOne();
-
 				$stmt = $Abonne->searchWithoutDate(
 					$params[0],
 					$params[1],
@@ -6088,10 +6095,6 @@ DroitsNotGranted();
 					$params[4]
 				);
 			} else if ($method == 'search') {
-				$code_utilisateur = $query_data->params[5]->code_utilisateur;
-				$utilisateur->code_utilisateur = $code_utilisateur;
-				$utilisateur->readOne();
-
 				$stmt = $Abonne->search(
 					$params[0],
 					$params[1],

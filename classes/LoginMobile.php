@@ -19,15 +19,13 @@ class LoginMobile
         $value = json_decode($json);
         $query = "select t_utilisateurs.code_utilisateur,t_utilisateurs.nom_utilisateur,t_utilisateurs.mot_de_passe,t_utilisateurs.site_id,t_utilisateurs.signature_id,t_utilisateurs.id_group,t_utilisateurs.n_user_create,t_utilisateurs.must_reconnect,t_utilisateurs.online_login_mode,t_utilisateurs.activated as user_active,ts_group_user.activated as group_active FROM t_utilisateurs
 INNER JOIN ts_group_user ON t_utilisateurs.id_group = ts_group_user.id_group
-		where nom_utilisateur=:nom_utilisateur and mot_de_passe=:mot_de_passe;";
+		where nom_utilisateur=:nom_utilisateur;";
         $value->nom_utilisateur = htmlspecialchars(strip_tags($value->nom_utilisateur));
-        $value->mot_de_passe = htmlspecialchars(strip_tags($value->mot_de_passe));
 
         $stmt = $this->connection->prepare($query);
         $stmt->bindValue(":nom_utilisateur", $value->nom_utilisateur);
-        $stmt->bindValue(":mot_de_passe", $value->mot_de_passe);
         $stmt->execute();
-        if ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        if (($row = $stmt->fetch(PDO::FETCH_ASSOC)) && MotDePasse::verifier($value->mot_de_passe ?? '', $row["mot_de_passe"])) {
 
             if ($row["user_active"] == 0) {
                 $result["error"] = true;
@@ -38,6 +36,8 @@ INNER JOIN ts_group_user ON t_utilisateurs.id_group = ts_group_user.id_group
                 $result["message"] = "Groupe utilisateur non activé";
                 $result["data"] = null;
             } else {
+                session_regenerate_id(true);
+                $_SESSION['uSession'] = $row["code_utilisateur"];
                 $item = new E_Utilisateur();
                 $item->code_utilisateur = $row["code_utilisateur"];
                 $item->nom_utilisateur = $row["nom_utilisateur"];

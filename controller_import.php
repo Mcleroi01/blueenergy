@@ -113,8 +113,8 @@ if (isset($_REQUEST["view"]))
 
 if ($view == "reconnect") {
 	if (isset($_POST['username']) && isset($_POST['password'])) {
-		$email = addslashes($_POST['username']);
-		$upass = addslashes($_POST['password']);
+		$email = $_POST['username'];
+		$upass = $_POST['password'];
 		$response = $utilisateur->login($email, $upass);
 		if (isset($response['login']) && $response['login'] == true) {
 			$result_array["error"] = 0;
@@ -154,8 +154,8 @@ $admin_group_id = "3";
 switch ($view) {
 	case "reconnect":
 		if (isset($_POST['username']) && isset($_POST['password'])) {
-			$email = addslashes($_POST['username']);
-			$upass = addslashes($_POST['password']);
+			$email = $_POST['username'];
+			$upass = $_POST['password'];
 			$response = $utilisateur->login($email, $upass);
 			if (isset($response['login']) && $response['login'] == true) {
 				$result_array["error"] = 0;

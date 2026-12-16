@@ -1,0 +1,31 @@
+# Protection des fichiers internes de Blue App.
+# Apache 2.4 (XAMPP, WAMP) : AllowOverride All est nécessaire pour ce dossier.
+
+<IfModule mod_autoindex.c>
+	Options -Indexes
+</IfModule>
+
+# Fichiers qui ne doivent jamais être téléchargés
+<FilesMatch "(?i)(^\.|\.(env|local|log|sql|md|lock|phar|bak|old|ini|yml|yaml|sh|cnf|dist)$|^(composer\.json|Dockerfile|Makefile)$)">
+	Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+
+	# .git, .env, .docker… à n'importe quel niveau (sauf .well-known)
+	RewriteRule (^|/)\.(?!well-known(/|$)) - [F,L]
+
+	# Dossiers utilisés par PHP uniquement, jamais par le navigateur
+	RewriteRule ^(vendor|classes|loader|libs|utils|db|tests|htaccess|temp_data|_livraison)(/|$) - [F,L,NC]
+
+	# Aucun script exécutable dans les dossiers qui reçoivent des fichiers
+	RewriteRule ^(pictures|pictures_temp|tickets|tickets_temp|image|assets|audio|appupdate|apk)/.*\.(php\d?|phtml|phar|pht)$ - [F,L,NC]
+</IfModule>
+
+# Cookie de session illisible par JavaScript et non envoyé par un autre site
+<IfModule php_module>
+	php_flag session.cookie_httponly on
+	php_flag session.use_strict_mode on
+	php_value session.cookie_samesite Lax
+</IfModule>

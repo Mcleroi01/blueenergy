@@ -114,7 +114,7 @@ if (count($filtre_raw) > 0) {
     $organisme_ = array();
     $arr_sites = array();
 
-    $filtres = $filtre_raw;
+    $filtres = FiltreSql::nettoyer($filtre_raw);
 
     foreach ($filtres as $k_ => $v_) {
         $filter_item = explode('=', $v_);

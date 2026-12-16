@@ -298,9 +298,9 @@ t_param_cvs.libelle FROM t_main_data INNER JOIN t_param_cvs ON t_main_data.cvs_i
         } else if ($filtre == "t_main_data.ref_dernier_log_controle IS NOT NULL") {
             $user_filtre = " and t_main_data.ref_dernier_log_controle IS NOT NULL";
         } else if ($filtre == ">") {
-            $user_filtre = " and (datediff(now(),t_main_data.date_dernier_controle)) >= " . $jour;
+            $user_filtre = " and (datediff(now(),t_main_data.date_dernier_controle)) >= " . (int)$jour;
         } else if ($filtre == "<") {
-            $user_filtre = " and (datediff(now(),t_main_data.date_dernier_controle)) <= " . $jour;
+            $user_filtre = " and (datediff(now(),t_main_data.date_dernier_controle)) <= " . (int)$jour;
         }
 
         $query = $query = "SELECT t_main_data.id_,coalesce((datediff(now(),t_main_data.date_dernier_controle)),'-') AS jour_passer_dernier_controle,coalesce(DATE_FORMAT(t_main_data.date_dernier_controle,'%d/%m/%Y %H:%i:%S'),'-')  as date_dernier_controle_fr,
@@ -375,11 +375,11 @@ t_param_cvs.libelle FROM t_main_data INNER JOIN t_param_cvs ON t_main_data.cvs_i
             $user_filtre = " and t_main_data.ref_dernier_log_controle IS NOT NULL";
         } else if ($filtre == ">") {
             if ($jour != "") {
-                $user_filtre = " and (datediff(now(),t_main_data.date_dernier_controle)) >= " . $jour;
+                $user_filtre = " and (datediff(now(),t_main_data.date_dernier_controle)) >= " . (int)$jour;
             }
         } else if ($filtre == "<") {
             if ($jour != "") {
-                $user_filtre = " and (datediff(now(),t_main_data.date_dernier_controle)) <= " . $jour;
+                $user_filtre = " and (datediff(now(),t_main_data.date_dernier_controle)) <= " . (int)$jour;
             }
         }
 

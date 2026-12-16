@@ -116,7 +116,7 @@ if (count($filtre_raw) > 0) {
     $organisme_ = [];
 
     // $filtres = explode(',', $_GET['filtre-search']);
-    $filtres = $filtre_raw;
+    $filtres = FiltreSql::nettoyer($filtre_raw);
 
     foreach ($filtres as $k_ => $v_) {
         $filter_item = explode('=', $v_);

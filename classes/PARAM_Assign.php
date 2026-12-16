@@ -253,7 +253,7 @@ INNER JOIN t_param_adresse_entity AS e_ville ON t_log_adresses.ville_id = e_vill
 	function BuildAssignFiltre($filtre_raw)
 	{
 		$filtre = '';
-		if (!is_array($filtre_raw)) $filtre_raw = [$filtre_raw];
+		$filtre_raw = FiltreSql::nettoyer($filtre_raw);
 		if (count($filtre_raw) > 0) {
 			$groups = array();
 			foreach ($filtre_raw as $v_) {

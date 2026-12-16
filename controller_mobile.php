@@ -18,6 +18,26 @@ $result_array = array();
 $database = new Database();
 $db = $database->getConnection();
 $admin_group_id = "3";
+
+// Ancienne API de l'application mobile : fermée par défaut.
+// Pour la rouvrir : MOBILE_API_ENABLED=1 dans .env.local. Une session reste alors
+// exigée pour tout sauf la connexion.
+if (!filter_var($_ENV['MOBILE_API_ENABLED'] ?? false, FILTER_VALIDATE_BOOLEAN)) {
+	http_response_code(403);
+	header('Content-Type: application/json; charset=utf-8');
+	echo json_encode(["error" => true, "message" => "API mobile désactivée", "data" => null]);
+	exit;
+}
+if (($_REQUEST["view"] ?? "") !== "Login") {
+	$utilisateur = new Utilisateur($db);
+	if (!$utilisateur->is_logged_in()) {
+		http_response_code(401);
+		header('Content-Type: application/json; charset=utf-8');
+	echo json_encode(["error" => true, "message" => "Connexion requise", "data" => null]);
+		exit;
+	}
+	$utilisateur->readOne();
+}
 /*
 $utilisateur = new Utilisateur($db);
 $utilisateur->code_utilisateur=$_SESSION['uSession'];

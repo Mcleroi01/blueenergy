@@ -17,8 +17,8 @@ if (isset($_REQUEST["view"]))
 
 if ($view == "reconnect") {
 	if (isset($_POST['username']) && isset($_POST['password'])) {
-		$email = addslashes($_POST['username']);
-		$upass = addslashes($_POST['password']);
+		$email = $_POST['username'];
+		$upass = $_POST['password'];
 		//if(filter_var($email,FILTER_VALIDATE_EMAIL)) { 
 		$response = $utilisateur->login($email, $upass);
 		if (isset($response['login']) && $response['login'] == true) {
@@ -86,8 +86,8 @@ function last_login_is_recent()
 switch ($view) {
 	case "reconnect":
 		if (isset($_POST['username']) && isset($_POST['password'])) {
-			$email = addslashes($_POST['username']);
-			$upass = addslashes($_POST['password']);
+			$email = $_POST['username'];
+			$upass = $_POST['password'];
 			//if(filter_var($email,FILTER_VALIDATE_EMAIL)) { 
 			$response = $utilisateur->login($email, $upass);
 			if (isset($response['login']) && $response['login'] == true) {
@@ -134,7 +134,7 @@ switch ($view) {
 			$param_log_visite_ = array();
 			$motif_visites = array();
 			$arr_sites = [];
-			$filtres = explode(',', $_GET['filtre']);
+			$filtres = FiltreSql::nettoyer($_GET['filtre']);
 
 
 			foreach ($filtres as $k_ => $v_) {

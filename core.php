@@ -43,8 +43,14 @@ if ($utilisateur->is_logged_in()) {
 
     // range of links to show
     $range = 2;
-} else {
-    echo "Utilisateur non connecté.";
+} else if (strncmp(basename($_SERVER['SCRIPT_NAME'] ?? ''), 'controller', 10) !== 0) {
+    // Les controller*.php répondent eux-mêmes (JSON « reconnexion »). Partout ailleurs,
+    // pages et extractions de reporting/, rien n'est produit sans connexion.
+    if (basename(dirname($_SERVER['SCRIPT_NAME'] ?? '')) === 'reporting') {
+        http_response_code(403);
+        exit("Session expirée : reconnectez-vous puis relancez l'extraction.");
+    }
+    $utilisateur->redirect('login.php');
 }
 
 

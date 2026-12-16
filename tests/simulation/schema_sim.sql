@@ -12,7 +12,7 @@ CREATE DATABASE blue_sim CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE blue_sim;
 
 CREATE TABLE t_utilisateurs (
-  code_utilisateur VARCHAR(50) PRIMARY KEY,
+  mot_de_passe VARCHAR(50) NOT NULL DEFAULT '', code_utilisateur VARCHAR(50) PRIMARY KEY,
   nom_utilisateur  VARCHAR(100),
   nom_complet      VARCHAR(200),
   id_group         VARCHAR(50),

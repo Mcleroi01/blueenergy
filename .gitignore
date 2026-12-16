@@ -28,3 +28,6 @@ db/backup.sql
 .DS_Store
 db/.DS_Store
 db/base.sql
+# Journaux et configurations locales
+*.log
+.env*

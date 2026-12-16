@@ -16,8 +16,8 @@ if (isset($_REQUEST["view"]))
 
 if ($view == "reconnect") {
 	if (isset($_POST['username']) && isset($_POST['password'])) {
-		$email = addslashes($_POST['username']);
-		$upass = addslashes($_POST['password']);
+		$email = $_POST['username'];
+		$upass = $_POST['password'];
 		//if(filter_var($email,FILTER_VALIDATE_EMAIL)) { 
 		$response = $utilisateur->login($email, $upass);
 		if (isset($response['login']) && $response['login'] == true) {
@@ -127,8 +127,8 @@ function VerifierExistance($pKey, $NoGenerated, $table)
 switch ($view) {
 	case "reconnect":
 		if (isset($_POST['username']) && isset($_POST['password'])) {
-			$email = addslashes($_POST['username']);
-			$upass = addslashes($_POST['password']);
+			$email = $_POST['username'];
+			$upass = $_POST['password'];
 			//if(filter_var($email,FILTER_VALIDATE_EMAIL)) { 
 			$response = $utilisateur->login($email, $upass);
 			if (isset($response['login']) && $response['login'] == true) {

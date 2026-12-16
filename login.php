@@ -19,7 +19,7 @@ $db = $database->getConnection();
 $utilisateur = new Utilisateur($db);
 
 // Vérification si la requête vient d'un appareil mobile
-$is_mobile = isset($_GET['mobile']) ? "?mobile=" . $_GET['mobile'] : '';
+$is_mobile = isset($_GET['mobile']) ? "?mobile=" . urlencode((string)$_GET['mobile']) : '';
 
 // Initialisation des variables
 $user = isset($_POST['username']) ? $_POST['username'] : '';
@@ -45,8 +45,8 @@ if ($utilisateur->is_logged_in() == true) {
 // Si l'utilisateur soumet un formulaire de connexion
 else if (isset($_POST['username']) && isset($_POST['password'])) {
 	// Récupérer les données du formulaire de connexion
-	$email = addslashes($_POST['username']);
-	$upass = addslashes($_POST['password']);
+	$email = $_POST['username'];
+	$upass = $_POST['password'];
 
 	// Authentification de l'utilisateur
 	$response = $utilisateur->login($email, $upass);
@@ -127,7 +127,7 @@ else if (isset($_POST['username']) && isset($_POST['password'])) {
 									<div class="form-group row g-3 g-lg-4">
 										<div class="col-12 position-relative mb-4">
 
-											<input class="form-control" id="email" name="username" type="text" placeholder="Utilisateur" autocomplete="off" value="<?php echo $user; ?>">
+											<input class="form-control" id="email" name="username" type="text" placeholder="Utilisateur" autocomplete="off" value="<?php echo htmlspecialchars($user, ENT_QUOTES); ?>">
 											<span class="icon">
 												<i class="fa fa-user"></i>
 											</span>
@@ -169,7 +169,7 @@ else if (isset($_POST['username']) && isset($_POST['password'])) {
 
 				<form action="login.php<?php echo $is_mobile; ?>" method="post">
 					<div class="form-group">
-						<input class="form-control form-control-lg" name="username" type="text" placeholder="Utilisateur" autocomplete="off" value="<?php echo $user; ?>">
+						<input class="form-control form-control-lg" name="username" type="text" placeholder="Utilisateur" autocomplete="off" value="<?php echo htmlspecialchars($user, ENT_QUOTES); ?>">
 					</div>
 					<div class="form-group">
 						<input class="form-control form-control-lg" name="password" type="password" placeholder="Mot de passe">

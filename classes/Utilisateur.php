@@ -229,7 +229,7 @@ class Utilisateur
 		$this->code_utilisateur = (strip_tags($this->code_utilisateur));
 		$this->nom_utilisateur = (strip_tags($this->nom_utilisateur));
 		$this->nom_complet = (strip_tags($this->nom_complet));
-		$this->mot_de_passe = "12345";
+		$this->mot_de_passe = MotDePasse::pourStockage($this->conn, MotDePasse::PAR_DEFAUT);
 		$this->n_user_create = (strip_tags($this->n_user_create));
 		$this->id_group = (strip_tags($this->id_group));
 		$this->activated = (strip_tags($this->activated));
@@ -386,8 +386,9 @@ class Utilisateur
 
 	function ResetPwd()
 	{
-		$query = "UPDATE " . $this->table_name . " set mot_de_passe='12345' WHERE code_utilisateur=:code_utilisateur";
+		$query = "UPDATE " . $this->table_name . " set mot_de_passe=:mot_de_passe WHERE code_utilisateur=:code_utilisateur";
 		$stmt = $this->conn->prepare($query);
+		$stmt->bindValue(":mot_de_passe", MotDePasse::pourStockage($this->conn, MotDePasse::PAR_DEFAUT));
 		$this->code_utilisateur = (strip_tags($this->code_utilisateur));
 		$stmt->bindParam(":code_utilisateur", $this->code_utilisateur);
 		if ($stmt->execute()) {
@@ -881,11 +882,12 @@ INNER JOIN t_utilisateurs ON t_utilisateurs.id_group = ts_group_user.id_group";
 		}
 		if (isset($_SESSION['uSession'])) {
 			$this->code_utilisateur = $_SESSION['uSession'];
-			$stmt = $this->conn->prepare("SELECT code_utilisateur,nom_utilisateur,id_group,activated FROM " . $this->table_name . " WHERE code_utilisateur=:code_utilisateur");
+			$stmt = $this->conn->prepare("SELECT code_utilisateur,nom_utilisateur,mot_de_passe,id_group,activated FROM " . $this->table_name . " WHERE code_utilisateur=:code_utilisateur");
 			$stmt->execute(array(":code_utilisateur" => $this->code_utilisateur));
 			$userRow = $stmt->fetch(PDO::FETCH_ASSOC);
 			if ($stmt->rowCount() == 1) {
 				if ($userRow['activated'] == 1) {
+					$this->imposerChangementMotDePasse($userRow['mot_de_passe']);
 					return true;
 				}
 				return false;
@@ -895,6 +897,28 @@ INNER JOIN t_utilisateurs ON t_utilisateurs.id_group = ts_group_user.id_group";
 		}
 		return false;
 		//$this->redirect('login.php');
+	}
+
+	/**
+	 * Tant que le compte utilise le mot de passe par défaut, seule la page de
+	 * changement de mot de passe (et la déconnexion) reste accessible.
+	 */
+	private function imposerChangementMotDePasse($stocke)
+	{
+		if (!isset($_SESSION['mdp_a_changer'])) {
+			$_SESSION['mdp_a_changer'] = MotDePasse::verifier(MotDePasse::PAR_DEFAUT, $stocke);
+		}
+		if (!$_SESSION['mdp_a_changer']) return;
+		if (basename($_SERVER['SCRIPT_NAME'] ?? '') === 'changer_mot_de_passe.php') return;
+		if (($_REQUEST['view'] ?? '') === 'logout') return;
+
+		if (strtolower($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') === 'xmlhttprequest') {
+			echo json_encode(["error" => 1, "message" => "Vous devez d'abord changer votre mot de passe : rechargez la page"]);
+			exit;
+		}
+		// Les extractions sont dans reporting/ : remonter d'un niveau
+		$base = basename(dirname($_SERVER['SCRIPT_NAME'] ?? '')) === 'reporting' ? '../' : '';
+		$this->redirect($base . 'changer_mot_de_passe.php');
 	}
 
 	public function login($email, $upass)
@@ -911,8 +935,15 @@ INNER JOIN t_utilisateurs ON t_utilisateurs.id_group = ts_group_user.id_group";
 		if ($stmt->rowCount() == 1) {
 			if ($userRow['activated'] == 1) {
 				//if($userRow['mot_de_passe']==md5($upass))
-				if ($userRow['mot_de_passe'] == ($upass)) {
+				if (MotDePasse::verifier($upass, $userRow['mot_de_passe'])) {
+					// Les mots de passe encore en clair sont hachés ici, à la première connexion
+					if (MotDePasse::hachagePossible($this->conn) && password_needs_rehash($userRow['mot_de_passe'], PASSWORD_DEFAULT)) {
+						$maj = $this->conn->prepare("UPDATE " . $this->table_name . " SET mot_de_passe=:mdp WHERE code_utilisateur=:code");
+						$maj->execute([':mdp' => MotDePasse::pourStockage($this->conn, $upass), ':code' => $userRow['code_utilisateur']]);
+					}
+					session_regenerate_id(true);
 					$_SESSION['uSession'] = $userRow['code_utilisateur'];
+					$_SESSION['mdp_a_changer'] = MotDePasse::verifier(MotDePasse::PAR_DEFAUT, $userRow['mot_de_passe']);
 					//$_SESSION['last_login'] = time();
 					// session_regenerate_id();
 					$_SESSION['logged_in'] = true;
@@ -966,38 +997,29 @@ INNER JOIN t_utilisateurs ON t_utilisateurs.id_group = ts_group_user.id_group";
 	}
 
 
+	/** Change le mot de passe ; renvoie ['error' => 0|1, 'message' => ...]. */
+	public function changerMotDePasse($code_utilisateur, $actuel, $nouveau)
+	{
+		$stmt = $this->conn->prepare("SELECT mot_de_passe FROM t_utilisateurs WHERE code_utilisateur=:code");
+		$stmt->execute([':code' => $code_utilisateur]);
+		$stocke = $stmt->fetchColumn();
+		if ($stocke === false || !MotDePasse::verifier($actuel, $stocke)) {
+			return ["error" => 1, "message" => "Actuel mot de passe incorrect"];
+		}
+		$refus = MotDePasse::refus($nouveau);
+		if ($refus !== null) {
+			return ["error" => 1, "message" => $refus];
+		}
+		$maj = $this->conn->prepare("UPDATE t_utilisateurs SET mot_de_passe=:mdp WHERE code_utilisateur=:code");
+		if (!$maj->execute([':mdp' => MotDePasse::pourStockage($this->conn, $nouveau), ':code' => $code_utilisateur])) {
+			return ["error" => 1, "message" => "Echec opération"];
+		}
+		$_SESSION['mdp_a_changer'] = false;
+		return ["error" => 0, "message" => "Opération effectuée avec succès"];
+	}
+
 	public function UpdatePwd($code_utilisateur, $old_pwd, $new_pwd)
 	{
-		$result = array();
-		$query = "select code_utilisateur,nom_utilisateur from t_utilisateurs where code_utilisateur=:code_utilisateur and mot_de_passe=:mot_de_passe";
-		$stmt = $this->conn->prepare($query);
-		$code_utilisateur = (strip_tags($code_utilisateur));
-		$old_pwd = (strip_tags($old_pwd));
-		$new_pwd = (strip_tags($new_pwd));
-		$stmt->bindValue(":code_utilisateur", $code_utilisateur);
-		$stmt->bindValue(":mot_de_passe", $old_pwd);
-		$stmt->execute();
-		if ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-			$query_pwd = "update t_utilisateurs set mot_de_passe=:mot_de_passe  where code_utilisateur=:code_utilisateur";
-			$stmt_pwd = $this->conn->prepare($query_pwd);
-			$stmt_pwd->bindValue(":code_utilisateur", $code_utilisateur);
-			$stmt_pwd->bindValue(":mot_de_passe", $new_pwd);
-			$stmt_pwd->execute();
-			if ($stmt->rowCount() > 0) {
-				$result["error"] = 0;
-				$result["message"] = "Opération effectuée avec succès";
-				//$result["data"] = null;
-			} else {
-				$result["error"] = 1;
-				$result["message"] = "Echec opération";
-				//$result["data"] = null;
-			}
-		} else {
-			$result["error"] = 0;
-			$result["message"] = "Actuel mot de passe incorrect";
-			//$result["data"] = null;
-		}
-		// return $result;
-		echo json_encode($result);
+		echo json_encode($this->changerMotDePasse($code_utilisateur, $old_pwd, $new_pwd));
 	}
 }
