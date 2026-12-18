@@ -26,15 +26,15 @@ class SiteProduction
   {
     $query = "INSERT INTO " . $this->table_name . "  SET code_site=:code_site,intitule_site=:intitule_site,adresse_site=:adresse_site,contact_site=:contact_site,province_id=:province_id,annule=:annule,n_user_create=:n_user_create,n_user_annule=:n_user_annule,date_annule=:date_annule";
     $stmt = $this->connection->prepare($query);
-    $this->code_site = strip_tags($this->code_site);
-    $this->intitule_site = strip_tags($this->intitule_site);
-    $this->adresse_site = strip_tags($this->adresse_site);
-    $this->contact_site = strip_tags($this->contact_site);
-    $this->province_id = strip_tags($this->province_id);
-    $this->annule = strip_tags($this->annule);
-    $this->n_user_create = strip_tags($this->n_user_create);
-    $this->n_user_annule = strip_tags($this->n_user_annule);
-    $this->date_annule = strip_tags($this->date_annule);
+    $this->code_site = strip_tags((string)$this->code_site);
+    $this->intitule_site = strip_tags((string)$this->intitule_site);
+    $this->adresse_site = strip_tags((string)$this->adresse_site);
+    $this->contact_site = strip_tags((string)$this->contact_site);
+    $this->province_id = strip_tags((string)$this->province_id);
+    $this->annule = strip_tags((string)$this->annule);
+    $this->n_user_create = strip_tags((string)$this->n_user_create);
+    $this->n_user_annule = strip_tags((string)$this->n_user_annule);
+    $this->date_annule = strip_tags((string)$this->date_annule);
     $this->datesys = date("Y-m-d H:i:s");
 
     $stmt->bindParam(":code_site", $this->code_site);
@@ -60,16 +60,16 @@ class SiteProduction
   {
     $query = "UPDATE " . $this->table_name . "  SET intitule_site=:intitule_site,adresse_site=:adresse_site,contact_site=:contact_site,province_id=:province_id,annule=:annule,n_user_update=:n_user_update,date_update=:date_update,n_user_annule=:n_user_annule,date_annule=:date_annule WHERE code_site=:code_site";
     $stmt = $this->connection->prepare($query);
-    $this->code_site = strip_tags($this->code_site);
-    $this->intitule_site = strip_tags($this->intitule_site);
-    $this->adresse_site = strip_tags($this->adresse_site);
-    $this->contact_site = strip_tags($this->contact_site);
-    $this->province_id = strip_tags($this->province_id);
-    $this->annule = strip_tags($this->annule);
-    $this->n_user_update = strip_tags($this->n_user_update);
-    $this->date_update = strip_tags($this->date_update);
-    $this->n_user_annule = strip_tags($this->n_user_annule);
-    $this->date_annule = strip_tags($this->date_annule);
+    $this->code_site = strip_tags((string)$this->code_site);
+    $this->intitule_site = strip_tags((string)$this->intitule_site);
+    $this->adresse_site = strip_tags((string)$this->adresse_site);
+    $this->contact_site = strip_tags((string)$this->contact_site);
+    $this->province_id = strip_tags((string)$this->province_id);
+    $this->annule = strip_tags((string)$this->annule);
+    $this->n_user_update = strip_tags((string)$this->n_user_update);
+    $this->date_update = strip_tags((string)$this->date_update);
+    $this->n_user_annule = strip_tags((string)$this->n_user_annule);
+    $this->date_annule = strip_tags((string)$this->date_annule);
     $this->date_update = date("Y-m-d H:i:s");
 
     $stmt->bindParam(":code_site", $this->code_site);
@@ -96,7 +96,7 @@ class SiteProduction
   {
     $query = "DELETE FROM " . $this->table_name . " WHERE code_site=:code_site";
     $stmt = $this->connection->prepare($query);
-    $this->code_site = strip_tags($this->code_site);
+    $this->code_site = strip_tags((string)$this->code_site);
     $stmt->bindParam(":code_site", $this->code_site);
     if ($stmt->execute()) {
       $result["error"] = 0;
@@ -112,7 +112,7 @@ class SiteProduction
   {
     $query = "SELECT * FROM " . $this->table_name . " WHERE code_site = ? 	LIMIT 0,1";
     $stmt = $this->connection->prepare($query);
-    $this->code_site = strip_tags($this->code_site);
+    $this->code_site = strip_tags((string)$this->code_site);
     $stmt->bindParam(1, $this->code_site);
     $stmt->execute();
     $row = $stmt->fetch(PDO::FETCH_ASSOC);

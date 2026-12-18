@@ -582,7 +582,7 @@ INNER JOIN t_param_adresse_entity AS e_ville ON t_log_adresses.ville_id = e_vill
 		//suppression effective
 		$query = "DELETE FROM " . $this->table_name . " WHERE id_assign=:id_assign";
 		$stmt = $this->connection->prepare($query);
-		$this->id_ = (strip_tags($this->id_));
+		$this->id_ = (strip_tags((string)$this->id_));
 		$stmt->bindParam(":id_assign", $this->id_);
 		if ($stmt->execute()) {
 			//CHANGER ETAT MAINDATA EN NON ASSIGNE APRES EXECUTION
@@ -1017,7 +1017,7 @@ INNER JOIN t_param_adresse_entity AS e_ville ON t_log_adresses.ville_id = e_vill
 		return $row["total_rows"];
 	}
 
-	public function countAll_BySearch($du = null, $au = null, $search_term, $user_context, $filtre = null)
+	public function countAll_BySearch($du, $au, $search_term, $user_context, $filtre = null)
 	{
 		$user_filtre = $user_context->GetUserFilterAssignation();
 		$user_filtre .= " " . $filtre;

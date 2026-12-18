@@ -165,6 +165,7 @@ $category_id = '10'; //Avenue
         ?>
         <div class="dashboard-wrapper">
             <div class="container-fluid  dashboard-content">
+<?php echo Ui::entete($mnu_title); ?>
 
 
                 <div class="row">
@@ -195,7 +196,7 @@ $category_id = '10'; //Avenue
                                                 </div>
 
                                                 <div class="form-group">
-                                                    <label>VILLE/TERRITOIRE</label>
+                                                    <label>Ville/territoire</label>
                                                     <select class='form-control select2' style='width: 100%;' name='ville_id' id='ville_id' required>
                                                         <option selected='selected' value=''> </option>
                                                     </select>

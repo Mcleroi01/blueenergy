@@ -12,9 +12,9 @@ if($_SERVER['HTTP_X_REQUESTED_WITH'] == "com.hedi.blue.app") {
 // var_dump($_SERVER);
 // exit;
 // session_start();
-$mnu_title = "IDENTIFICATION";
+$mnu_title = "Identifications";
 $page_title = "Liste des identifications effectuées";
-$home_page = "dashboard.php";
+$home_page = "accueil.php";
 $active = "abonnes";
 $parambase = "";
 
@@ -299,7 +299,7 @@ $utilisateur->readOne();
                                 <div class="row">
                                     <div class="col-sm-6">
                                         <div class="h5 font-weight-bold text-primary"> Journal des identifications effectuées</div>
-                                        <div id="record_count" class="font-semi-bold" style="color:#5e6e82;font-size:16px">
+                                        <div id="record_count" class="font-semi-bold" style="color:var(--encre-2);font-size:16px">
                                             - </div>
                                     </div>
 
@@ -508,7 +508,7 @@ $utilisateur->readOne();
                                             <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">
 
                                                 <div class="form-group">
-                                                    <label>N° COMPTEUR </label>
+                                                    <label>N° compteur </label>
                                                     <div class="input-group" style="width: 100%;">
                                                         <input type="text" class="form-control pull-right" name="num_compteur_actuel" id="num_compteur_actuel" readonly>
                                                     </div>
@@ -517,7 +517,7 @@ $utilisateur->readOne();
                                             <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">
 
                                                 <div class="form-group">
-                                                    <label>DATE IDENTIFICATION</label>
+                                                    <label>Date identification</label>
                                                     <div class="input-group" style="width: 100%;">
                                                         <input type="text" class="form-control pull-right" name="date_identification" id="date_identification" readonly>
                                                     </div>
@@ -539,7 +539,7 @@ $utilisateur->readOne();
 
                                                 <div class="card-body">
                                                     <div class="form-group">
-                                                        <label>VILLE</label>
+                                                        <label>Ville</label>
                                                         <select class='form-control select2' style='width: 100%;' name='ville_id' id='ville_id' required>
                                                             <option selected='selected' value=''> </option>
                                                             <?php
@@ -551,12 +551,12 @@ $utilisateur->readOne();
                                                         </select>
                                                     </div>
                                                     <div class="form-group">
-                                                        <label>COMMUNE</label>
+                                                        <label>Commune</label>
                                                         <select class='form-control select2' style='width: 100%;' name='commune_id' id='commune_id' required>
                                                         </select>
                                                     </div>
                                                     <div class="form-group">
-                                                        <label>QUARTIER</label>
+                                                        <label>Quartier</label>
                                                         <select class='form-control select2' style='width: 100%;' name='quartier' id='quartier' required>
                                                         </select>
                                                     </div>
@@ -574,7 +574,7 @@ $utilisateur->readOne();
                                                     </div>
 
                                                     <div class="form-group">
-                                                        <label>AVENUE</label>
+                                                        <label>Avenue</label>
                                                         <div class="input-group" style="width: 100%;">
                                                             <!--   <input type="text" class="form-control pull-right" name="adresse" id="adresse" required>  -->
 
@@ -591,14 +591,14 @@ $utilisateur->readOne();
                                                 <div class="card-body">
 
                                                     <div class="form-group">
-                                                        <label>NUMERO</label>
+                                                        <label>Numéro</label>
                                                         <div class="input-group" style="width: 100%;">
                                                             <input type="text" class="form-control pull-right" name="numero_avenue" id="numero_avenue" required>
                                                         </div>
                                                     </div>
 
                                                     <div class="form-group">
-                                                        <label>TYPE RACCORDEMENT</label>
+                                                        <label>Type raccordement</label>
                                                         <select class='form-control select2' style='width: 100%;' name='type_raccordement_identif' id='type_raccordement_identif' required>
                                                             <option selected='selected' disabled>Veuillez préciser</option>
                                                             <?php
@@ -618,7 +618,7 @@ $utilisateur->readOne();
 
 
                                                     <div class="form-group">
-                                                        <label>CONSOMMATEUR GERE</label>
+                                                        <label>Consommateur géré</label>
                                                         <select class='form-control select2' style='width: 100%;' name='consommateur_gerer' id='consommateur_gerer' required>
                                                             <option selected='selected' disabled>Veuillez préciser</option>
                                                             <?php
@@ -630,7 +630,7 @@ $utilisateur->readOne();
                                                         </select>
                                                     </div>
                                                     <div class="form-group">
-                                                        <label>ACCESSIBILITE CLIENT</label>
+                                                        <label>Accessibilité client</label>
                                                         <select class='form-control select2' style='width: 100%;' name='accessibility_client' id='accessibility_client' required>
                                                             <option selected='selected' disabled>Veuillez préciser</option>
                                                             <?php
@@ -657,12 +657,12 @@ $utilisateur->readOne();
                                                             <a class="btn btn-outline-light float-right" id="btn_gps_native"><i class="fas fa-map-marker-alt"></i> GPS Native </a>
                                                         <?php } ?>
 
-                                                        <label>LATITUDE</label>
+                                                        <label>Latitude</label>
                                                         <div class="input-group" style="width: 50%;">
                                                             <input type="text" class="form-control pull-right" name="gps_latitude" id="gps_latitude" required>
                                                         </div>
 
-                                                        <label>LONGITUDE</label>
+                                                        <label>Longitude</label>
                                                         <div class="input-group" style="width: 50%;">
                                                             <input type="text" class="form-control pull-right" name="gps_longitude" id="gps_longitude" required>
                                                         </div>
@@ -694,7 +694,7 @@ $utilisateur->readOne();
 
 
                                                     <div class="form-group">
-                                                        <label>TYPE DE CLIENT</label>
+                                                        <label>Type de client</label>
                                                         <select class='form-control select2' style='width: 100%;' name='type_client' id='type_client' required>
                                                             <option selected='selected' disabled>Veuillez préciser</option>
                                                             <?php
@@ -707,7 +707,7 @@ $utilisateur->readOne();
                                                     </div>
 
                                                     <div class="form-group">
-                                                        <label>TARIF</label>
+                                                        <label>Tarif</label>
                                                         <select class='form-control select2' style='width: 100%;' name='tarif_identif' id='tarif_identif' required>
                                                             <option selected='selected' disabled>Veuillez préciser le tarif</option>
                                                             <?php
@@ -719,7 +719,7 @@ $utilisateur->readOne();
                                                         </select>
                                                     </div>
                                                     <div class="form-group">
-                                                        <label>NOMS CLIENT (PROPRIETAIRE)</label>
+                                                        <label>Noms client (propriétaire)</label>
                                                         <div class="input-group" style="width: 100%;">
                                                             <div class="input-group" style="width: 100%;">
                                                                 <input id-abonne="" type="text" class="form-control pull-right" name="nom_abonne" id="nom_abonne" required disabled>
@@ -731,7 +731,7 @@ $utilisateur->readOne();
                                                     </div>
 
                                                     <div class="form-group">
-                                                        <label>STATUT CLIENT</label>
+                                                        <label>Statut client</label>
                                                         <select class='form-control select2' style='width: 100%;' name='statut_client' id='statut_client' required disabled>
                                                             <option selected='selected' value=""> </option>
                                                             <?php
@@ -744,7 +744,7 @@ $utilisateur->readOne();
                                                     </div>
 
                                                     <div class="form-group">
-                                                        <label>PHONE CLIENT</label>
+                                                        <label>Téléphone client</label>
                                                         <div class="input-group" style="width: 100%;">
                                                             <input type="text" class="form-control pull-right" name="phone_abonne" id="phone_abonne" disabled>
                                                         </div>
@@ -759,7 +759,7 @@ $utilisateur->readOne();
                                             <div class="card">
                                                 <div class="card-body">
                                                     <div class="form-group">
-                                                        <label>NOM OCCUPANT TROUVE *</label>
+                                                        <label>Nom occupant trouvé *</label>
                                                         <div class="input-group" style="width: 100%;">
                                                             <div class="input-group" style="width: 100%;">
                                                                 <input type="text" class="form-control pull-right" name="nom_occupant_trouver" id="nom_occupant_trouver" required disabled>
@@ -769,13 +769,13 @@ $utilisateur->readOne();
                                                         </div>
                                                     </div>
                                                     <div class="form-group">
-                                                        <label>N° PIECE D'IDENTITE</label>
+                                                        <label>N° pièce d'identité</label>
                                                         <div class="input-group" style="width: 100%;">
                                                             <input type="text" class="form-control pull-right" name="numero_piece_identity" id="numero_piece_identity" disabled>
                                                         </div>
                                                     </div>
                                                     <div class="form-group">
-                                                        <label>PHONE OCCUPANT</label>
+                                                        <label>Téléphone occupant</label>
                                                         <div class="input-group" style="width: 100%;">
                                                             <input type="text" class="form-control pull-right" name="phone_occupant_trouver" id="phone_occupant_trouver" disabled>
                                                         </div>
@@ -783,7 +783,7 @@ $utilisateur->readOne();
 
 
                                                     <div class="form-group">
-                                                        <label>STATUT OCCUPANT</label>
+                                                        <label>Statut occupant</label>
                                                         <select class='form-control select2' style='width: 100%;' name='statut_occupant' id='statut_occupant' disabled>
                                                             <option selected='selected' value=""> </option>
                                                             <?php
@@ -796,7 +796,7 @@ $utilisateur->readOne();
                                                     </div>
 
                                                     <div class="form-group">
-                                                        <label>REFERENCE APPARTEMENT</label>
+                                                        <label>Référence appartement</label>
                                                         <div class="input-group" style="width: 100%;">
                                                             <input type="text" class="form-control pull-right" name="reference_appartement" id="reference_appartement">
                                                         </div>
@@ -830,20 +830,20 @@ $utilisateur->readOne();
                                             <div class="card">
                                                 <div class="card-body">
                                                     <div class="form-group">
-                                                        <label>CABINE</label>
+                                                        <label>Cabine</label>
                                                         <div class="input-group" style="width: 100%;">
                                                             <input type="text" class="form-control pull-right" name="cabine_id" id="cabine_id">
                                                         </div>
                                                     </div>
 
                                                     <div class="form-group">
-                                                        <label>NUMERO DEPART</label>
+                                                        <label>Numéro départ</label>
                                                         <div class="input-group" style="width: 100%;">
                                                             <input type="text" class="form-control pull-right" name="numero_depart" id="numero_depart">
                                                         </div>
                                                     </div>
                                                     <div class="form-group">
-                                                        <label>NUMERO POTEAU</label>
+                                                        <label>Numéro poteau</label>
                                                         <div class="input-group" style="width: 100%;">
                                                             <input type="text" class="form-control pull-right" name="numero_poteau_identif" id="numero_poteau_identif">
                                                         </div>
@@ -860,7 +860,7 @@ $utilisateur->readOne();
                                                 <div class="card-body">
 
                                                     <div class="form-group">
-                                                        <label>SECTION CABLE</label>
+                                                        <label>Section câble</label>
                                                         <div class="input-group">
 
                                                             <select class='form-control select2' style='width: 100%;' name='section_cable' id='section_cable' required>
@@ -875,7 +875,7 @@ $utilisateur->readOne();
                                                         </div>
                                                     </div>
                                                     <div class="form-group">
-                                                        <label>NBRE BRANCH.</label>
+                                                        <label>Nbre branch.</label>
                                                         <div class="input-group">
                                                             <input type="number" class="form-control pull-right allow-numeric" name="nbre_branchement" id="nbre_branchement" step=".5" required>
                                                         </div>
@@ -884,7 +884,7 @@ $utilisateur->readOne();
 
 
                                                     <div class="form-group">
-                                                        <label>TYPE RACCORDEMENT PROPOSE</label>
+                                                        <label>Type raccordement proposé</label>
                                                         <select class='form-control select2' style='width: 100%;' name='type_compteur' id='type_compteur' required>
                                                             <option selected='selected' disabled>Veuillez préciser</option>
                                                             <?php
@@ -897,7 +897,7 @@ $utilisateur->readOne();
                                                     </div>
 
                                                     <div class="form-group">
-                                                        <label>PRESENCE INVERSEUR</label>
+                                                        <label>Présence inverseur</label>
                                                         <select class='form-control select2' style='width: 100%;' name='presence_inversor' id='presence_inversor'>
                                                             <option selected='selected' disabled>Veuillez préciser</option>
                                                             <?php
@@ -986,7 +986,7 @@ $utilisateur->readOne();
                                         <div class="card">
                                             <div class="card-body">
                                                 <div class="form-group">
-                                                    <label>NOMBRE D'APPARTEMMENT *</label>
+                                                    <label>Nombre d'appartement *</label>
                                                     <div class="input-group" style="width: 100%;">
                                                         <input type="text" class="form-control pull-right allow-numeric" name="nbre_appartement" id="nbre_appartement" required>
                                                     </div>
@@ -1001,7 +1001,7 @@ $utilisateur->readOne();
                                             <div class="card-body">
 
                                                 <div class="form-group">
-                                                    <label>CONFORMITE D'INSTALLATION</label>
+                                                    <label>Conformité d'installation</label>
                                                     <select class='form-control select2' style='width: 100%;' name='conformites_installation' id='conformites_installation'>
                                                         <option selected='selected' disabled>Veuillez préciser</option>
                                                         <?php
@@ -1034,19 +1034,19 @@ $utilisateur->readOne();
                                         <div class="card">
                                             <div class="card-body">
                                                 <!--<div class="form-group">
-                                    <label>INFORMATION SUPPLEMENTAIRE</label>
+                                    <label>Information supplémentaire</label>
                                     <div class="input-group"  style="width: 100%;" > 
                                         <textarea class="form-control pull-right" name="infos_supplementaires" id="infos_supplementaires"  ></textarea>
                                     </div>                
                                 </div> -->
                                                 <div class="form-group">
-                                                    <label>AVIS TECHNIQUE BLUE ENERGY</label>
+                                                    <label>Avis technique Blue Energy</label>
                                                     <div class="input-group" style="width: 100%;">
                                                         <textarea class="form-control pull-right" name="avis_technique_blue" id="avis_technique_blue" required></textarea>
                                                     </div>
                                                 </div>
                                                 <div class="form-group">
-                                                    <label>AVIS OCCUPANT</label>
+                                                    <label>Avis occupant</label>
                                                     <div class="input-group" style="width: 100%;">
                                                         <textarea class="form-control pull-right" name="avis_occupant" id="avis_occupant"></textarea>
                                                     </div>
@@ -1060,7 +1060,7 @@ $utilisateur->readOne();
                                                             <div class="card-body">
 
                                                                 <div class="form-group">
-                                                                    <label>SOCIETE EN CHARGE DE L'IDENTIFICATION</label>
+                                                                    <label>Société en charge de l'identification</label>
                                                                     <select class='form-control select2' style='width: 100%;' name='id_equipe_identification' id='id_equipe_identification' required>
                                                                         <option selected='selected' disabled>Veuillez préciser</option>
                                                                         <?php
@@ -1084,7 +1084,7 @@ $utilisateur->readOne();
                                                     </div>
                                                     <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">
                                                         <div class="form-group">
-                                                            <label>CHEF D'EQUIPE *</label>
+                                                            <label>Chef d'équipe *</label>
                                                             <div class="input-group" style="width: 100%;">
                                                                 <input type="text" class="form-control pull-right" name="chef_equipe_view" id="chef_equipe_view" readOnly style="display:none" /> <select class='form-control select2' style='width: 100%;' name='chef_equipe' id='chef_equipe' required>
                                                                     <option selected='selected' disabled> </option>
@@ -1109,7 +1109,7 @@ $utilisateur->readOne();
                                                     </div>
                                                     <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">
                                                         <div class="form-group">
-                                                            <label>IDENTIFICATEUR *</label>
+                                                            <label>Identificateur *</label>
                                                             <div class="input-group" style="width: 100%;">
                                                                 <input type="text" class="form-control pull-right" name="identificateur_view" id="identificateur_view" readOnly style="display:none">
                                                                 <select class='form-control select2' style='width: 100%;' name='identificateur' id='identificateur' required>
@@ -1225,7 +1225,7 @@ $utilisateur->readOne();
         <div class="modal-dialog" role="document">
             <div class="modal-content" style="width: 355px;">
                 <div class="modal-header">
-                    <h4 id="item_titre" class="modal-title">CAPTURE PHOTO</h4>
+                    <h4 id="item_titre" class="modal-title">Prendre une photo</h4>
 
                 </div>
                 <div class="modal-body text-center">
@@ -1250,7 +1250,7 @@ $utilisateur->readOne();
         <div class="modal-dialog  modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 id="fiche_viewer_title" class="modal-title">VISUALISATION FICHE</h4>
+                    <h4 id="fiche_viewer_title" class="modal-title">Fiche</h4>
                     <a href="#" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </a>
@@ -1302,7 +1302,7 @@ $utilisateur->readOne();
                             </div>
                         </div>
                         <div class="form-group mt-4 text-left">
-                            <label class="text-dark text-left">COMMMNETAIRE</label>
+                            <label class="text-dark text-left">Commentaire</label>
                             <div class="input-group" style="width: 100%;">
                                 <textarea class="form-control pull-right" name="refus_commentaire" id="refus_commentaire"></textarea>
                             </div>
@@ -1375,28 +1375,28 @@ $utilisateur->readOne();
                                 <div class="card">
                                     <div class="card-body">
                                         <div class="form-group">
-                                            <label>NOM</label>
+                                            <label>Nom</label>
                                             <div class="input-group" style="width: 100%;">
                                                 <input type="text" class="form-control pull-right" name="identite_nom" id="identite_nom">
                                             </div>
                                         </div>
 
                                         <div class="form-group">
-                                            <label>POSTNOM</label>
+                                            <label>Postnom</label>
                                             <div class="input-group" style="width: 100%;">
                                                 <input type="text" class="form-control pull-right" name="identite_postnom" id="identite_postnom">
                                             </div>
                                         </div>
 
                                         <div class="form-group">
-                                            <label>PRENOM</label>
+                                            <label>Prénom</label>
                                             <div class="input-group" style="width: 100%;">
                                                 <input type="text" class="form-control pull-right" name="identite_prenom" id="identite_prenom">
                                             </div>
                                         </div>
 
                                         <div class="form-group">
-                                            <label>SEXE</label>
+                                            <label>Sexe</label>
                                             <div class="input-group">
 
                                                 <select class='form-control select2' style='width: 100%;' name='identite_sexe' id='identite_sexe' required>
@@ -1418,19 +1418,19 @@ $utilisateur->readOne();
 
 
                                         <div class="form-group">
-                                            <label>LIEU DE NAISSANCE</label>
+                                            <label>Lieu de naissance</label>
                                             <div class="input-group" style="width: 100%;">
                                                 <input type="text" class="form-control pull-right" name="identite_lieu" id="identite_lieu">
                                             </div>
                                         </div>
                                         <div class="form-group">
-                                            <label>N° TELEPHONE</label>
+                                            <label>N° téléphone</label>
                                             <div class="input-group" style="width: 100%;">
                                                 <input type="text" class="form-control pull-right" name="identite_phone" id="identite_phone">
                                             </div>
                                         </div>
                                         <div class="form-group">
-                                            <label>STATUT<span class="ml-1 text-danger">*</span></label>
+                                            <label>Statut<span class="ml-1 text-danger">*</span></label>
                                             <div class="input-group">
                                                 <select class='form-control select2' style='width: 100%;' name='identite_statut' id='identite_statut' required>
                                                     <option selected='selected' disabled>Veuillez préciser</option>
@@ -2281,7 +2281,7 @@ $utilisateur->readOne();
             ?>
 
             $("#add_line").click(function() {
-                $('#item_titre').html('AJOUT MATERIEL');
+                $('#item_titre').html("Ajouter un matériel");
                 $('#ligne_form').show();
                 $('#item-type').val('0');
                 $('#item_label').val('').change();
@@ -2387,7 +2387,7 @@ $utilisateur->readOne();
                 var mat_id = $('tr.item-row[item-id="' + itemId + '"]').attr('materiel-id');
                 var label = $('tr.item-row[item-id="' + itemId + '"]').find('span.sn').html();
                 var qte = $('tr.item-row[item-id="' + itemId + '"]').find('span.qte').html();
-                $('#item_titre').html('MODIFICATION MATERIEL');
+                $('#item_titre').html("Modifier le matériel");
                 $('#ligne_form').show();
                 $('#item-id').val(itemId);
                 $('#item_label').val(mat_id).change();
@@ -2679,7 +2679,7 @@ $utilisateur->readOne();
 
                     // $('#mainForm #view').val("create_customer");
                     $('#mainForm #view').val("edit_customer");
-                    $('#titre').html('NOUVELLE IDENTIFICATION');
+                    $('#titre').html("Nouvelle identification");
                     //$("#loading_msg").html("Enregistrement en cours...");  
                     var view_mode = "prepare_identification";
                     $.ajax({
@@ -3033,7 +3033,7 @@ $utilisateur->readOne();
                     ClearForm();
                     ClearMaterielsRow();
                     var jeton_actuel = jQuery(this).attr("data-id");
-                    $('#titre').html('MODIFICATION INFORMATIONS IDENTIFICATION');
+                    $('#titre').html("Modifier l'identification");
                     $.ajax({
                         url: "controller.php",
                         dataType: "json",
@@ -3237,7 +3237,7 @@ $utilisateur->readOne();
                 ClearForm();
                 ClearMaterielsRow();
                 var jeton_actuel = jQuery(this).attr("data-id");
-                $('#titre').html('NOUVELLE IDENTIFICATION MEME ADRESSE');
+                $('#titre').html("Nouvelle identification à la même adresse");
                 $.ajax({
                     url: "controller.php",
                     dataType: "json",

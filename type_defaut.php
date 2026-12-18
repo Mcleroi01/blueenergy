@@ -1,7 +1,7 @@
 <?php
 
 // session_start();
-$mnu_title = "Type Defaut";
+$mnu_title = "Types de défaut";
 $page_title = "Liste des Types Defauts";
 $home_page = "index.php";
 $active = "type_defaut";
@@ -169,6 +169,7 @@ $category_id = '10'; //Avenue
 		?>
 		<div class="dashboard-wrapper">
 			<div class="container-fluid  dashboard-content">
+<?php echo Ui::entete($mnu_title); ?>
 
 
 				<div class="row">

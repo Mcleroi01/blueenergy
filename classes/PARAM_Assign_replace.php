@@ -62,7 +62,7 @@ class PARAM_Assign_replace
     //suppression effective
     $query = "DELETE FROM " . $this->table_name . " WHERE id_assign=:id_assign";
     $stmt = $this->connection->prepare($query);
-    $this->id_ = (strip_tags($this->id_));
+    $this->id_ = (strip_tags((string)$this->id_));
     $stmt->bindParam(":id_assign", $this->id_);
     if ($stmt->execute()) {
       //CHANGER ETAT MAINDATA EN NON ASSIGNE APRES EXECUTION

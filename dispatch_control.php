@@ -218,6 +218,7 @@ if ($au_ != '') $page_url .= 'Au=' . urlencode($au_) . '&';
 
 			<form id="mainForm" enctype="multipart/form-data">
 				<div class="container-fluid  dashboard-content">
+<?php echo Ui::entete($mnu_title); ?>
 
 
 					<div class="row">
@@ -266,7 +267,7 @@ if ($au_ != '') $page_url .= 'Au=' . urlencode($au_) . '&';
 													<div class="card-body">
 														<div class="row">
 														<div class="col-sm-12">
-															<div id="record_count" class="font-semi-bold" style="color:#5e6e82;font-size:16px">
+															<div id="record_count" class="font-semi-bold" style="color:var(--encre-2);font-size:16px">
 
 																		<?php echo $total_rows . ' Elément(s)'; ?></div>
 																	<form action="dispatch_control.php" method="get" role="search" id="frm_search_advanced">
@@ -416,7 +417,7 @@ if ($au_ != '') $page_url .= 'Au=' . urlencode($au_) . '&';
 																		<div class="font-medium text-primary client-adress"><?php echo  $row['adresseTexte']; ?></div>
 																	</div>
 																	<div class="col-sm-3">
-																		<div class="text-dark">REFERENCE APPARTEMENT</div>
+																		<div class="text-dark">Référence appartement</div>
 																		<div class="font-medium text-primary client-adress"><?php echo  $row['data']['reference_appartement']; ?></div>
 																	</div>
 																	<div class="col-sm-3 text-center">

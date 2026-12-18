@@ -21,6 +21,7 @@ $logoutAfter = isset($_ENV['LOGOUT_AFTER']) ? floatval($_ENV['LOGOUT_AFTER']) : 
 <!-- SweetAlert Plugin Js -->
 <script src="assets/js/sweetalert.min.js"></script>
 <script src="assets/js/parsley.js"></script>
+<script src="assets/js/portail.js?v=<?php echo filemtime(__DIR__ . '/assets/js/portail.js'); ?>"></script>
 
 <?php if ($autoLogout) : ?>
 	<script>

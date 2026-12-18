@@ -4,6 +4,7 @@
 use PhpOffice\PhpSpreadsheet\IOFactory;
 class AdresseEntity
 {
+	public $user_update;
 
 	public function __construct($db)
 	{
@@ -220,13 +221,20 @@ class AdresseEntity
 		return $row;
 	}
 
+	/** Libellés déjà lus pendant la requête : un rapport redemande les mêmes rues des milliers de fois. */
+	private static $libellesLus = [];
+
 	function GetLabel($_id)
 	{
-		$stmt = $this->connection->prepare('select code,libelle,category_id FROM t_param_adresse_entity where code=:id');
-		$stmt->bindValue(":id", $_id);
-		$stmt->execute();
-		$row = $stmt->fetch(PDO::FETCH_ASSOC);
-		return $row['libelle'] ?? '';
+		$cle = (string)$_id;
+		if (!isset(self::$libellesLus[$cle])) {
+			$stmt = $this->connection->prepare('select code,libelle,category_id FROM t_param_adresse_entity where code=:id');
+			$stmt->bindValue(":id", $_id);
+			$stmt->execute();
+			$row = $stmt->fetch(PDO::FETCH_ASSOC);
+			self::$libellesLus[$cle] = $row['libelle'] ?? '';
+		}
+		return self::$libellesLus[$cle];
 	}
 
 
@@ -266,13 +274,19 @@ class AdresseEntity
 		return $adresse_texte;
 	}
 
+	private static $libelles = [];
+
 	// Nouvelle méthode pour obtenir les détails par ID avec cache
 	function GetDetailById($id)
 	{
 		if (empty($id)) {
 			return ['libelle' => ''];
 		}
-		
+		// Les mêmes communes et quartiers reviennent à chaque ligne d'une liste
+		if (isset(self::$libelles[$id])) {
+			return self::$libelles[$id];
+		}
+
 		$query = "SELECT code, libelle FROM " . $this->table_name . " WHERE code = ?";
 		$stmt = $this->connection->prepare($query);
 		$stmt->bindParam(1, $id);
@@ -283,12 +297,12 @@ class AdresseEntity
 			return $stmt->fetch(PDO::FETCH_ASSOC);
 		});
 		
-		return $row ?: ['libelle' => ''];
+		return self::$libelles[$id] = $row ?: ['libelle' => ''];
 	}
 	
 	function Create()
 	{
-		$this->libelle = strip_tags($this->libelle);
+		$this->libelle = strip_tags((string)$this->libelle);
 		//verification duplicate
 		$query = "select code,libelle,category_id from  " . $this->table_name . " where
 		libelle=:libelle and parent_id=:parent_id";
@@ -307,8 +321,8 @@ class AdresseEntity
 
 		$query = "INSERT INTO " . $this->table_name . "  SET code=:code,category_id=:category_id,parent_id=:parent_id,libelle=:libelle,n_user_create=:n_user_create,datesys=:datesys";
 		$stmt = $this->connection->prepare($query);
-		// $this->code=strip_tags($this->code);
-		$this->n_user_create = strip_tags($this->n_user_create);
+		// $this->code=strip_tags((string)$this->code);
+		$this->n_user_create = strip_tags((string)$this->n_user_create);
 		$this->datesys = date("Y-m-d H:i:s");
 
 		$stmt->bindParam(":code", $this->code);
@@ -349,7 +363,7 @@ class AdresseEntity
 		$query = "UPDATE " . $this->table_name . "  SET  libelle=:libelle,n_user_update=:n_user_update,date_update=:date_update WHERE code=:code";
 		$stmt = $this->connection->prepare($query);
 
-		$this->n_user_update = strip_tags($this->n_user_update);
+		$this->n_user_update = strip_tags((string)$this->n_user_update);
 		$this->date_update = date("Y-m-d H:i:s");
 
 
@@ -372,7 +386,7 @@ class AdresseEntity
 	{
 		$query = "DELETE FROM " . $this->table_name . " WHERE code=:code";
 		$stmt = $this->connection->prepare($query);
-		$this->code = strip_tags($this->code);
+		$this->code = strip_tags((string)$this->code);
 		$stmt->bindParam(":code", $this->code);
 		if ($stmt->execute()) {
 			$result["error"] = 0;
@@ -388,7 +402,7 @@ class AdresseEntity
 	{
 		$query = "SELECT code,category_id,parent_id,libelle FROM " . $this->table_name . " WHERE code = ? 	LIMIT 0,1";
 		$stmt = $this->connection->prepare($query);
-		$this->code = strip_tags($this->code);
+		$this->code = strip_tags((string)$this->code);
 		$stmt->bindParam(1, $this->code);
 		
 		$cacher = new Cacher();
@@ -406,7 +420,7 @@ class AdresseEntity
 			FROM " . $this->table_name . "
 			WHERE parent_id =:id_province order by libelle";
 		$stmt = $this->connection->prepare($query);
-		$id_ = (strip_tags($id_));
+		$id_ = (strip_tags((string)$id_));
 		$stmt->bindParam(":id_province", $id_);
 		$stmt->execute();
 		$liste_ville = array();
@@ -431,7 +445,7 @@ class AdresseEntity
 			FROM " . $this->table_name . "
 			WHERE parent_id =:id_province order by libelle";
 		$stmt = $this->connection->prepare($query);
-		$id_ = (strip_tags($id_));
+		$id_ = (strip_tags((string)$id_));
 		$stmt->bindParam(":id_province", $id_);
 		$stmt->execute();
 		$liste_ville = array();
@@ -467,7 +481,7 @@ class AdresseEntity
 			FROM " . $this->table_name . "
 			WHERE parent_id =:id_province order by libelle";
 		$stmt = $this->connection->prepare($query);
-		$id_ = (strip_tags($id_));
+		$id_ = (strip_tags((string)$id_));
 		$stmt->bindParam(":id_province", $id_);
 		$stmt->execute();
 		return $stmt;
@@ -478,7 +492,7 @@ class AdresseEntity
 			FROM " . $this->table_name . "
 			WHERE parent_id =:id_province order by libelle";
 		$stmt = $this->connection->prepare($query);
-		$id_ = (strip_tags($id_));
+		$id_ = (strip_tags((string)$id_));
 		$stmt->bindParam(":id_province", $id_);
 		$stmt->execute();
 		return $stmt;
@@ -490,7 +504,7 @@ class AdresseEntity
 			FROM " . $this->table_name . "
 			WHERE parent_id =:id_p order by libelle";
 		$stmt = $this->connection->prepare($query);
-		$id_ = (strip_tags($id_));
+		$id_ = (strip_tags((string)$id_));
 		$stmt->bindParam(":id_p", $id_);
 		$stmt->execute();
 		return $stmt;
@@ -501,7 +515,7 @@ class AdresseEntity
 			FROM " . $this->table_name . "
 			WHERE parent_id =:id_p order by libelle";
 		$stmt = $this->connection->prepare($query);
-		$id_ = (strip_tags($id_));
+		$id_ = (strip_tags((string)$id_));
 		$stmt->bindParam(":id_p", $id_);
 		$stmt->execute();
 		return $stmt;
@@ -511,7 +525,7 @@ class AdresseEntity
 	{
 		$query = "SELECT code,category_id,parent_id,libelle FROM " . $this->table_name . " WHERE code = ? 	LIMIT 0,1";
 		$stmt = $this->connection->prepare($query);
-		$this->code = strip_tags($this->code);
+		$this->code = strip_tags((string)$this->code);
 		$stmt->bindParam(1, $this->code);
 		$stmt->execute();
 		$row = $stmt->fetch(PDO::FETCH_ASSOC);

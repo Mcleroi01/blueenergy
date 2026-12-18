@@ -241,7 +241,7 @@ switch ($view) {
 		$cacher = new Cacher();
 
 		$cacher->setPrefix("journal-visite");
-		$cacheMetaData = [$search_item, $search_term, $du, $au, $from_record_num, $records_per_page, $utilisateur->site_id, $filtre];
+		$cacheMetaData = [$search_item, $search_term, $du, $au, $from_record_num, $records_per_page, $utilisateur->code_utilisateur, $utilisateur->site_id, $filtre];
 
 		if ($view_mode == "date_only") {
 			$cacheKey = ["search-advanced-date-only", ...$cacheMetaData];
@@ -370,7 +370,7 @@ switch ($view) {
 				// var_dump($utilisateur);
 				// exit;
 				$chef_equipe = $utilisateur->GetUserDetailName($technician['chef_equipe_id']);
-				$date_rdvs = trim($row_["date_rendez_vous_prev"]);
+				$date_rdvs = trim((string)$row_["date_rendez_vous_prev"]);
 				if ($date_rdvs != '') {
 					$date_rdvs = ' <span class="badge badge-info">' . $row_["date_rendez_vous_prev"] . '</span>';
 				}

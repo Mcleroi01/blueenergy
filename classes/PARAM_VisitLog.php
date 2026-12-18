@@ -2,6 +2,7 @@
 
 class PARAM_VisitLog
 {
+    public $id_;
 
   public function __construct($db)
   {
@@ -51,7 +52,7 @@ class PARAM_VisitLog
     //suppression effective
     $query = "DELETE FROM " . $this->table_name . " WHERE ref_log_visite=:ref_log_visite";
     $stmt = $this->connection->prepare($query);
-    $this->id_ = (strip_tags($this->id_));
+    $this->id_ = (strip_tags((string)$this->id_));
     $stmt->bindParam(":ref_log_visite", $this->ref_log_visite);
     if ($stmt->execute()) {
 
@@ -88,17 +89,17 @@ statut_accessibilite=:statut_accessibilite,n_user_create=:n_user_create,
 num_pa=:num_pa,type_motif_visite=:type_motif_visite,site_id=:site_id,cvs_id=:cvs_id,commentaire=:commentaire,date_rendez_vous=:date_rendez_vous";
 
     $stmt = $this->connection->prepare($query);
-    $this->ref_log_visite = strip_tags($this->ref_log_visite);
-    $this->ref_adresse = $id_adress; // strip_tags($this->ref_adresse);
-    $this->statut_accessibilite = strip_tags($this->statut_accessibilite);
-    $this->n_user_create = strip_tags($this->n_user_create);
-    $this->num_pa = strip_tags($this->num_pa);
-    $this->type_motif_visite = strip_tags($this->type_motif_visite);
-    $this->site_id = strip_tags($this->site_id);
-    $this->cvs_id = strip_tags($this->cvs_id);
-    $this->commentaire = strip_tags($this->commentaire);
-    $this->date_rendez_vous = strip_tags($this->date_rendez_vous);
-    $this->is_sync = 0; //strip_tags($this->is_sync);
+    $this->ref_log_visite = strip_tags((string)$this->ref_log_visite);
+    $this->ref_adresse = $id_adress; // strip_tags((string)$this->ref_adresse);
+    $this->statut_accessibilite = strip_tags((string)$this->statut_accessibilite);
+    $this->n_user_create = strip_tags((string)$this->n_user_create);
+    $this->num_pa = strip_tags((string)$this->num_pa);
+    $this->type_motif_visite = strip_tags((string)$this->type_motif_visite);
+    $this->site_id = strip_tags((string)$this->site_id);
+    $this->cvs_id = strip_tags((string)$this->cvs_id);
+    $this->commentaire = strip_tags((string)$this->commentaire);
+    $this->date_rendez_vous = strip_tags((string)$this->date_rendez_vous);
+    $this->is_sync = 0; //strip_tags((string)$this->is_sync);
 
     $stmt->bindParam(":ref_log_visite", $this->ref_log_visite);
     $stmt->bindParam(":ref_adresse", $this->ref_adresse);

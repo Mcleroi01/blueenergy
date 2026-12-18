@@ -218,64 +218,65 @@ function badge_raison($code)
 <head>
 	<?php include_once "layout_style.php"; ?>
 	<style>
-		.cd { --cd-vert: #1f9d55; --cd-orange: #e08a00; --cd-rouge: #d64545; --cd-bleu: #2f6fd6; --cd-gris: #6b7280; --cd-bord: #e5e7eb; --cd-fond: #f8fafc; }
-		.cd .cd-tete { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: flex-start; margin-bottom: 1.25rem; }
-		.cd .cd-tete h2 { margin: 0 0 .25rem; font-weight: 600; }
+		.cd { --cd-vert: var(--succes); --cd-orange: var(--alerte); --cd-rouge: var(--danger); --cd-bleu: var(--bleu-600); --cd-gris: var(--encre-3); --cd-bord: var(--filet); --cd-fond: var(--survol); }
+		.cd .cd-tete { margin-bottom: 1.25rem; }
+		.cd .cd-analyse { margin-top: 12px; }
 		.cd .cd-sous { color: var(--cd-gris); margin: 0; max-width: 720px; }
 		.cd .cd-analyse { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
 		.cd .cd-analyse small { color: var(--cd-gris); }
-		.cd .cd-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .75rem; margin-bottom: 1.25rem; }
-		.cd .cd-kpi { background: #fff; border: 1px solid var(--cd-bord); border-radius: 10px; padding: .9rem 1rem; display: block; color: inherit; text-decoration: none; transition: box-shadow .15s, transform .15s; border-left: 4px solid var(--c, var(--cd-bleu)); }
-		.cd a.cd-kpi:hover { box-shadow: 0 4px 14px rgba(0, 0, 0, .08); transform: translateY(-1px); text-decoration: none; color: inherit; }
-		.cd .cd-kpi .n { font-size: 1.9rem; font-weight: 700; line-height: 1.1; color: var(--c, var(--cd-bleu)); }
+		.cd .cd-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin-bottom: 1.25rem; }
+		.cd .cd-kpi { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; align-content: start; padding: 18px; border: 1px solid var(--filet); border-radius: 18px; background-color: var(--surface); color: var(--encre-2); text-decoration: none; transition: box-shadow .15s; }
+		.cd .cd-kpi .pt-pastille { grid-row: 1 / 3; }
+		.cd .cd-kpi .d { grid-column: 1 / -1; margin-top: 8px; }
+		.cd a.cd-kpi:hover { box-shadow: 0 10px 26px rgba(13, 47, 67, .14); color: var(--encre); }
+		.cd .cd-kpi .n { font-size: 1.9rem; font-weight: 700; line-height: 1; color: var(--encre); }
 		.cd .cd-kpi .l { font-weight: 600; }
-		.cd .cd-kpi .d { color: var(--cd-gris); font-size: .8rem; }
+		.cd .cd-kpi .d { font-size: 14px; }
 		.cd .cd-onglets { display: flex; flex-wrap: wrap; gap: .25rem; border-bottom: 1px solid var(--cd-bord); margin-bottom: 1rem; }
 		.cd .cd-onglets a { padding: .55rem .9rem; color: var(--cd-gris); border-bottom: 3px solid transparent; margin-bottom: -1px; text-decoration: none; font-weight: 500; }
-		.cd .cd-onglets a.actif { color: #111; border-bottom-color: var(--cd-bleu); }
-		.cd .cd-onglets .cpt { display: inline-block; min-width: 1.6rem; padding: 0 .4rem; margin-left: .3rem; border-radius: 1rem; background: #eef2f7; font-size: .75rem; text-align: center; color: #333; }
-		.cd .cd-onglets a.actif .cpt { background: var(--cd-bleu); color: #fff; }
+		.cd .cd-onglets a.actif { color: var(--m-encre); border-bottom-color: var(--m); }
+		.cd .cd-onglets .cpt { display: inline-block; min-width: 1.6rem; padding: 0 .4rem; margin-left: .3rem; border-radius: 1rem; background: var(--et-neutre-fond); font-size: 13px; text-align: center; color: var(--et-neutre); }
+		.cd .cd-onglets a.actif .cpt { background: var(--m-fort); color: #fff; }
 		.cd .cd-filtres { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: .75rem; }
 		.cd .cd-filtres .form-control { width: auto; min-width: 150px; }
 		.cd .cd-filtres .cd-recherche { flex: 1 1 220px; max-width: 320px; }
 		.cd .cd-puces { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
-		.cd .cd-puce { border: 1px solid var(--cd-bord); background: #fff; border-radius: 1rem; padding: .2rem .7rem; font-size: .82rem; color: #333; text-decoration: none; }
+		.cd .cd-puce { border: 1px solid var(--cd-bord); background: var(--surface); border-radius: 1rem; padding: .2rem .7rem; font-size: 14px; color: var(--encre); text-decoration: none; }
 		.cd .cd-puce:hover { background: var(--cd-fond); text-decoration: none; }
-		.cd .cd-puce.actif { background: #111827; border-color: #111827; color: #fff; }
+		.cd .cd-puce.actif { background: var(--bleu-900); border-color: var(--bleu-900); color: #fff; }
 		.cd .cd-puce b { margin-left: .25rem; }
-		.cd .cd-raison { display: inline-block; font-size: .74rem; padding: .15rem .5rem; border-radius: .3rem; margin: 0 .2rem .2rem 0; cursor: help; white-space: nowrap; }
-		.cd .cd-raison-ok { background: #e8f1ff; color: #1d4ed8; }
-		.cd .cd-raison-ko { background: #fdecec; color: #b42318; }
-		.cd .cd-type { font-size: .72rem; padding: .15rem .45rem; border-radius: .3rem; white-space: nowrap; }
-		.cd .cd-type-inv { background: #fff4e5; color: #9a5b00; }
-		.cd .cd-type-ne { background: #f3e8ff; color: #6b21a8; }
-		.cd table.cd-table { background: #fff; margin-bottom: 0; }
-		.cd .cd-table th { background: var(--cd-fond); font-size: .78rem; text-transform: uppercase; letter-spacing: .02em; color: var(--cd-gris); border-top: 0; white-space: nowrap; }
-		.cd .cd-table td { vertical-align: middle; font-size: .9rem; }
-		.cd .cd-table tr.sel td { background: #eef5ff; }
-		.cd .cd-num { font-family: SFMono-Regular, Consolas, monospace; font-weight: 600; font-size: .95rem; }
-		.cd .cd-fiche { font-family: SFMono-Regular, Consolas, monospace; font-size: .72rem; color: var(--cd-gris); }
+		.cd .cd-raison { display: inline-block; font-size: 13px; padding: .15rem .5rem; border-radius: .3rem; margin: 0 .2rem .2rem 0; cursor: help; white-space: nowrap; }
+		.cd .cd-raison-ok { background: var(--et-info-fond); color: var(--et-info); }
+		.cd .cd-raison-ko { background: var(--et-danger-fond); color: var(--et-danger); }
+		.cd .cd-type { font-size: 13px; padding: .15rem .45rem; border-radius: .3rem; white-space: nowrap; }
+		.cd .cd-type-inv { background: var(--et-alerte-fond); color: var(--et-alerte); }
+		.cd .cd-type-ne { background: var(--et-neutre-fond); color: var(--et-neutre); }
+		.cd table.cd-table { background: var(--surface); margin-bottom: 0; }
+				.cd .cd-table td { vertical-align: middle; font-size: .9rem; }
+		.cd .cd-table tr.sel td { background: var(--survol); }
+		.cd .cd-num { font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; }
+		.cd .cd-fiche { font-size: 13px; color: var(--cd-gris); }
 		.cd .cd-actions-l { white-space: nowrap; text-align: right; }
-		.cd .cd-actions-l .btn { padding: .2rem .5rem; font-size: .8rem; }
-		.cd .cd-barre { position: sticky; bottom: 0; z-index: 20; display: none; align-items: center; flex-wrap: wrap; gap: .5rem; background: #111827; color: #fff; padding: .6rem .9rem; border-radius: 10px; margin-top: .75rem; box-shadow: 0 -4px 18px rgba(0, 0, 0, .18); }
+		.cd .cd-actions-l .btn { padding: .2rem .5rem; font-size: 14px; }
+		.cd .cd-barre { position: sticky; bottom: 0; z-index: 20; display: none; align-items: center; flex-wrap: wrap; gap: .5rem; background: var(--bleu-900); color: #fff; padding: .6rem .9rem; border-radius: 12px; margin-top: .75rem; box-shadow: 0 -4px 18px rgba(0, 0, 0, .18); }
 		.cd .cd-barre.visible { display: flex; }
 		.cd .cd-barre .grow { flex: 1; }
-		.cd .cd-vide { text-align: center; padding: 3rem 1rem; background: #fff; border: 1px dashed var(--cd-bord); border-radius: 10px; }
+		.cd .cd-vide { text-align: center; padding: 3rem 1rem; background: var(--surface); border: 1px solid var(--cd-bord); border-radius: 16px; }
 		.cd .cd-vide i { font-size: 2.5rem; color: var(--cd-vert); margin-bottom: .75rem; }
-		.cd .cd-aide { background: #fff; border: 1px solid var(--cd-bord); border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 1.25rem; }
+		.cd .cd-aide { background: var(--surface); border: 1px solid var(--cd-bord); border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1.25rem; }
 		.cd .cd-aide ol { margin: .5rem 0 0; padding-left: 1.2rem; }
 		.cd .cd-aide li { margin-bottom: .3rem; }
 		.cd .cd-detail { font-size: .85rem; }
 		.cd .cd-flash ul { margin: .5rem 0 0; padding-left: 1.2rem; max-height: 220px; overflow: auto; }
 		.cd .cd-pagination { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; color: var(--cd-gris); font-size: .85rem; }
 		#cdModalReassigner .cd-ctl-liste { max-height: 320px; overflow: auto; border: 1px solid var(--cd-bord); border-radius: 6px; }
-		#cdModalReassigner .cd-ctl-groupe { background: #f8fafc; font-size: .75rem; font-weight: 600; text-transform: uppercase; color: #6b7280; padding: .35rem .75rem; position: sticky; top: 0; }
-		#cdModalReassigner .cd-ctl { display: flex; align-items: center; gap: .5rem; padding: .45rem .75rem; border-top: 1px solid #f1f5f9; cursor: pointer; margin: 0; font-weight: normal; }
-		#cdModalReassigner .cd-ctl:hover { background: #f1f7ff; }
-		#cdModalReassigner .cd-ctl small { color: #6b7280; }
+		#cdModalReassigner .cd-ctl-groupe { background: var(--surface-2); font-size: 14px; font-weight: 600; color: var(--encre-3); padding: .35rem .75rem; position: sticky; top: 0; }
+		#cdModalReassigner .cd-ctl { display: flex; align-items: center; gap: .5rem; padding: .45rem .75rem; border-top: 1px solid var(--filet); cursor: pointer; margin: 0; font-weight: normal; }
+		#cdModalReassigner .cd-ctl:hover { background: var(--survol); }
+		#cdModalReassigner .cd-ctl small { color: var(--encre-3); }
 		#cdModalReassigner .cd-ctl.incomplet { opacity: .55; }
-		#cdModalReassigner .cd-ctl input[type=radio] { position: static !important; opacity: 1 !important; visibility: visible !important; display: inline-block !important; width: 16px; height: 16px; margin: 0; flex: none; accent-color: #1f9d55; }
-		#cdModalReassigner .cd-ctl.choisi { background: #e7f6ec; box-shadow: inset 3px 0 0 #1f9d55; }
+		#cdModalReassigner .cd-ctl input[type=radio] { position: static !important; opacity: 1 !important; visibility: visible !important; display: inline-block !important; width: 16px; height: 16px; margin: 0; flex: none; accent-color: var(--succes); }
+		#cdModalReassigner .cd-ctl.choisi { background: var(--succes-fond); box-shadow: inset 3px 0 0 var(--succes); }
 		@media (max-width: 575.98px) {
 			.cd .cd-filtres .form-control { min-width: 0; width: 100%; }
 			.cd .cd-filtres .cd-recherche { max-width: none; }
@@ -296,7 +297,7 @@ function badge_raison($code)
 
 					<div class="cd-tete">
 						<div>
-							<h2><i class="fas fa-search text-primary"></i> Compteurs disparus</h2>
+							<div class="page-header"><h2>Compteurs disparus</h2></div>
 							<p class="cd-sous">Compteurs envoyés en assignation de contrôle qui n'apparaissent dans aucune liste. Récupérez-les en un clic : ils retournent chez un contrôleur, ou redeviennent assignables.</p>
 						</div>
 						<?php if ($tables_ok) { ?>
@@ -351,22 +352,26 @@ function badge_raison($code)
 						<?php } else { ?>
 
 							<div class="cd-kpis">
-								<a class="cd-kpi" style="--c: var(--cd-rouge)" href="<?php echo h(url_cd(['statut' => 'A_TRAITER'], ['type', 'raison', 'reass', 'page', 'q', 'site'])); ?>">
+								<a class="cd-kpi" href="<?php echo h(url_cd(['statut' => 'A_TRAITER'], ['type', 'raison', 'reass', 'page', 'q', 'site'])); ?>">
+									<?php echo Ui::pastille('exclamation'); ?>
 									<div class="n"><?php echo number_format($ind['total'], 0, ',', ' '); ?></div>
 									<div class="l">À traiter</div>
 									<div class="d"><?php echo $ind['invisibles']; ?> invisible(s) · <?php echo $ind['non_enregistres']; ?> jamais enregistré(s)</div>
 								</a>
-								<a class="cd-kpi" style="--c: var(--cd-vert)" href="<?php echo h(url_cd(['statut' => 'A_TRAITER', 'reass' => '1'], ['raison', 'page'])); ?>">
+								<a class="cd-kpi" href="<?php echo h(url_cd(['statut' => 'A_TRAITER', 'reass' => '1'], ['raison', 'page'])); ?>">
+									<?php echo Ui::pastille('check'); ?>
 									<div class="n"><?php echo number_format($ind['reassignables'], 0, ',', ' '); ?></div>
 									<div class="l">Récupérables en 1 clic</div>
 									<div class="d">Il suffit de choisir un contrôleur</div>
 								</a>
-								<a class="cd-kpi" style="--c: var(--cd-orange)" href="<?php echo h(url_cd(['statut' => 'A_TRAITER', 'reass' => '0'], ['raison', 'page'])); ?>">
+								<a class="cd-kpi" href="<?php echo h(url_cd(['statut' => 'A_TRAITER', 'reass' => '0'], ['raison', 'page'])); ?>">
+									<?php echo Ui::pastille('edit'); ?>
 									<div class="n"><?php echo number_format($ind['a_corriger'], 0, ',', ' '); ?></div>
 									<div class="l">Fiche à corriger</div>
 									<div class="d">Donnée manquante (client, adresse…) : corriger puis « Revérifier », ou libérer</div>
 								</a>
-								<a class="cd-kpi" style="--c: var(--cd-bleu)" href="<?php echo h(url_cd(['statut' => 'RECUPERE'], ['type', 'raison', 'reass', 'page'])); ?>">
+								<a class="cd-kpi" href="<?php echo h(url_cd(['statut' => 'RECUPERE'], ['type', 'raison', 'reass', 'page'])); ?>">
+									<?php echo Ui::pastille('undo'); ?>
 									<div class="n"><?php echo number_format($recuperes, 0, ',', ' '); ?></div>
 									<div class="l">Déjà récupérés</div>
 									<div class="d"><?php echo $compteurs['RECUPERE']; ?> réassigné(s) · <?php echo $compteurs['LIBERE']; ?> libéré(s) · <?php echo $compteurs['RESOLU']; ?> résolu(s) ailleurs</div>
@@ -411,7 +416,7 @@ function badge_raison($code)
 									</select>
 								<?php } ?>
 								<?php if ($filtres['raison'] !== '') { ?><input type="hidden" name="raison" value="<?php echo h($filtres['raison']); ?>"><?php } ?>
-								<button class="btn btn-sm btn-dark"><i class="fas fa-filter"></i> Filtrer</button>
+								<button class="btn btn-sm btn-secondary"><i class="fas fa-filter"></i> Filtrer</button>
 								<?php if ($filtreActif) { ?>
 									<a class="btn btn-sm btn-link" href="<?php echo h(url_cd([], ['type', 'raison', 'site', 'q', 'reass', 'page'])); ?>">Effacer les filtres</a>
 								<?php } ?>

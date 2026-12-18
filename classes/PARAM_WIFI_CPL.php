@@ -20,7 +20,7 @@ class PARAM_WIFI_CPL
   {
     $query = "SELECT * FROM " . $this->table_name . " WHERE code = ? 	LIMIT 0,1";
     $stmt = $this->connection->prepare($query);
-    $this->code = strip_tags($this->code);
+    $this->code = strip_tags((string)$this->code);
     $stmt->bindParam(1, $this->code);
     $stmt->execute();
     $row = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -30,7 +30,7 @@ class PARAM_WIFI_CPL
   {
     $query = "SELECT * FROM " . $this->table_name . " WHERE code = ? 	LIMIT 0,1";
     $stmt = $this->connection->prepare($query);
-    $this->code = strip_tags($this->code);
+    $this->code = strip_tags((string)$this->code);
     $stmt->bindParam(1, $this->code);
     $stmt->execute();
     $row = $stmt->fetch(PDO::FETCH_ASSOC);

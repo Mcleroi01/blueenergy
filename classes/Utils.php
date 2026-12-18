@@ -192,7 +192,7 @@ class Utils
 	{
 		if (isset($SERVER[$var_name])) {
 			// echo $var_name.'='.$POST[$var_name].'<br>';
-			return strip_tags($SERVER[$var_name]);
+			return strip_tags((string)$SERVER[$var_name]);
 		}
 		return '';
 	}
@@ -202,14 +202,14 @@ class Utils
 		//$_SERVER['REMOTE_ADDR']
 		if (isset($SERVER['REMOTE_ADDR'])) {
 			// echo $var_name.'='.$POST[$var_name].'<br>';
-			return strip_tags($SERVER['REMOTE_ADDR']);
+			return strip_tags((string)$SERVER['REMOTE_ADDR']);
 		}
 		return '';
 	}
 
 	public static function StripTAG($code)
 	{
-		return strip_tags($code);
+		return strip_tags((string)$code);
 	}
 
 	public static function uniqUid($table, $key_fld, $connection)

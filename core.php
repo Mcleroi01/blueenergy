@@ -55,6 +55,33 @@ if ($utilisateur->is_logged_in()) {
 
 
 
+// Recherches des listes : seulement de la lecture. La session est rendue tout de suite,
+// sinon les requêtes d'un même utilisateur s'attendent l'une l'autre.
+$lecture_seule = strncmp((string)($_GET['view'] ?? ''), 'search_view_', 12) === 0;
+if ($lecture_seule && session_status() === PHP_SESSION_ACTIVE) {
+    session_write_close();
+}
+
+// Pages et listes compressées (environ 10 fois plus légères). Les exports, images et téléchargements ne sont pas touchés.
+if (PHP_SAPI !== 'cli' && !ini_get('zlib.output_compression') && strpos($_SERVER['HTTP_ACCEPT_ENCODING'] ?? '', 'gzip') !== false
+    && ($lecture_seule || strncmp(basename($_SERVER['SCRIPT_NAME'] ?? ''), 'controller', 10) !== 0)
+    && basename(dirname($_SERVER['SCRIPT_NAME'] ?? '')) !== 'reporting' && !isset($_GET['export'])) {
+    ob_start(function ($texte, $phase) {
+        $entier = ($phase & PHP_OUTPUT_HANDLER_START) && ($phase & PHP_OUTPUT_HANDLER_FINAL) && !($phase & PHP_OUTPUT_HANDLER_CLEAN);
+        if (!$entier || strlen($texte) < 1024 || headers_sent()) {
+            return $texte;
+        }
+        foreach (headers_list() as $h) {
+            if (preg_match('~^(Content-(Disposition|Encoding|Length)|Location):|^Content-Type:(?!\s*(text/html|application/json))~i', $h)) {
+                return $texte;
+            }
+        }
+        header('Content-Encoding: gzip');
+        header('Vary: Accept-Encoding');
+        return gzencode($texte, 5);
+    });
+}
+
 // echo FS_PATH;
 // Include visitor log script 
 // var_dump(FS_PATH);

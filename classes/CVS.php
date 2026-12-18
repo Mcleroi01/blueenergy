@@ -2,6 +2,8 @@
 
 class CVS
 {
+    public $user_create;
+    public $user_update;
 
   public function __construct($db)
   {
@@ -31,8 +33,8 @@ class CVS
   {
 
 
-    $this->code = strip_tags($this->code);
-    $this->libelle = strip_tags($this->libelle);
+    $this->code = strip_tags((string)$this->code);
+    $this->libelle = strip_tags((string)$this->libelle);
     //verification duplicate
     $query = "select code,libelle from  " . $this->table_name . " where
 		libelle=:libelle";
@@ -56,18 +58,18 @@ class CVS
     }
     $query = "INSERT INTO " . $this->table_name . "  SET code=:code,libelle=:libelle,n_user_create=:n_user_create,code_province=:code_province,id_commune=:id_commune,id_site=:id_site";
     $stmt = $this->connection->prepare($query);
-    // $this->id_organisme=strip_tags($this->id_organisme);
-    //$this->n_user_create=strip_tags($this->n_user_create);
-    //$this->annule=strip_tags($this->annule);
-    //$this->n_user_annule=strip_tags($this->n_user_annule);
-    //$this->motif_annulation=strip_tags($this->motif_annulation);
-    //$this->date_synchro=strip_tags($this->date_synchro);
-    //$this->is_sync=strip_tags($this->is_sync);
-    $this->code_province = strip_tags($this->code_province);
-    $this->id_site = strip_tags($this->id_site);
-    //$this->date_annule=strip_tags($this->date_annule);
-    //$this->activated=strip_tags($this->activated);
-    $this->id_commune = strip_tags($this->id_commune);
+    // $this->id_organisme=strip_tags((string)$this->id_organisme);
+    //$this->n_user_create=strip_tags((string)$this->n_user_create);
+    //$this->annule=strip_tags((string)$this->annule);
+    //$this->n_user_annule=strip_tags((string)$this->n_user_annule);
+    //$this->motif_annulation=strip_tags((string)$this->motif_annulation);
+    //$this->date_synchro=strip_tags((string)$this->date_synchro);
+    //$this->is_sync=strip_tags((string)$this->is_sync);
+    $this->code_province = strip_tags((string)$this->code_province);
+    $this->id_site = strip_tags((string)$this->id_site);
+    //$this->date_annule=strip_tags((string)$this->date_annule);
+    //$this->activated=strip_tags((string)$this->activated);
+    $this->id_commune = strip_tags((string)$this->id_commune);
     $this->datesys = date("Y-m-d H:i:s");
 
     $stmt->bindParam(":code", $this->code);
@@ -118,8 +120,8 @@ class CVS
   function Modifier()
   {
 
-    $this->code = strip_tags($this->code);
-    $this->libelle = strip_tags($this->libelle);
+    $this->code = strip_tags((string)$this->code);
+    $this->libelle = strip_tags((string)$this->libelle);
     //VERIFICATION DUPLICATE
     $query = "select code,libelle from  " . $this->table_name . " where
 		libelle=:libelle";
@@ -138,19 +140,19 @@ class CVS
 
     $query = "UPDATE " . $this->table_name . "  SET libelle=:libelle,n_user_update=:n_user_update,date_update=:date_update,is_sync=:is_sync,code_province=:code_province,id_commune=:id_commune,id_site=:id_site WHERE code=:code";
     $stmt = $this->connection->prepare($query);
-    $this->n_user_update = strip_tags($this->n_user_update);
-    $this->date_update = strip_tags($this->date_update);
-    // $this->annule=strip_tags($this->annule);
-    // $this->n_user_annule=strip_tags($this->n_user_annule);
-    //$this->motif_annulation=strip_tags($this->motif_annulation);
-    // $this->date_synchro=strip_tags($this->date_synchro);
-    $this->is_sync = 0; //strip_tags($this->is_sync);
-    $this->code_province = strip_tags($this->code_province);
-    $this->id_site = strip_tags($this->id_site);
-    // $this->date_annule=strip_tags($this->date_annule);
-    // $this->activated=strip_tags($this->activated);
-    $this->id_commune = strip_tags($this->id_commune);
-    //$this->id_organisme=strip_tags($this->id_organisme);
+    $this->n_user_update = strip_tags((string)$this->n_user_update);
+    $this->date_update = strip_tags((string)$this->date_update);
+    // $this->annule=strip_tags((string)$this->annule);
+    // $this->n_user_annule=strip_tags((string)$this->n_user_annule);
+    //$this->motif_annulation=strip_tags((string)$this->motif_annulation);
+    // $this->date_synchro=strip_tags((string)$this->date_synchro);
+    $this->is_sync = 0; //strip_tags((string)$this->is_sync);
+    $this->code_province = strip_tags((string)$this->code_province);
+    $this->id_site = strip_tags((string)$this->id_site);
+    // $this->date_annule=strip_tags((string)$this->date_annule);
+    // $this->activated=strip_tags((string)$this->activated);
+    $this->id_commune = strip_tags((string)$this->id_commune);
+    //$this->id_organisme=strip_tags((string)$this->id_organisme);
     $this->date_update = date("Y-m-d H:i:s");
 
     $stmt->bindParam(":code", $this->code);
@@ -206,7 +208,7 @@ class CVS
   {
     $query = "DELETE FROM " . $this->table_name . " WHERE code=:code";
     $stmt = $this->connection->prepare($query);
-    $this->code = strip_tags($this->code);
+    $this->code = strip_tags((string)$this->code);
     $stmt->bindParam(":code", $this->code);
     if ($stmt->execute()) {
       $result["error"] = 0;
@@ -239,7 +241,7 @@ class CVS
     $items = array();
     $query = "SELECT * FROM " . $this->table_name . " WHERE code = ? 	LIMIT 0,1";
     $stmt = $this->connection->prepare($query);
-    $this->code = strip_tags($this->code);
+    $this->code = strip_tags((string)$this->code);
     $stmt->bindParam(1, $this->code);
     $stmt->execute();
     $row = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -260,7 +262,7 @@ class CVS
   {
     $query = "SELECT * FROM " . $this->table_name . " WHERE code = ? 	LIMIT 0,1";
     $stmt = $this->connection->prepare($query);
-    $this->code = strip_tags($this->code);
+    $this->code = strip_tags((string)$this->code);
     $stmt->bindParam(1, $this->code);
 
     $cacher = new Cacher();
@@ -269,8 +271,8 @@ class CVS
       return $stmt->fetch(PDO::FETCH_ASSOC);
     });
     
-    $this->code = $row['code'];
-    $this->libelle = $row['libelle'];
+    $this->code = $row['code'] ?? '';
+    $this->libelle = $row['libelle'] ?? '';
   }
 
   function GetCommuneCVS($id_commune)
@@ -279,7 +281,7 @@ class CVS
 			FROM " . $this->table_name . "
 			WHERE id_commune =:id_commune";
     $stmt = $this->connection->prepare($query);
-    $id_commune = (strip_tags($id_commune));
+    $id_commune = (strip_tags((string)$id_commune));
     $stmt->bindParam(":id_commune", $id_commune);
     $stmt->execute();
     return $stmt;
@@ -290,7 +292,7 @@ class CVS
 			FROM " . $this->table_name . "
 			WHERE id_site =:id_site  and annule=0";
     $stmt = $this->connection->prepare($query);
-    $id_site = (strip_tags($id_site));
+    $id_site = (strip_tags((string)$id_site));
     $stmt->bindParam(":id_site", $id_site);
     $stmt->execute();
     return $stmt;

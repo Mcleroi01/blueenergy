@@ -26,11 +26,11 @@ class Commune
   {
     $query = "INSERT INTO " . $this->table_name . "  SET code=:code,libelle=:libelle,id_province=:id_province,n_user_create=:n_user_create,is_sync=:is_sync";
     $stmt = $this->connection->prepare($query);
-    $this->code = strip_tags($this->code);
-    $this->libelle = strip_tags($this->libelle);
-    $this->id_province = strip_tags($this->id_province);
-    $this->n_user_create = strip_tags($this->n_user_create);
-    $this->is_sync = 0; //strip_tags($this->is_sync);
+    $this->code = strip_tags((string)$this->code);
+    $this->libelle = strip_tags((string)$this->libelle);
+    $this->id_province = strip_tags((string)$this->id_province);
+    $this->n_user_create = strip_tags((string)$this->n_user_create);
+    $this->is_sync = 0; //strip_tags((string)$this->is_sync);
     $this->datesys = date("Y-m-d H:i:s");
 
     $stmt->bindParam(":code", $this->code);
@@ -54,7 +54,7 @@ class Commune
 			FROM " . $this->table_name . "
 			WHERE id_province =:id_province";
     $stmt = $this->connection->prepare($query);
-    $id_ = (strip_tags($id_));
+    $id_ = (strip_tags((string)$id_));
     $stmt->bindParam(":id_province", $id_);
     $stmt->execute();
     return $stmt;
@@ -63,16 +63,16 @@ class Commune
   {
     $query = "UPDATE " . $this->table_name . "  SET libelle=:libelle,id_province=:id_province,n_user_update=:n_user_update,date_update=:date_update WHERE code=:code";
     $stmt = $this->connection->prepare($query);
-    $this->code = strip_tags($this->code);
-    $this->libelle = strip_tags($this->libelle);
-    $this->id_province = strip_tags($this->id_province);
-    $this->n_user_update = strip_tags($this->n_user_update);
-    $this->date_update = strip_tags($this->date_update);
-    /* $this->annule=strip_tags($this->annule);
-   $this->n_user_annule=strip_tags($this->n_user_annule);
-   $this->motif_annulation=strip_tags($this->motif_annulation);
-   $this->date_synchro=strip_tags($this->date_synchro);
-   $this->is_sync=strip_tags($this->is_sync);*/
+    $this->code = strip_tags((string)$this->code);
+    $this->libelle = strip_tags((string)$this->libelle);
+    $this->id_province = strip_tags((string)$this->id_province);
+    $this->n_user_update = strip_tags((string)$this->n_user_update);
+    $this->date_update = strip_tags((string)$this->date_update);
+    /* $this->annule=strip_tags((string)$this->annule);
+   $this->n_user_annule=strip_tags((string)$this->n_user_annule);
+   $this->motif_annulation=strip_tags((string)$this->motif_annulation);
+   $this->date_synchro=strip_tags((string)$this->date_synchro);
+   $this->is_sync=strip_tags((string)$this->is_sync);*/
     $this->date_update = date("Y-m-d H:i:s");
 
     $stmt->bindParam(":code", $this->code);
@@ -95,7 +95,7 @@ class Commune
   {
     $query = "DELETE FROM " . $this->table_name . " WHERE code=:code";
     $stmt = $this->connection->prepare($query);
-    $this->code = strip_tags($this->code);
+    $this->code = strip_tags((string)$this->code);
     $stmt->bindParam(":code", $this->code);
     if ($stmt->execute()) {
       $result["error"] = 0;
@@ -111,7 +111,7 @@ class Commune
   {
     $query = "SELECT * FROM " . $this->table_name . " WHERE code = ? 	LIMIT 0,1";
     $stmt = $this->connection->prepare($query);
-    $this->code = strip_tags($this->code);
+    $this->code = strip_tags((string)$this->code);
     $stmt->bindParam(1, $this->code);
     $stmt->execute();
     $row = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -122,7 +122,7 @@ class Commune
   {
     $query = "SELECT * FROM " . $this->table_name . " WHERE code = ? 	LIMIT 0,1";
     $stmt = $this->connection->prepare($query);
-    $this->code = strip_tags($this->code);
+    $this->code = strip_tags((string)$this->code);
     $stmt->bindParam(1, $this->code);
     $stmt->execute();
     $row = $stmt->fetch(PDO::FETCH_ASSOC);

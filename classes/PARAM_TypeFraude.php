@@ -29,10 +29,10 @@ class PARAM_TypeFraude
 
       $query_avoid = "select code_label,libelle from " . $this->table_name . " where code_label=:code_label OR libelle=:libelle";
       $stmt_avoid = $this->connection->prepare($query_avoid);
-      $this->code = strip_tags($this->code);
-      $this->libelle = strip_tags($this->libelle);
-      $this->code_label = strip_tags($this->code_label);
-      $this->n_user_create = strip_tags($this->n_user_create);
+      $this->code = strip_tags((string)$this->code);
+      $this->libelle = strip_tags((string)$this->libelle);
+      $this->code_label = strip_tags((string)$this->code_label);
+      $this->n_user_create = strip_tags((string)$this->n_user_create);
       $this->datesys = date("Y-m-d H:i:s");
 
       $stmt_avoid->bindValue(":libelle", $this->libelle);
@@ -69,10 +69,10 @@ class PARAM_TypeFraude
    {
       $query = "Update " . $this->table_name . "  SET libelle=:libelle,code_label=:code_label,n_user_update=:n_user_update,date_update=:date_update where code=:code";
       $stmt = $this->connection->prepare($query);
-      $this->code = strip_tags($this->code);
-      $this->libelle = strip_tags($this->libelle);
-      $this->code_label = strip_tags($this->code_label);
-      $this->n_user_create = strip_tags($this->n_user_create);
+      $this->code = strip_tags((string)$this->code);
+      $this->libelle = strip_tags((string)$this->libelle);
+      $this->code_label = strip_tags((string)$this->code_label);
+      $this->n_user_create = strip_tags((string)$this->n_user_create);
       $this->datesys = date("Y-m-d H:i:s");
 
       $stmt->bindParam(":code", $this->code);
@@ -96,8 +96,8 @@ class PARAM_TypeFraude
    {
       $query = "Delete From " . $this->table_name . " where code=:code";
       $stmt = $this->connection->prepare($query);
-      $this->code = strip_tags($this->code);
-      $this->n_user_create = strip_tags($this->n_user_create);
+      $this->code = strip_tags((string)$this->code);
+      $this->n_user_create = strip_tags((string)$this->n_user_create);
       $this->datesys = date("Y-m-d H:i:s");
       $stmt->bindParam(":code", $this->code);
       if ($stmt->execute()) {
@@ -115,7 +115,7 @@ class PARAM_TypeFraude
    {
       $query = "SELECT * FROM " . $this->table_name . " WHERE code = ? 	LIMIT 0,1";
       $stmt = $this->connection->prepare($query);
-      $this->code = strip_tags($this->code);
+      $this->code = strip_tags((string)$this->code);
       $stmt->bindParam(1, $this->code);
       $stmt->execute();
       $row = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -123,16 +123,18 @@ class PARAM_TypeFraude
    }
    function GetDetailIN()
    {
-      $query = "SELECT * FROM " . $this->table_name . " WHERE code = ? 	LIMIT 0,1";
-      $stmt = $this->connection->prepare($query);
-      $this->code = strip_tags($this->code);
-      $stmt->bindParam(1, $this->code);
-      $stmt->execute();
-      $row = $stmt->fetch(PDO::FETCH_ASSOC);
+      static $lus = [];
+      $this->code = strip_tags((string)$this->code);
+      if (!isset($lus[$this->code])) {
+         $stmt = $this->connection->prepare("SELECT * FROM " . $this->table_name . " WHERE code = ? LIMIT 0,1");
+         $stmt->execute([$this->code]);
+         $lus[$this->code] = $stmt->fetch(PDO::FETCH_ASSOC);
+      }
+      $row = $lus[$this->code];
 
-      $this->code = $row['code'];
-      $this->libelle = $row['libelle'];
-      $this->code_label = $row['code_label'];
+      $this->code = $row['code'] ?? '';
+      $this->libelle = $row['libelle'] ?? '';
+      $this->code_label = $row['code_label'] ?? '';
    }
    function read()
    {

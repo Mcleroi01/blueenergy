@@ -42,7 +42,7 @@ class Monnaie
 			LIMIT 0,1";
 
 		$stmt = $this->conn->prepare($query);
-		$this->id_monnaie = htmlspecialchars(strip_tags($this->id_monnaie));
+		$this->id_monnaie = htmlspecialchars(strip_tags((string)$this->id_monnaie));
 		$stmt->bindParam(1, $this->id_monnaie);
 		$stmt->execute();
 		$row = $stmt->fetch(PDO::FETCH_ASSOC);

@@ -20,10 +20,10 @@ class EtatReaffectation
   {
     $query = "INSERT INTO " . $this->table_name . "  SET code=:code,libelle=:libelle,is_sync=:is_sync,annule=:annule";
     $stmt = $this->connection->prepare($query);
-    $this->code = strip_tags($this->code);
-    $this->libelle = strip_tags($this->libelle);
-    $this->is_sync = strip_tags($this->is_sync);
-    $this->annule = strip_tags($this->annule);
+    $this->code = strip_tags((string)$this->code);
+    $this->libelle = strip_tags((string)$this->libelle);
+    $this->is_sync = strip_tags((string)$this->is_sync);
+    $this->annule = strip_tags((string)$this->annule);
     $this->datesys = date("Y-m-d H:i:s");
 
     $stmt->bindParam(":code", $this->code);
@@ -44,11 +44,11 @@ class EtatReaffectation
   {
     $query = "UPDATE " . $this->table_name . "  SET libelle=:libelle,date_update=:date_update,is_sync=:is_sync,annule=:annule WHERE code=:code";
     $stmt = $this->connection->prepare($query);
-    $this->code = strip_tags($this->code);
-    $this->libelle = strip_tags($this->libelle);
-    $this->date_update = strip_tags($this->date_update);
-    $this->is_sync = strip_tags($this->is_sync);
-    $this->annule = strip_tags($this->annule);
+    $this->code = strip_tags((string)$this->code);
+    $this->libelle = strip_tags((string)$this->libelle);
+    $this->date_update = strip_tags((string)$this->date_update);
+    $this->is_sync = strip_tags((string)$this->is_sync);
+    $this->annule = strip_tags((string)$this->annule);
     $this->date_update = date("Y-m-d H:i:s");
 
     $stmt->bindParam(":code", $this->code);
@@ -70,7 +70,7 @@ class EtatReaffectation
   {
     $query = "DELETE FROM " . $this->table_name . " WHERE code=:code";
     $stmt = $this->connection->prepare($query);
-    $this->code = strip_tags($this->code);
+    $this->code = strip_tags((string)$this->code);
     $stmt->bindParam(":code", $this->code);
     if ($stmt->execute()) {
       $result["error"] = 0;
@@ -86,7 +86,7 @@ class EtatReaffectation
   {
     $query = "SELECT * FROM " . $this->table_name . " WHERE code = ? 	LIMIT 0,1";
     $stmt = $this->connection->prepare($query);
-    $this->code = strip_tags($this->code);
+    $this->code = strip_tags((string)$this->code);
     $stmt->bindParam(1, $this->code);
     $stmt->execute();
     $row = $stmt->fetch(PDO::FETCH_ASSOC);

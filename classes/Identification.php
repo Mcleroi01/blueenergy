@@ -2,6 +2,12 @@
 
 class Identification
 {
+    public $num_compteur_actuel;
+    public $noms_equipe_blue_energy;
+    public $adresse;
+    public $nom_proprietaire_facture_snel;
+    public $phone_proprietaire_facture_snel;
+    public $date_update;
 
     // database connection and table name
     private $connection;
@@ -124,7 +130,7 @@ class Identification
         t_main_data.etat_compteur,
         t_param_cvs.libelle FROM t_main_data INNER JOIN t_param_cvs ON t_main_data.cvs_id = t_param_cvs.`code`  INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id 	WHERE t_main_data.cvs_id =:cvs_id and t_main_data.annule=" . $this->is_valid;
         $stmt = $this->connection->prepare($query);
-        $id_cvs_ = (strip_tags($id_cvs_));
+        $id_cvs_ = (strip_tags((string)$id_cvs_));
         $stmt->bindParam(":cvs_id", $id_cvs_);
         $stmt->execute();
         $adress_item = new  AdresseEntity($this->connection);
@@ -259,7 +265,7 @@ t_main_data.cvs_id,t_main_data.identificateur,
 t_main_data.etat_compteur,
 t_param_cvs.libelle FROM t_main_data INNER JOIN t_param_cvs ON t_main_data.cvs_id = t_param_cvs.`code`  INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id WHERE t_main_data.cvs_id =:cvs_id and t_main_data.is_draft='0' and t_main_data.est_installer='0' and t_main_data.annule=" . $this->is_valid;
         $stmt = $this->connection->prepare($query);
-        $id_cvs_ = (strip_tags($id_cvs_));
+        $id_cvs_ = (strip_tags((string)$id_cvs_));
         $stmt->bindParam(":cvs_id", $id_cvs_);
         $stmt->execute();
 
@@ -314,7 +320,7 @@ t_main_data.cvs_id,
 t_main_data.etat_compteur,
 t_param_cvs.libelle FROM t_main_data INNER JOIN t_param_cvs ON t_main_data.cvs_id = t_param_cvs.`code`  INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id 	WHERE t_main_data.cvs_id =:cvs_id and t_main_data.est_installer='1' and t_main_data.deja_assigner=0  and t_main_data.annule=" . $this->is_valid . $user_filtre;
         $stmt = $this->connection->prepare($query);
-        $id_cvs_ = (strip_tags($id_cvs_));
+        $id_cvs_ = (strip_tags((string)$id_cvs_));
         $stmt->bindParam(":cvs_id", $id_cvs_);
         // $stmt->bindParam(":filtre",$filtre); 
         // $stmt->bindParam(":jour",$jour); 
@@ -507,7 +513,7 @@ t_main_data.cvs_id,
 t_main_data.etat_compteur,
 t_param_cvs.libelle FROM t_main_data INNER JOIN t_param_cvs ON t_main_data.cvs_id = t_param_cvs.`code`  INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id 	WHERE t_main_data.cvs_id =:cvs_id and t_main_data.est_installer='1' and t_main_data.deja_assigner=0  and t_main_data.annule=" . $this->is_valid;
         $stmt = $this->connection->prepare($query);
-        $id_cvs_ = (strip_tags($id_cvs_));
+        $id_cvs_ = (strip_tags((string)$id_cvs_));
         $stmt->bindParam(":cvs_id", $id_cvs_);
         $stmt->execute();
 
@@ -745,7 +751,7 @@ INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identi
         $query = "INSERT INTO t_main_data_gallery SET ref_photo=:ref_photo,ref_fiche=:ref_fiche,category_pic=:category_pic,n_user_create=:n_user_create,datesys=:datesys";
         $stmt = $this->connection->prepare($query);
 
-        //$valide=strip_tags($this->code_site);
+        //$valide=strip_tags((string)$this->code_site);
 
 
         $stmt->bindValue(":ref_photo", $ref_photo);
@@ -787,7 +793,7 @@ INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identi
     function Modifier()
     {
 
-        /* $this->nom_client_blue=(strip_tags($this->nom_client_blue));
+        /* $this->nom_client_blue=(strip_tags((string)$this->nom_client_blue));
 
           $query = "select id_,nom_client_blue from  " . $this->table_name . " where nom_client_blue=:nom_client_blue";
           $stmt = $this->connection->prepare($query);
@@ -820,51 +826,51 @@ INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identi
 
         $stmt = $this->connection->prepare($query);
 
-        $this->id_ = (strip_tags($this->id_));
-        $this->n_user_update = (strip_tags($this->n_user_update));
+        $this->id_ = (strip_tags((string)$this->id_));
+        $this->n_user_update = (strip_tags((string)$this->n_user_update));
 
-        //  $this->num_compteur_actuel = (strip_tags($this->num_compteur_actuel));
-        //$this->commune_id = (strip_tags($this->commune_id));
-        //$this->adresse = (strip_tags($this->adresse));
-        //$this->quartier = strip_tags($this->quartier);
-        //$this->numero_avenue = strip_tags($this->numero_avenue);
+        //  $this->num_compteur_actuel = (strip_tags((string)$this->num_compteur_actuel));
+        //$this->commune_id = (strip_tags((string)$this->commune_id));
+        //$this->adresse = (strip_tags((string)$this->adresse));
+        //$this->quartier = strip_tags((string)$this->quartier);
+        //$this->numero_avenue = strip_tags((string)$this->numero_avenue);
 
-        $this->p_a = (strip_tags($this->p_a));
-        $this->cvs_id = (strip_tags($this->cvs_id));
-        $this->client_id = (strip_tags($this->client_id));
-        $this->occupant_id = (strip_tags($this->occupant_id));
-        $this->nbre_branchement = (strip_tags($this->nbre_branchement));
-        $this->section_cable = (strip_tags($this->section_cable));
-        $this->gps_longitude = (strip_tags($this->gps_longitude));
-        $this->gps_latitude = (strip_tags($this->gps_latitude));
-        $this->code_identificateur = (strip_tags($this->code_identificateur));
-        $this->numero_piece_identity = strip_tags($this->numero_piece_identity);
-        $this->accessibility_client = strip_tags($this->accessibility_client);
-        $this->tarif_identif = strip_tags($this->tarif_identif);
-        $this->infos_supplementaires = strip_tags($this->infos_supplementaires);
-        // $this->nbre_menage_a_connecter = strip_tags($this->nbre_menage_a_connecter); 
-        $this->numero_depart = strip_tags($this->numero_depart);
-        $this->numero_poteau_identif = strip_tags($this->numero_poteau_identif);
-        $this->type_raccordement_identif = strip_tags($this->type_raccordement_identif);
-        $this->type_compteur = strip_tags($this->type_compteur);
-        $this->type_construction = strip_tags($this->type_construction);
-        $this->nbre_appartement = strip_tags($this->nbre_appartement);
-        $this->type_activites = strip_tags($this->type_activites);
-        $this->conformites_installation = strip_tags($this->conformites_installation);
-        $this->avis_technique_blue = strip_tags($this->avis_technique_blue);
-        $this->avis_occupant = strip_tags($this->avis_occupant);
-        $this->chef_equipe = strip_tags($this->chef_equipe);
-        $this->titre_responsable = strip_tags($this->titre_responsable);
-        $this->titre_remplacant = strip_tags($this->titre_remplacant);
-        $this->type_raccordement_propose = strip_tags($this->type_raccordement_propose);
-        $this->nature_activity = strip_tags($this->nature_activity);
-        $this->type_client = strip_tags($this->type_client);
-        $this->consommateur_gerer = strip_tags($this->consommateur_gerer);
-        $this->cabine_id = strip_tags($this->cabine_id);
-        $this->index_consommation = strip_tags($this->index_consommation);
-        $this->identificateur = strip_tags($this->identificateur);
-        $this->id_equipe_identification = strip_tags($this->id_equipe_identification);
-        $this->reference_appartement = strip_tags($this->reference_appartement);
+        $this->p_a = (strip_tags((string)$this->p_a));
+        $this->cvs_id = (strip_tags((string)$this->cvs_id));
+        $this->client_id = (strip_tags((string)$this->client_id));
+        $this->occupant_id = (strip_tags((string)$this->occupant_id));
+        $this->nbre_branchement = (strip_tags((string)$this->nbre_branchement));
+        $this->section_cable = (strip_tags((string)$this->section_cable));
+        $this->gps_longitude = (strip_tags((string)$this->gps_longitude));
+        $this->gps_latitude = (strip_tags((string)$this->gps_latitude));
+        $this->code_identificateur = (strip_tags((string)$this->code_identificateur));
+        $this->numero_piece_identity = strip_tags((string)$this->numero_piece_identity);
+        $this->accessibility_client = strip_tags((string)$this->accessibility_client);
+        $this->tarif_identif = strip_tags((string)$this->tarif_identif);
+        $this->infos_supplementaires = strip_tags((string)$this->infos_supplementaires);
+        // $this->nbre_menage_a_connecter = strip_tags((string)$this->nbre_menage_a_connecter); 
+        $this->numero_depart = strip_tags((string)$this->numero_depart);
+        $this->numero_poteau_identif = strip_tags((string)$this->numero_poteau_identif);
+        $this->type_raccordement_identif = strip_tags((string)$this->type_raccordement_identif);
+        $this->type_compteur = strip_tags((string)$this->type_compteur);
+        $this->type_construction = strip_tags((string)$this->type_construction);
+        $this->nbre_appartement = strip_tags((string)$this->nbre_appartement);
+        $this->type_activites = strip_tags((string)$this->type_activites);
+        $this->conformites_installation = strip_tags((string)$this->conformites_installation);
+        $this->avis_technique_blue = strip_tags((string)$this->avis_technique_blue);
+        $this->avis_occupant = strip_tags((string)$this->avis_occupant);
+        $this->chef_equipe = strip_tags((string)$this->chef_equipe);
+        $this->titre_responsable = strip_tags((string)$this->titre_responsable);
+        $this->titre_remplacant = strip_tags((string)$this->titre_remplacant);
+        $this->type_raccordement_propose = strip_tags((string)$this->type_raccordement_propose);
+        $this->nature_activity = strip_tags((string)$this->nature_activity);
+        $this->type_client = strip_tags((string)$this->type_client);
+        $this->consommateur_gerer = strip_tags((string)$this->consommateur_gerer);
+        $this->cabine_id = strip_tags((string)$this->cabine_id);
+        $this->index_consommation = strip_tags((string)$this->index_consommation);
+        $this->identificateur = strip_tags((string)$this->identificateur);
+        $this->id_equipe_identification = strip_tags((string)$this->id_equipe_identification);
+        $this->reference_appartement = strip_tags((string)$this->reference_appartement);
 
 
 
@@ -964,7 +970,7 @@ INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identi
     function CreateWeb()
     {
 
-        /*      $this->nom_client_blue = (strip_tags($this->nom_client_blue));
+        /*      $this->nom_client_blue = (strip_tags((string)$this->nom_client_blue));
         $query = "select id_,nom_client_blue from  " . $this->table_name . " where nom_client_blue=:nom_client_blue";
         $stmt = $this->connection->prepare($query);
         $stmt->bindValue(":nom_client_blue", $this->nom_client_blue);
@@ -990,55 +996,55 @@ INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identi
 
         $stmt = $this->connection->prepare($query);
 
-        $this->id_ = (strip_tags($this->id_));
-        $this->p_a = (strip_tags($this->p_a));
-        //$this->num_compteur_actuel = (strip_tags($this->num_compteur_actuel));
-        //$this->commune_id = (strip_tags($this->commune_id));
-        $this->cvs_id = (strip_tags($this->cvs_id));
-        $this->client_id = (strip_tags($this->client_id));
-        $this->occupant_id = (strip_tags($this->occupant_id));
-        $this->nbre_branchement = (strip_tags($this->nbre_branchement));
-        $this->section_cable = (strip_tags($this->section_cable));
-        $this->gps_longitude = (strip_tags($this->gps_longitude));
-        $this->gps_latitude = (strip_tags($this->gps_latitude));
-        $this->code_identificateur = (strip_tags($this->code_identificateur));
-        //$this->adresse = (strip_tags($this->adresse));
+        $this->id_ = (strip_tags((string)$this->id_));
+        $this->p_a = (strip_tags((string)$this->p_a));
+        //$this->num_compteur_actuel = (strip_tags((string)$this->num_compteur_actuel));
+        //$this->commune_id = (strip_tags((string)$this->commune_id));
+        $this->cvs_id = (strip_tags((string)$this->cvs_id));
+        $this->client_id = (strip_tags((string)$this->client_id));
+        $this->occupant_id = (strip_tags((string)$this->occupant_id));
+        $this->nbre_branchement = (strip_tags((string)$this->nbre_branchement));
+        $this->section_cable = (strip_tags((string)$this->section_cable));
+        $this->gps_longitude = (strip_tags((string)$this->gps_longitude));
+        $this->gps_latitude = (strip_tags((string)$this->gps_latitude));
+        $this->code_identificateur = (strip_tags((string)$this->code_identificateur));
+        //$this->adresse = (strip_tags((string)$this->adresse));
         $this->date_identification = date('Y-m-d H:i:s');
 
-        $this->numero_piece_identity = strip_tags($this->numero_piece_identity);
-        // $this->quartier = strip_tags($this->quartier);
-        //$this->numero_avenue = strip_tags($this->numero_avenue);
-        $this->accessibility_client = strip_tags($this->accessibility_client);
-        $this->tarif_identif = strip_tags($this->tarif_identif);
-        $this->infos_supplementaires = strip_tags($this->infos_supplementaires);
-        // $this->nbre_menage_a_connecter = strip_tags($this->nbre_menage_a_connecter); 
-        $this->numero_depart = strip_tags($this->numero_depart);
-        $this->numero_poteau_identif = strip_tags($this->numero_poteau_identif);
-        $this->type_raccordement_identif = strip_tags($this->type_raccordement_identif);
-        $this->type_compteur = strip_tags($this->type_compteur);
-        $this->type_construction = strip_tags($this->type_construction);
-        $this->nbre_appartement = strip_tags($this->nbre_appartement);
-        $this->type_activites = strip_tags($this->type_activites);
-        $this->conformites_installation = strip_tags($this->conformites_installation);
-        $this->avis_technique_blue = strip_tags($this->avis_technique_blue);
-        $this->avis_occupant = strip_tags($this->avis_occupant);
-        $this->chef_equipe = strip_tags($this->chef_equipe);
-        //$this->statut_occupant = strip_tags($this->statut_occupant);
-        $this->titre_responsable = strip_tags($this->titre_responsable);
-        $this->titre_remplacant = strip_tags($this->titre_remplacant);
+        $this->numero_piece_identity = strip_tags((string)$this->numero_piece_identity);
+        // $this->quartier = strip_tags((string)$this->quartier);
+        //$this->numero_avenue = strip_tags((string)$this->numero_avenue);
+        $this->accessibility_client = strip_tags((string)$this->accessibility_client);
+        $this->tarif_identif = strip_tags((string)$this->tarif_identif);
+        $this->infos_supplementaires = strip_tags((string)$this->infos_supplementaires);
+        // $this->nbre_menage_a_connecter = strip_tags((string)$this->nbre_menage_a_connecter); 
+        $this->numero_depart = strip_tags((string)$this->numero_depart);
+        $this->numero_poteau_identif = strip_tags((string)$this->numero_poteau_identif);
+        $this->type_raccordement_identif = strip_tags((string)$this->type_raccordement_identif);
+        $this->type_compteur = strip_tags((string)$this->type_compteur);
+        $this->type_construction = strip_tags((string)$this->type_construction);
+        $this->nbre_appartement = strip_tags((string)$this->nbre_appartement);
+        $this->type_activites = strip_tags((string)$this->type_activites);
+        $this->conformites_installation = strip_tags((string)$this->conformites_installation);
+        $this->avis_technique_blue = strip_tags((string)$this->avis_technique_blue);
+        $this->avis_occupant = strip_tags((string)$this->avis_occupant);
+        $this->chef_equipe = strip_tags((string)$this->chef_equipe);
+        //$this->statut_occupant = strip_tags((string)$this->statut_occupant);
+        $this->titre_responsable = strip_tags((string)$this->titre_responsable);
+        $this->titre_remplacant = strip_tags((string)$this->titre_remplacant);
 
 
 
-        $this->type_raccordement_propose = strip_tags($this->type_raccordement_propose);
-        $this->nature_activity = strip_tags($this->nature_activity);
-        $this->type_client = strip_tags($this->type_client);
-        $this->consommateur_gerer = strip_tags($this->consommateur_gerer);
-        //$this->id_organisme_allouer = strip_tags($this->id_organisme_allouer); 
-        $this->cabine_id = strip_tags($this->cabine_id);
-        $this->index_consommation = strip_tags($this->index_consommation);
-        $this->identificateur = strip_tags($this->identificateur);
-        $this->id_equipe_identification = strip_tags($this->id_equipe_identification);
-        $this->reference_appartement = strip_tags($this->reference_appartement);
+        $this->type_raccordement_propose = strip_tags((string)$this->type_raccordement_propose);
+        $this->nature_activity = strip_tags((string)$this->nature_activity);
+        $this->type_client = strip_tags((string)$this->type_client);
+        $this->consommateur_gerer = strip_tags((string)$this->consommateur_gerer);
+        //$this->id_organisme_allouer = strip_tags((string)$this->id_organisme_allouer); 
+        $this->cabine_id = strip_tags((string)$this->cabine_id);
+        $this->index_consommation = strip_tags((string)$this->index_consommation);
+        $this->identificateur = strip_tags((string)$this->identificateur);
+        $this->id_equipe_identification = strip_tags((string)$this->id_equipe_identification);
+        $this->reference_appartement = strip_tags((string)$this->reference_appartement);
 
         $stmt->bindParam(":id_", $this->id_);
         $stmt->bindParam(":p_a", $this->p_a);
@@ -1106,7 +1112,7 @@ INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identi
     {
         $query = "UPDATE " . $this->table_name . " set annule='1',n_user_annule=:n_user_annule,motif_annulation=:motif_annulation WHERE id_=:id_";
         $stmt = $this->connection->prepare($query);
-        $this->id_ = (strip_tags($this->id_));
+        $this->id_ = (strip_tags((string)$this->id_));
         $stmt->bindParam(":id_", $this->id_);
         $stmt->bindParam(":n_user_annule", $this->n_user_update);
         $stmt->bindParam(":motif_annulation", $this->motif_annulation);
@@ -1162,7 +1168,7 @@ scelle_actuel_coffret,date_pose_scelle_actuel,type_pose_scelle_actuel,id_fiche_p
         $photos = array();
         $stmt = $this->connection->prepare($query);
         $e_adresse = new AdresseEntity($this->connection);
-        $this->id_ = (strip_tags($this->id_));
+        $this->id_ = (strip_tags((string)$this->id_));
         $stmt->bindParam(1, $this->id_);
         $stmt->execute();
         $row = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -1188,7 +1194,7 @@ t_log_installation.section_cable_sortie,
 t_log_installation.presence_inverseur FROM t_log_installation WHERE id_install = ?  Or numero_compteur =?";
             // t_log_installation.presence_inverseur FROM t_log_installation WHERE id_install = ? Or numero_compteur =?";
             $stm = $this->connection->prepare($query);
-            $this->id_ = (strip_tags($this->id_));
+            $this->id_ = (strip_tags((string)$this->id_));
             $stm->bindParam(1, $row["ref_installation_actuel"]);
             $stm->bindParam(2, $row["num_compteur_actuel"]);
             $stm->execute();
@@ -1282,201 +1288,162 @@ $query = "select  id,quartier_id,commune_id,ville_id,province_id,numero,avenue,i
         $result["occupant"] =  $e_adresse->GetMenageDetail($occupant_id);
         return $result;
     }
-    function readAll($from_record_num, $records_per_page, $user_context, $filtre)
-    {
+	/** Description du journal pour ListeRapide */
+	private function journal()
+	{
+		return [
+			'table' => 't_main_data',
+			'cle' => 't_main_data.id_',
+			// Une fiche ouverte puis jamais remplie n'a pas ces liens : elle n'est pas listée
+			'liens' => 'INNER JOIN t_param_cvs ON t_param_cvs.code = t_main_data.cvs_id INNER JOIN t_log_adresses ON t_main_data.adresse_id = t_log_adresses.id',
+			'details' => [
+				'identite_client' => 'LEFT JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id',
+				't_utilisateurs' => 'LEFT JOIN t_utilisateurs ON t_main_data.identificateur = t_utilisateurs.code_utilisateur',
+				't_chef_equipe' => 'LEFT JOIN t_utilisateurs AS t_chef_equipe ON t_main_data.chef_equipe = t_chef_equipe.code_utilisateur',
+				't_param_organisme' => 'LEFT JOIN t_param_organisme ON t_main_data.id_equipe_identification = t_param_organisme.ref_organisme',
+				'e_quartier' => 'LEFT JOIN t_param_adresse_entity AS e_quartier ON t_log_adresses.quartier_id = e_quartier.code',
+				'e_commune' => 'LEFT JOIN t_param_adresse_entity AS e_commune ON t_log_adresses.commune_id = e_commune.code',
+				'e_ville' => 'LEFT JOIN t_param_adresse_entity AS e_ville ON t_log_adresses.ville_id = e_ville.code',
+				'e_avenue' => 'LEFT JOIN t_param_adresse_entity AS e_avenue ON t_log_adresses.avenue = e_avenue.code',
+			],
+			'champs' => "t_main_data.id_,DATE_FORMAT(date_identification,'%d/%m/%Y %H:%i:%S') AS date_fr, t_main_data.date_identification,t_main_data.date_debut_identification,DATE_FORMAT(date_debut_identification,'%d/%m/%Y %H:%i:%S') AS date_deb_fr, t_main_data.p_a,t_main_data.nbre_appartement,t_main_data.code_identificateur, t_main_data.gps_longitude,t_main_data.gps_latitude,t_main_data.reference_appartement, t_main_data.client_id,t_main_data.occupant_id, t_main_data.photo_compteur,t_main_data.nbre_branchement, t_main_data.signature_electronique,t_main_data.section_cable, t_main_data.date_update,t_main_data.n_user_update, t_main_data.photo_pa_avant,t_main_data.cvs_id, t_main_data.num_compteur_actuel,DATE_FORMAT(date_installation_actuel,'%d/%m/%Y %H:%i:%S') AS date_installation_actuel_fr, t_main_data.adresse_id,t_main_data.tarif_identif, t_main_data.est_installer,t_main_data.id_equipe_identification, t_main_data.identificateur,t_main_data.chef_equipe,t_param_cvs.libelle,e_quartier.libelle as quartier,e_commune.libelle as commune,t_chef_equipe.nom_complet as nom_chef_equipe,t_utilisateurs.nom_utilisateur,t_utilisateurs.nom_complet,t_utilisateurs.code_utilisateur,t_param_organisme.denomination,t_main_data.is_draft, Concat(coalesce(identite_client.nom,''),' ',coalesce(identite_client.postnom,''),' ',coalesce(identite_client.prenom,'')) as nom_client_blue,identite_client.phone_number as phone_client_blue",
+			'ordre' => "(CASE WHEN COALESCE(t_main_data.date_identification,'') != '' THEN t_main_data.date_identification ELSE t_main_data.date_debut_identification END) DESC, t_main_data.id_ DESC",
+		];
+	}
 
-        $user_filtre = $this->GetUserFilter($user_context);
-        $query = "SELECT DISTINCT t_main_data.id_,DATE_FORMAT(date_identification,'%d/%m/%Y %H:%i:%S') AS date_fr,
-            t_main_data.date_identification,t_main_data.date_debut_identification,DATE_FORMAT(date_debut_identification,'%d/%m/%Y %H:%i:%S') AS date_deb_fr,
-            t_main_data.p_a,t_main_data.nbre_appartement,t_main_data.code_identificateur,
-            t_main_data.gps_longitude,t_main_data.gps_latitude,t_main_data.reference_appartement,
-            t_main_data.client_id,t_main_data.occupant_id,
-            t_main_data.photo_compteur,t_main_data.nbre_branchement,
-            t_main_data.signature_electronique,t_main_data.section_cable,
-            t_main_data.date_update,t_main_data.n_user_update,
-            t_main_data.photo_pa_avant,t_main_data.cvs_id,
-            t_main_data.num_compteur_actuel,DATE_FORMAT(date_installation_actuel,'%d/%m/%Y %H:%i:%S') AS date_installation_actuel_fr,
-            t_main_data.adresse_id,t_main_data.tarif_identif,
-            t_main_data.est_installer,t_main_data.id_equipe_identification,
-            t_main_data.identificateur,t_main_data.chef_equipe,t_param_cvs.libelle,e_quartier.libelle as quartier,e_commune.libelle as commune,t_chef_equipe.nom_complet as nom_chef_equipe,t_utilisateurs.nom_utilisateur,t_utilisateurs.nom_complet,t_utilisateurs.code_utilisateur,t_param_organisme.denomination,t_main_data.is_draft, Concat(coalesce(identite_client.nom,''),' ',coalesce(identite_client.postnom,''),' ',coalesce(identite_client.prenom,'')) as nom_client_blue,identite_client.phone_number as phone_client_blue  FROM t_main_data INNER JOIN t_param_cvs ON t_param_cvs.`code` = t_main_data.cvs_id INNER JOIN t_log_adresses ON t_main_data.adresse_id = t_log_adresses.id INNER JOIN t_param_adresse_entity AS e_quartier ON t_log_adresses.quartier_id = e_quartier.`code` INNER JOIN t_param_adresse_entity AS e_commune  ON t_log_adresses.commune_id = e_commune.`code` 
-            INNER JOIN t_param_adresse_entity AS e_ville ON t_log_adresses.ville_id = e_ville.`code` 
-            INNER JOIN t_utilisateurs ON t_main_data.identificateur = t_utilisateurs.code_utilisateur 
-            INNER JOIN t_utilisateurs as t_chef_equipe ON t_main_data.chef_equipe = t_chef_equipe.code_utilisateur INNER JOIN t_param_organisme ON t_main_data.id_equipe_identification = t_param_organisme.ref_organisme 
-            INNER JOIN t_param_adresse_entity AS e_avenue ON t_log_adresses.avenue = e_avenue.`code`
-            INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id 
-            where t_main_data.annule=" . $this->is_valid .  $filtre  . $user_filtre;
-            $user_context->id_service_group !==  '3' || !($user_context->HasGlobalAccess()) ? " and t_main_data.ref_site_identif=:ref_site_identif" : "";
-            $query .= " ORDER BY 
-            (case when coalesce(t_main_data.date_identification,'') != '' then t_main_data.date_identification else t_main_data.date_debut_identification end) desc LIMIT {$from_record_num}, {$records_per_page}";
-        $stmt = $this->connection->prepare($query);
-        // $stmt->bindValue(":ref_site_identif", $user_context->site_id);
+	private function journalRecherche($texte)
+	{
+		$entite = ['t_param_adresse_entity', 'code', 'libelle'];
+		$agent = ['t_utilisateurs', 'code_utilisateur', 'nom_complet'];
+		$organisme = ['t_param_organisme', 'ref_organisme', 'denomination'];
+		return ListeRapide::contient(
+			$texte,
+			["CONCAT(COALESCE(identite_client.nom,''),' ',COALESCE(identite_client.postnom,''),' ',COALESCE(identite_client.prenom,''))", 't_main_data.p_a', 't_main_data.num_compteur_actuel', 't_main_data.id_', 'identite_client.phone_number', 't_log_adresses.numero'],
+			[
+				't_log_adresses.avenue' => $entite, 't_log_adresses.quartier_id' => $entite, 't_log_adresses.commune_id' => $entite, 't_log_adresses.ville_id' => $entite,
+				't_main_data.identificateur' => $agent, 't_main_data.chef_equipe' => $agent, 't_main_data.id_equipe_identification' => $organisme,
+			],
+			['t_main_data.date_identification' => '%d/%m/%Y %H:%i:%S']
+		);
+	}
 
-        $stmt->execute();
-        return $stmt;
-    }
+	private function journalCondition($filtre, $user_filtre)
+	{
+		return "t_main_data.annule=" . (int)$this->is_valid . " " . $filtre . ' ' . $user_filtre;
+	}
 
-    function countAll($user_context, $filtre)
-    {
-        $user_filtre = $this->GetUserFilter($user_context);
-        $query = "SELECT COUNT(DISTINCT id_) as total_rows from t_main_data INNER JOIN t_param_cvs ON t_param_cvs.`code` = t_main_data.cvs_id INNER JOIN t_log_adresses ON t_main_data.adresse_id = t_log_adresses.id INNER JOIN t_param_adresse_entity AS e_quartier ON t_log_adresses.quartier_id = e_quartier.`code` INNER JOIN t_param_adresse_entity AS e_commune  ON t_log_adresses.commune_id = e_commune.`code` 
-            INNER JOIN t_param_adresse_entity AS e_ville ON t_log_adresses.ville_id = e_ville.`code` 
-            INNER JOIN t_utilisateurs ON t_main_data.identificateur = t_utilisateurs.code_utilisateur INNER JOIN t_utilisateurs as t_chef_equipe ON t_main_data.chef_equipe = t_chef_equipe.code_utilisateur  INNER JOIN t_param_organisme ON t_main_data.id_equipe_identification = t_param_organisme.ref_organisme INNER JOIN t_param_adresse_entity AS e_avenue ON t_log_adresses.avenue = e_avenue.`code` INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id  where t_main_data.annule=" . $this->is_valid  . $filtre . $user_filtre ;
-        $stmt = $this->connection->prepare($query);
-        // $stmt->bindValue(":ref_site_identif",  $user_context->site_id);
+	public function readAll($from_record_num, $records_per_page, $user_context, $filtre)
+	{
+		$ou = $this->journalCondition($filtre, $this->GetUserFilter($user_context));
+		return ListeRapide::page($this->connection, $this->journal(), $ou, [], $from_record_num, $records_per_page);
+	}
 
-        $stmt->execute();
-        $row = $stmt->fetch(PDO::FETCH_ASSOC);
-        return $row['total_rows'];
-    }
+	public function countAll($user_context, $filtre)
+	{
+		$ou = $this->journalCondition($filtre, $this->GetUserFilter($user_context));
+		return ListeRapide::total($this->connection, $this->journal(), $ou, []);
+	}
 
-    function search($search_term, $from_record_num, $records_per_page, $user_context, $filtre)
-    {
-        $user_filtre = $this->GetUserFilterSearch($user_context);
+	public function search($search_term, $from_record_num, $records_per_page, $user_context, $filtre)
+	{
+		$ou = $this->journalCondition($filtre, $this->GetUserFilterSearch($user_context)) . ' AND ' . $this->journalRecherche($search_term);
+		return ListeRapide::pageRecherche($this->connection, $this->journal(), $ou, [':search_term' => "%{$search_term}%"], $from_record_num, $records_per_page);
+	}
 
-        $query = "SELECT DISTINCT t_main_data.id_,DATE_FORMAT(date_identification,'%d/%m/%Y %H:%i:%S') AS date_fr,
-            t_main_data.date_identification,t_main_data.reference_appartement,t_main_data.date_debut_identification,DATE_FORMAT(date_debut_identification,'%d/%m/%Y %H:%i:%S') AS date_deb_fr,
-            t_main_data.p_a,t_main_data.nbre_appartement,t_main_data.code_identificateur,
-            t_main_data.gps_longitude,t_main_data.gps_latitude,
-            t_main_data.client_id,t_main_data.occupant_id,
-            t_main_data.photo_compteur,t_main_data.nbre_branchement,
-            t_main_data.signature_electronique,t_main_data.section_cable,
-            t_main_data.date_update,t_main_data.n_user_update,
-            t_main_data.photo_pa_avant,t_main_data.cvs_id,
-            t_main_data.num_compteur_actuel,DATE_FORMAT(date_installation_actuel,'%d/%m/%Y %H:%i:%S') AS date_installation_actuel_fr,
-            t_main_data.adresse_id,t_main_data.tarif_identif,
-            t_main_data.est_installer,t_main_data.id_equipe_identification,
-            t_main_data.identificateur,t_main_data.chef_equipe,t_param_cvs.libelle,e_quartier.libelle as quartier,e_commune.libelle as commune,t_utilisateurs.nom_utilisateur,t_utilisateurs.nom_complet,t_chef_equipe.nom_complet as nom_chef_equipe,t_utilisateurs.code_utilisateur,t_param_organisme.denomination,t_main_data.is_draft, Concat(coalesce(identite_client.nom,' '),' ',coalesce(identite_client.postnom,' '),' ',coalesce(identite_client.prenom,'')) as nom_client_blue,identite_client.phone_number as phone_client_blue  FROM t_main_data INNER JOIN t_param_cvs ON t_param_cvs.`code` = t_main_data.cvs_id INNER JOIN t_log_adresses ON t_main_data.adresse_id = t_log_adresses.id INNER JOIN t_param_adresse_entity AS e_quartier ON t_log_adresses.quartier_id = e_quartier.`code` INNER JOIN t_param_adresse_entity AS e_commune  ON t_log_adresses.commune_id = e_commune.`code` 
-            INNER JOIN t_param_adresse_entity AS e_ville ON t_log_adresses.ville_id = e_ville.`code` 
-            INNER JOIN t_utilisateurs ON t_main_data.identificateur = t_utilisateurs.code_utilisateur INNER JOIN t_utilisateurs as t_chef_equipe ON t_main_data.chef_equipe = t_chef_equipe.code_utilisateur  INNER JOIN t_param_organisme ON t_main_data.id_equipe_identification = t_param_organisme.ref_organisme 
-            INNER JOIN t_param_adresse_entity AS e_avenue ON t_log_adresses.avenue = e_avenue.`code`
-            INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id 
-            WHERE (t_main_data.p_a Like :search_term or Concat(coalesce(identite_client.nom,' '),' ',coalesce(identite_client.postnom,' '),' ',coalesce(identite_client.prenom,'')) Like :search_term or identite_client.phone_number Like :search_term or t_main_data.num_compteur_actuel Like :search_term or t_main_data.id_ Like :search_term or e_avenue.libelle Like :search_term or e_quartier.libelle Like :search_term or e_commune.libelle Like :search_term or e_ville.libelle Like :search_term OR t_utilisateurs.nom_complet Like :search_term  OR t_chef_equipe.nom_complet Like :search_term OR DATE_FORMAT(date_identification,'%d/%m/%Y %H:%i:%S')  Like :search_term OR t_param_organisme.denomination  Like :search_term OR t_log_adresses.numero Like :search_term)" . $filtre  . $user_filtre . "  and t_main_data.annule=" . $this->is_valid . " ORDER BY t_main_data.date_identification desc LIMIT :from, :offset";
-        $stmt = $this->connection->prepare($query);
-        $search_term = "%{$search_term}%";
-        $stmt->bindParam(':search_term', $search_term);
-        $stmt->bindParam(':from', $from_record_num, PDO::PARAM_INT);
-        $stmt->bindParam(':offset', $records_per_page, PDO::PARAM_INT);
-        // $stmt->bindValue(":ref_site_identif", $user_context->site_id);
+	/**
+	 * Quelques fiches pour la recherche du bandeau, avec les mêmes fiches visibles que la liste.
+	 * Un numéro est cherché par son début (index), un nom d'abord parmi les clients : bien plus
+	 * rapide que search(), qui regarde tous les champs.
+	 */
+	public function suggerer($texte, $user_context, $nombre = 6)
+	{
+		$echapper = fn($t) => addcslashes($t, '%_\\');
+		$ou = $this->journalCondition('', $this->GetUserFilterSearch($user_context)) . ' AND ';
+		$nombre = (int)$nombre;
+		if (preg_match('/\d/', $texte)) {
+			$debut = $echapper($texte) . '%';
+			$essais = [["(t_main_data.num_compteur_actuel LIKE ? OR t_main_data.p_a LIKE ?)", [$debut, $debut]],
+				["(t_main_data.num_compteur_actuel LIKE ? OR t_main_data.p_a LIKE ?)", ["%$debut", "%$debut"]]];
+		} else {
+			$mots = preg_split('/\s+/', $texte, -1, PREG_SPLIT_NO_EMPTY);
+			$st = $this->connection->prepare("SELECT id FROM t_param_identite WHERE "
+				. implode(' AND ', array_fill(0, count($mots), "CONCAT_WS(' ', nom, postnom, prenom) LIKE ?")) . ' LIMIT 200');
+			$st->execute(array_map(fn($m) => '%' . $echapper($m) . '%', $mots));
+			$clients = $st->fetchAll(PDO::FETCH_COLUMN);
+			if (!$clients) {
+				return [];
+			}
+			$essais = [['t_main_data.client_id IN (' . implode(',', array_fill(0, count($clients), '?')) . ')', $clients]];
+		}
+		foreach ($essais as [$condition, $valeurs]) {
+			$st = $this->connection->prepare("SELECT t_main_data.num_compteur_actuel AS compteur, t_main_data.p_a AS pa, t_param_cvs.libelle AS cvs, t_main_data.est_installer, t_main_data.is_draft,
+				CONCAT_WS(' ', identite_client.nom, identite_client.postnom, identite_client.prenom) AS nom
+				FROM t_main_data INNER JOIN t_param_cvs ON t_param_cvs.code = t_main_data.cvs_id INNER JOIN t_log_adresses ON t_main_data.adresse_id = t_log_adresses.id
+				LEFT JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id
+				WHERE $ou $condition LIMIT $nombre");
+			$st->execute($valeurs);
+			if ($fiches = $st->fetchAll(PDO::FETCH_ASSOC)) {
+				return $fiches;
+			}
+		}
+		return [];
+	}
 
-        $stmt->execute();
-        return $stmt;
-    }
+	public function countAll_BySearch($search_term, $user_context, $filtre)
+	{
+		$ou = $this->journalCondition($filtre, $this->GetUserFilterSearch($user_context)) . ' AND ' . $this->journalRecherche($search_term);
+		return ListeRapide::totalRecherche($this->connection, $this->journal(), $ou, [':search_term' => "%{$search_term}%"]);
+	}
 
-    function countAll_BySearch($search_term, $user_context, $filtre)
-    {
-        $user_filtre = $this->GetUserFilterSearch($user_context);
-        $query = "SELECT COUNT(DISTINCT id_) as total_rows FROM t_main_data INNER JOIN t_param_cvs ON t_param_cvs.`code` = t_main_data.cvs_id INNER JOIN t_log_adresses ON t_main_data.adresse_id = t_log_adresses.id INNER JOIN t_param_adresse_entity AS e_quartier ON t_log_adresses.quartier_id = e_quartier.`code` INNER JOIN t_param_adresse_entity AS e_commune  ON t_log_adresses.commune_id = e_commune.`code` 
-            INNER JOIN t_param_adresse_entity AS e_ville ON t_log_adresses.ville_id = e_ville.`code` 
-            INNER JOIN t_utilisateurs ON t_main_data.identificateur = t_utilisateurs.code_utilisateur INNER JOIN t_utilisateurs as t_chef_equipe ON t_main_data.chef_equipe = t_chef_equipe.code_utilisateur  INNER JOIN t_param_organisme ON t_main_data.id_equipe_identification = t_param_organisme.ref_organisme INNER JOIN t_param_adresse_entity AS e_avenue ON t_log_adresses.avenue = e_avenue.`code` INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id WHERE (t_main_data.p_a Like :search_term or Concat(coalesce(identite_client.nom,' '),' ',coalesce(identite_client.postnom,' '),' ',coalesce(identite_client.prenom,'')) Like :search_term or identite_client.phone_number Like :search_term or t_main_data.num_compteur_actuel Like :search_term or t_main_data.id_ Like :search_term or e_avenue.libelle Like :search_term or e_quartier.libelle Like :search_term or e_commune.libelle Like :search_term or e_ville.libelle Like :search_term OR t_utilisateurs.nom_complet Like :search_term   OR t_chef_equipe.nom_complet Like :search_term OR DATE_FORMAT(date_identification,'%d/%m/%Y %H:%i:%S')  Like :search_term OR t_param_organisme.denomination  Like :search_term OR t_log_adresses.numero Like :search_term)" . $filtre  . $user_filtre . " and t_main_data.annule=" . $this->is_valid;
-        $stmt = $this->connection->prepare($query);
-        $search_term = "%{$search_term}%";
-        $stmt->bindParam(':search_term', $search_term);
-        // $stmt->bindValue(":ref_site_identif", $user_context->site_id);
+	public function search_advanced($du, $au, $search_term, $from_record_num, $records_per_page, $user_context, $filtre)
+	{
+		[$ou, $valeurs] = $this->journalEntreDates($du, $au, $user_context, $filtre);
+		$ou .= ' AND ' . $this->journalRecherche($search_term);
+		return ListeRapide::pageRecherche($this->connection, $this->journal(), $ou, $valeurs + [':search_term' => "%{$search_term}%"], $from_record_num, $records_per_page);
+	}
 
-        $stmt->execute();
-        $row = $stmt->fetch(PDO::FETCH_ASSOC);
-        return $row['total_rows'];
-    }
+	public function countAll_BySearch_advanced($du, $au, $search_term, $user_context, $filtre)
+	{
+		[$ou, $valeurs] = $this->journalEntreDates($du, $au, $user_context, $filtre);
+		$ou .= ' AND ' . $this->journalRecherche($search_term);
+		return ListeRapide::totalRecherche($this->connection, $this->journal(), $ou, $valeurs + [':search_term' => "%{$search_term}%"]);
+	}
 
-    function search_advanced($du, $au, $search_term, $from_record_num, $records_per_page, $user_context, $filtre)
-    {
-        $user_filtre = $this->GetUserFilterSearch($user_context);
+	public function search_advanced_DateOnly($du, $au, $from_record_num, $records_per_page, $user_context, $filtre)
+	{
+		[$ou, $valeurs] = $this->journalEntreDates($du, $au, $user_context, $filtre);
+		// Par dates seules, la liste reste limitée au site de l'utilisateur
+		$ou .= ' AND t_main_data.ref_site_identif = :ref_site_identif';
+		$valeurs[':ref_site_identif'] = $user_context->site_id;
+		return ListeRapide::page($this->connection, $this->journal(), $ou, $valeurs, $from_record_num, $records_per_page);
+	}
 
-        $query = "SELECT DISTINCT t_main_data.id_,t_main_data.reference_appartement,DATE_FORMAT(date_identification,'%d/%m/%Y %H:%i:%S') AS date_fr,
-            t_main_data.date_identification,t_main_data.date_debut_identification,DATE_FORMAT(date_debut_identification,'%d/%m/%Y %H:%i:%S') AS date_deb_fr,
-            t_main_data.p_a,t_main_data.nbre_appartement,t_main_data.code_identificateur,
-            t_main_data.gps_longitude,t_main_data.gps_latitude,
-            t_main_data.client_id,t_main_data.occupant_id,
-            t_main_data.photo_compteur,t_main_data.nbre_branchement,
-            t_main_data.signature_electronique,t_main_data.section_cable,
-            t_main_data.date_update,t_main_data.n_user_update,
-            t_main_data.photo_pa_avant,t_main_data.cvs_id,
-            t_main_data.num_compteur_actuel,DATE_FORMAT(date_installation_actuel,'%d/%m/%Y %H:%i:%S') AS date_installation_actuel_fr,
-            t_main_data.adresse_id,t_main_data.tarif_identif,
-            t_main_data.est_installer,t_main_data.id_equipe_identification,
-            t_main_data.identificateur,t_chef_equipe.nom_complet as nom_chef_equipe,t_param_cvs.libelle,e_quartier.libelle as quartier,e_commune.libelle as commune,t_utilisateurs.nom_utilisateur,t_utilisateurs.nom_complet,t_utilisateurs.code_utilisateur,t_param_organisme.denomination,t_main_data.is_draft, Concat(coalesce(identite_client.nom,' '),' ',coalesce(identite_client.postnom,' '),' ',coalesce(identite_client.prenom,'')) as nom_client_blue,identite_client.phone_number as phone_client_blue FROM  t_main_data INNER JOIN t_param_cvs ON t_param_cvs.`code` = t_main_data.cvs_id INNER JOIN t_log_adresses ON t_main_data.adresse_id = t_log_adresses.id INNER JOIN t_param_adresse_entity AS e_quartier ON t_log_adresses.quartier_id = e_quartier.`code` INNER JOIN t_param_adresse_entity AS e_commune  ON t_log_adresses.commune_id = e_commune.`code` 
-            INNER JOIN t_param_adresse_entity AS e_ville ON t_log_adresses.ville_id = e_ville.`code` 
-            INNER JOIN t_utilisateurs ON t_main_data.identificateur = t_utilisateurs.code_utilisateur INNER JOIN t_utilisateurs as t_chef_equipe ON t_main_data.chef_equipe = t_chef_equipe.code_utilisateur INNER JOIN t_param_organisme ON t_main_data.id_equipe_identification = t_param_organisme.ref_organisme INNER JOIN t_param_adresse_entity AS e_avenue ON t_log_adresses.avenue = e_avenue.`code` INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id WHERE (t_main_data.p_a Like :search_term or Concat(coalesce(identite_client.nom,' '),' ',coalesce(identite_client.postnom,' '),' ',coalesce(identite_client.prenom,'')) Like :search_term or identite_client.phone_number Like :search_term or t_main_data.num_compteur_actuel Like :search_term or t_main_data.id_ Like :search_term or e_avenue.libelle Like :search_term or e_quartier.libelle Like :search_term or e_commune.libelle Like :search_term or e_ville.libelle Like :search_term OR t_utilisateurs.nom_complet Like :search_term   OR t_chef_equipe.nom_complet Like :search_term OR DATE_FORMAT(date_identification,'%d/%m/%Y %H:%i:%S')  Like :search_term OR t_param_organisme.denomination  Like :search_term OR t_log_adresses.numero Like :search_term) and (DATE_FORMAT(t_main_data.date_identification,'%Y-%m-%d')  between :du and :au)"  . $filtre  . $user_filtre . "  and t_main_data.annule=" . $this->is_valid . " ORDER BY t_main_data.date_identification desc LIMIT :from, :offset";
-        $stmt = $this->connection->prepare($query);
-        $search_term = "%{$search_term}%";
-        $stmt->bindParam(':search_term', $search_term);
-        $stmt->bindParam(':du', $du);
-        $stmt->bindParam(':au', $au);
-        $stmt->bindParam(':from', $from_record_num, PDO::PARAM_INT);
-        $stmt->bindParam(':offset', $records_per_page, PDO::PARAM_INT);
-        // $stmt->bindValue(":ref_site_identif", $user_context->site_id);
+	public function countAll_BySearch_advanced_DateOnly($du, $au, $user_context, $filtre)
+	{
+		[$ou, $valeurs] = $this->journalEntreDates($du, $au, $user_context, $filtre);
+		// Par dates seules, la liste reste limitée au site de l'utilisateur
+		$ou .= ' AND t_main_data.ref_site_identif = :ref_site_identif';
+		$valeurs[':ref_site_identif'] = $user_context->site_id;
+		return ListeRapide::total($this->connection, $this->journal(), $ou, $valeurs);
+	}
 
-        $stmt->execute();
-        return $stmt;
-    }
-
-
-    function countAll_BySearch_advanced($du, $au, $search_term, $user_context, $filtre)
-    {
-        $user_filtre = $this->GetUserFilterSearch($user_context);
-        $query = "SELECT COUNT(DISTINCT id_) as total_rows  FROM t_main_data INNER JOIN t_param_cvs ON t_param_cvs.`code` = t_main_data.cvs_id INNER JOIN t_log_adresses ON t_main_data.adresse_id = t_log_adresses.id INNER JOIN t_param_adresse_entity AS e_quartier ON t_log_adresses.quartier_id = e_quartier.`code` INNER JOIN t_param_adresse_entity AS e_commune  ON t_log_adresses.commune_id = e_commune.`code` 
-            INNER JOIN t_param_adresse_entity AS e_ville ON t_log_adresses.ville_id = e_ville.`code` 
-            INNER JOIN t_utilisateurs ON t_main_data.identificateur = t_utilisateurs.code_utilisateur INNER JOIN t_utilisateurs as t_chef_equipe ON t_main_data.chef_equipe = t_chef_equipe.code_utilisateur  INNER JOIN t_param_organisme ON t_main_data.id_equipe_identification = t_param_organisme.ref_organisme INNER JOIN t_param_adresse_entity AS e_avenue ON t_log_adresses.avenue = e_avenue.`code` INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id WHERE (t_main_data.p_a Like :search_term or Concat(coalesce(identite_client.nom,' '),' ',coalesce(identite_client.postnom,' '),' ',coalesce(identite_client.prenom,'')) Like :search_term or identite_client.phone_number Like :search_term or t_main_data.num_compteur_actuel Like :search_term or t_main_data.id_ Like :search_term or e_avenue.libelle Like :search_term or e_quartier.libelle Like :search_term or e_commune.libelle Like :search_term or e_ville.libelle Like :search_term OR t_utilisateurs.nom_complet Like :search_term   OR t_chef_equipe.nom_complet Like :search_term OR DATE_FORMAT(date_identification,'%d/%m/%Y %H:%i:%S')  Like :search_term OR t_param_organisme.denomination  Like :search_term OR t_log_adresses.numero Like :search_term) and (DATE_FORMAT(t_main_data.date_identification,'%Y-%m-%d')  between :du and :au)"  . $filtre  . $user_filtre . " and t_main_data.annule=" . $this->is_valid;
-        $stmt = $this->connection->prepare($query);
-        $search_term = "%{$search_term}%";
-        $stmt->bindParam(':search_term', $search_term);
-        $stmt->bindParam(':du', $du);
-        $stmt->bindParam(':au', $au);
-        // $stmt->bindValue(":ref_site_identif", $user_context->site_id);
-
-        $stmt->execute();
-        $row = $stmt->fetch(PDO::FETCH_ASSOC);
-        return $row['total_rows'];
-    }
+	private function journalEntreDates($du, $au, $user_context, $filtre)
+	{
+		$ou = $this->journalCondition($filtre, $this->GetUserFilterSearch($user_context)) . ' AND ' . ListeRapide::entreDates('t_main_data.date_identification');
+		return [$ou, [':du' => $du, ':au' => $au]];
+	}
 
 
 
-    function search_advanced_DateOnly($du, $au, $from_record_num, $records_per_page, $user_context, $filtre)
-    {
-        $user_filtre = $this->GetUserFilterSearch($user_context);
-        $query = "SELECT DISTINCT t_main_data.id_,t_main_data.reference_appartement,DATE_FORMAT(date_identification,'%d/%m/%Y %H:%i:%S') AS date_fr,
-            t_main_data.date_identification,t_main_data.date_debut_identification,DATE_FORMAT(date_debut_identification,'%d/%m/%Y %H:%i:%S') AS date_deb_fr,
-            t_main_data.p_a,t_main_data.nbre_appartement,t_main_data.code_identificateur,t_main_data.chef_equipe,t_chef_equipe.nom_complet as nom_chef_equipe,
-            t_main_data.gps_longitude,t_main_data.gps_latitude,
-            t_main_data.client_id,t_main_data.occupant_id,
-            t_main_data.photo_compteur,t_main_data.nbre_branchement,
-            t_main_data.signature_electronique,t_main_data.section_cable,
-            t_main_data.date_update,t_main_data.n_user_update,
-            t_main_data.photo_pa_avant,t_main_data.cvs_id,
-            t_main_data.num_compteur_actuel,DATE_FORMAT(date_installation_actuel,'%d/%m/%Y %H:%i:%S') AS date_installation_actuel_fr,
-            t_main_data.adresse_id,t_main_data.tarif_identif,
-            t_main_data.est_installer,t_main_data.id_equipe_identification,
-            t_main_data.identificateur,t_param_cvs.libelle,e_quartier.libelle as quartier,e_commune.libelle as commune,t_utilisateurs.nom_utilisateur,t_utilisateurs.nom_complet,t_utilisateurs.code_utilisateur,t_param_organisme.denomination,t_main_data.is_draft, Concat(coalesce(identite_client.nom,' '),' ',coalesce(identite_client.postnom,' '),' ',coalesce(identite_client.prenom,'')) as nom_client_blue,identite_client.phone_number as phone_client_blue FROM  t_main_data INNER JOIN t_param_cvs ON t_param_cvs.`code` = t_main_data.cvs_id INNER JOIN t_log_adresses ON t_main_data.adresse_id = t_log_adresses.id INNER JOIN t_param_adresse_entity AS e_quartier ON t_log_adresses.quartier_id = e_quartier.`code` INNER JOIN t_param_adresse_entity AS e_commune  ON t_log_adresses.commune_id = e_commune.`code` 
-            INNER JOIN t_param_adresse_entity AS e_ville ON t_log_adresses.ville_id = e_ville.`code` 
-            INNER JOIN t_utilisateurs ON t_main_data.identificateur = t_utilisateurs.code_utilisateur INNER JOIN t_utilisateurs as t_chef_equipe ON t_main_data.chef_equipe = t_chef_equipe.code_utilisateur  INNER JOIN t_param_organisme ON t_main_data.id_equipe_identification = t_param_organisme.ref_organisme INNER JOIN t_param_adresse_entity AS e_avenue ON t_log_adresses.avenue = e_avenue.`code` INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id WHERE (DATE_FORMAT(t_main_data.date_identification,'%Y-%m-%d')  between :du and :au)  and  ref_site_identif=:ref_site_identif "  . $filtre  . $user_filtre . "  and t_main_data.annule=" . $this->is_valid . " ORDER BY date_identification desc LIMIT :from, :offset";
-        $stmt = $this->connection->prepare($query);
-        $stmt->bindParam(':du', $du);
-        $stmt->bindParam(':au', $au);
-        $stmt->bindParam(':from', $from_record_num, PDO::PARAM_INT);
-        $stmt->bindParam(':offset', $records_per_page, PDO::PARAM_INT);
-        $stmt->bindValue(":ref_site_identif", $user_context->site_id);
-
-        $stmt->execute();
-        return $stmt;
-    }
 
 
 
-    function countAll_BySearch_advanced_DateOnly($du, $au, $user_context, $filtre)
-    {
-        $user_filtre = $this->GetUserFilterSearch($user_context);
-        $query = "SELECT COUNT(DISTINCT id_) as total_rows FROM  t_main_data INNER JOIN t_param_cvs ON t_param_cvs.`code` = t_main_data.cvs_id INNER JOIN t_log_adresses ON t_main_data.adresse_id = t_log_adresses.id INNER JOIN t_param_adresse_entity AS e_quartier ON t_log_adresses.quartier_id = e_quartier.`code` INNER JOIN t_param_adresse_entity AS e_commune  ON t_log_adresses.commune_id = e_commune.`code` 
-            INNER JOIN t_param_adresse_entity AS e_ville ON t_log_adresses.ville_id = e_ville.`code` 
-            INNER JOIN t_utilisateurs ON t_main_data.identificateur = t_utilisateurs.code_utilisateur INNER JOIN t_utilisateurs as t_chef_equipe ON t_main_data.chef_equipe = t_chef_equipe.code_utilisateur  INNER JOIN t_param_organisme ON t_main_data.id_equipe_identification = t_param_organisme.ref_organisme INNER JOIN t_param_adresse_entity AS e_avenue ON t_log_adresses.avenue = e_avenue.`code` INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id WHERE (DATE_FORMAT(t_main_data.date_identification,'%Y-%m-%d')  between :du and :au)  and  ref_site_identif=:ref_site_identif "  . $filtre  . $user_filtre .  " and t_main_data.annule=" . $this->is_valid;
-        $stmt = $this->connection->prepare($query);
-        $stmt->bindParam(':du', $du);
-        $stmt->bindParam(':au', $au);
-        $stmt->bindValue(":ref_site_identif", $user_context->site_id);
 
-        $stmt->execute();
-        $row = $stmt->fetch(PDO::FETCH_ASSOC);
-        return $row['total_rows'];
-    }
+
+
+
+
+
 
     //public function uniqUid($len = 13) {  
     function uniqUid($table, $key_fld)
@@ -1510,7 +1477,7 @@ $query = "select  id,quartier_id,commune_id,ville_id,province_id,numero,avenue,i
         $items = array();
         $value = json_decode($json);
         $query = "select  code,libelle as name,'' as description, activated,id_commune  FROM t_cvs where id_commune=:id_commune";
-        $value->commune_id = (strip_tags($value->commune_id));
+        $value->commune_id = (strip_tags((string)$value->commune_id));
         $stmt = $this->connection->prepare($query);
         $stmt->bindValue(":id_commune", $value->commune_id);
         $stmt->execute();

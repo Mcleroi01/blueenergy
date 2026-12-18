@@ -20,7 +20,7 @@ class Statut
 			LIMIT 0,1";
 
 		$stmt = $this->conn->prepare($query);
-		$this->code = htmlspecialchars(strip_tags($this->code));
+		$this->code = htmlspecialchars(strip_tags((string)$this->code));
 		$stmt->bindParam(1, $this->code);
 		$stmt->execute();
 		$row = $stmt->fetch(PDO::FETCH_ASSOC);

@@ -1,6 +1,6 @@
 <?php
 // session_start();
-$mnu_title = "pa_lst";
+$mnu_title = "PA";
 $page_title = "Liste des PA";
 $home_page = "index.php";
 $page_root = "pa_lst.php";
@@ -39,7 +39,7 @@ if ($search_term == "") {
 	$stmt = $item->search($search_term, $from_record_num, $records_per_page);
 	$total_rows = $item->countAll_BySearch($search_term);
 }
-$search_value = isset($search_term) ? "value='{$search_term}'" : "";
+$search_value = isset($search_term) ? "value='" . htmlspecialchars((string)$search_term, ENT_QUOTES) . "'" : "";
 ?>
 <!doctype html>
 <html lang="fr">
@@ -289,7 +289,7 @@ $search_value = isset($search_term) ? "value='{$search_term}'" : "";
 							</div>
 						</div>
 						<div class="form-group">
-							<label>SITE</label>
+							<label>Site</label>
 							<div class="input-group" style="width: 100%;">
 								<select class='form-control select2' style='width: 100%;' name='id_site' id='id_site' required>
 									<option selected='selected' disabled>Veuillez préciser</option>
@@ -301,7 +301,7 @@ $search_value = isset($search_term) ? "value='{$search_term}'" : "";
 									if ($utilisateur->HasDroits("10_470")) {
 										$multi_access = true;
 									}
-									$stmt_t = $site_classe->GetAllSiteAccessibleForUser($utilisateur->code_utilisateur, $multi_access);
+									$stmt_t = $site_classe->GetAllSiteAccessibleForUser($utilisateur, $multi_access);
 									while ($row_g = $stmt_t->fetch(PDO::FETCH_ASSOC)) {
 										echo "<option value='{$row_g["code_site"]}'>{$row_g["intitule_site"]}</option>";
 									}
@@ -316,7 +316,7 @@ $search_value = isset($search_term) ? "value='{$search_term}'" : "";
 							</div>
 						</div>
 						<div class="form-group">
-							<label>CSV</label>
+							<label>Csv</label>
 							<div class="input-group" style="width: 100%;">
 								<select class='form-control select2' style='width: 100%;' name='cvs_id' id='cvs_id' required>
 									<option selected='selected' disabled>Veuillez préciser le CVS</option>

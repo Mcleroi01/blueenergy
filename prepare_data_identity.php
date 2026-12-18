@@ -1,7 +1,7 @@
 <?php
-$mnu_title = "IDENTIFICATION";
+$mnu_title = "Identifications";
 $page_title = "Liste des identifications effectuées";
-$home_page = "dashboard.php";
+$home_page = "accueil.php";
 $active = "abonnes";
 $parambase = "";
 require_once 'vendor/autoload.php';
@@ -221,7 +221,7 @@ function GetParentUserAllChild($user_context, &$context_tree)
 	$query = "SELECT code,category_id,parent_id,libelle,n_user_create,datesys,n_user_update,date_update 
 FROM t_param_adresse_entity	WHERE (parent_id = :id_u)";
 	$stmt = $db->prepare($query);
-	// $this->code_utilisateur=(strip_tags($this->code_utilisateur));
+	// $this->code_utilisateur=(strip_tags((string)$this->code_utilisateur));
 	$stmt->bindParam(':id_u', $user_context['code']);
 	$stmt->execute();
 	$rows = $stmt->fetchAll(PDO::FETCH_ASSOC);

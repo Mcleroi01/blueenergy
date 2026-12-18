@@ -4,6 +4,8 @@ require_once 'utils/PHPExcel-1.8/Classes/PHPExcel.php';
 
 class Compteurs
 {
+    public $user_create;
+    public $user_update;
 
     public function __construct($db)
     {
@@ -45,16 +47,16 @@ class Compteurs
 
 
         $stmt = $this->connection->prepare($query);
-        $this->ref_produit_series = strip_tags($this->ref_produit_series);
-        $this->n_user_create = strip_tags($this->n_user_create);
-        $this->code_user_create = strip_tags($this->code_user_create);
+        $this->ref_produit_series = strip_tags((string)$this->ref_produit_series);
+        $this->n_user_create = strip_tags((string)$this->n_user_create);
+        $this->code_user_create = strip_tags((string)$this->code_user_create);
         $this->serial_number = strip_tags(trim($this->serial_number));
-        $this->sts_serial_number = strip_tags($this->sts_serial_number);
-        $this->order_number = strip_tags($this->order_number);
-        $this->manufacturer_ref = strip_tags($this->manufacturer_ref);
-        $this->site_id_affectation = strip_tags($this->site_id_affectation);
-        $this->annee_fabrication = strip_tags($this->annee_fabrication);
-        // $this->date_actuelle_affectation=strip_tags($this->date_actuelle_affectation);
+        $this->sts_serial_number = strip_tags((string)$this->sts_serial_number);
+        $this->order_number = strip_tags((string)$this->order_number);
+        $this->manufacturer_ref = strip_tags((string)$this->manufacturer_ref);
+        $this->site_id_affectation = strip_tags((string)$this->site_id_affectation);
+        $this->annee_fabrication = strip_tags((string)$this->annee_fabrication);
+        // $this->date_actuelle_affectation=strip_tags((string)$this->date_actuelle_affectation);
         $this->datesys = date("Y-m-d H:i:s");
         $stmt_select->bindValue(':numero_serie', $this->serial_number);
         $stmt_select->execute();
@@ -99,16 +101,16 @@ class Compteurs
             $result["error"] = 1;
             $result["message"] = "Il existe déjà un compteur avec le numéro ("  . $this->serial_number . ")";
         } else {
-            $this->ref_produit_series = strip_tags($this->ref_produit_series);
-            $this->n_user_update = strip_tags($this->n_user_update);
-            $this->date_update = strip_tags($this->date_update);
-            $this->serial_number = strip_tags($this->serial_number);
-            $this->sts_serial_number = strip_tags($this->sts_serial_number);
-            $this->order_number = strip_tags($this->order_number);
-            $this->manufacturer_ref = strip_tags($this->manufacturer_ref);
-            $this->site_id_affectation = strip_tags($this->site_id_affectation);
-            //$this->deja_affected=strip_tags($this->deja_affected);
-            $this->annee_fabrication = strip_tags($this->annee_fabrication);
+            $this->ref_produit_series = strip_tags((string)$this->ref_produit_series);
+            $this->n_user_update = strip_tags((string)$this->n_user_update);
+            $this->date_update = strip_tags((string)$this->date_update);
+            $this->serial_number = strip_tags((string)$this->serial_number);
+            $this->sts_serial_number = strip_tags((string)$this->sts_serial_number);
+            $this->order_number = strip_tags((string)$this->order_number);
+            $this->manufacturer_ref = strip_tags((string)$this->manufacturer_ref);
+            $this->site_id_affectation = strip_tags((string)$this->site_id_affectation);
+            //$this->deja_affected=strip_tags((string)$this->deja_affected);
+            $this->annee_fabrication = strip_tags((string)$this->annee_fabrication);
             $this->date_update = date("Y-m-d H:i:s");
 
             $stmt->bindParam(":ref_produit_series", $this->ref_produit_series);
@@ -137,7 +139,7 @@ class Compteurs
     {
         $query = "DELETE FROM " . $this->table_name . " WHERE ref_produit_series=:ref_produit_series";
         $stmt = $this->connection->prepare($query);
-        $this->ref_produit_series = strip_tags($this->ref_produit_series);
+        $this->ref_produit_series = strip_tags((string)$this->ref_produit_series);
         $stmt->bindParam(":ref_produit_series", $this->ref_produit_series);
         if ($stmt->execute()) {
             $result["error"] = 0;
@@ -153,7 +155,7 @@ class Compteurs
     {
         $query = "SELECT * FROM " . $this->table_name . " WHERE ref_produit_series = ? 	LIMIT 0,1";
         $stmt = $this->connection->prepare($query);
-        $this->ref_produit_series = strip_tags($this->ref_produit_series);
+        $this->ref_produit_series = strip_tags((string)$this->ref_produit_series);
         $stmt->bindParam(1, $this->ref_produit_series);
         $stmt->execute();
         $row = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -424,11 +426,7 @@ class Compteurs
     }
     public function countAll()
     {
-        $query = "SELECT ref_produit_series FROM " . $this->table_name;
-        $stmt = $this->connection->prepare($query);
-        $stmt->execute();
-        $num = $stmt->rowCount();
-        return $num;
+        return (int)$this->connection->query("SELECT COUNT(*) FROM " . $this->table_name)->fetchColumn();
     }
     public function countAll_BySearch($search_term)
     {
@@ -446,7 +444,7 @@ class Compteurs
     {
         $query = "SELECT code,libelle FROM t_param_marque_compteur WHERE libelle = ? 	LIMIT 0,1"; //
         $stmt = $this->connection->prepare($query);
-        $LABEL = strip_tags($LABEL);
+        $LABEL = strip_tags((string)$LABEL);
         $stmt->bindParam(1, $LABEL);
         $stmt->execute();
         $row = $stmt->fetch(PDO::FETCH_ASSOC);

@@ -161,8 +161,8 @@ $utilisateur->readOne();
 														<div class="col-xl-1 col-lg-1 col-md-12 col-sm-12 col-12 ">
 															<label> </label>
 															<p class="text-right">
-															<button type="submit" class="btn btn-outline-primary">
-																	<i class="fas fa-search mr-2"></i>Extraire</button>
+															<button type="submit" class="btn btn-success">
+																	<i class="fas fa-file-excel mr-2"></i>Extraire en Excel</button>
 															</p>
 														</div>
 													</div>

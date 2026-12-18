@@ -70,143 +70,59 @@ else if (isset($_POST['username']) && isset($_POST['password'])) {
 <html lang="fr">
 
 <head>
-
-	<style>
-		html,
-		body {
-			height: 100%;
-		}
-
-		body {
-			display: -ms-flexbox;
-			display: flex;
-			-ms-flex-align: center;
-			align-items: center;
-			padding-top: 40px;
-			padding-bottom: 40px;
-		}
-	</style>
-	<?php
-	include_once "layout_style.php";
-	?>
+	<?php include_once "layout_style.php"; ?>
 </head>
 
 <body>
-	<div class="block-login d-flex d-lg-block flex-column justify-content-center">
-		<div class="container-fluid">
-			<div class="row justify-content-center align-items-center">
-				<div class="col-lg-6 pl-0 d-none d-lg-block">
-					<div class="bg-">
-						<img src="assets/imgs/logo-white.png" alt="">
-					</div>
-				</div>
-				<div class="col-lg-6">
-					<div class="row justify-content-center">
-						<div class="col-xxl-7 col-lg-8 col-md-7">
-							<div class="card card-login">
-								<div class="text-center">
-									<h1>Connexion</h1>
-									<p class="mb-2">Veuillez saisir les informations ci-dessous <br> pour vous connecter</p>
-								</div>
-								<?php if (isset($response['error'])) {
-									echo '<div class="alert alert-danger" role="alert">';
-									// if($error == 100){
-									// echo 'Mot de passe ou compte non valide';
-									// }else if($error == 105){
-									// echo 'Compte non activé';
-									// }else if($error == 110){
-									// echo 'Accès non autorisé';
-									// }
-									echo $response['message'];
-									echo '</div>';
-								}
-
-								?>
-								<form action="login.php<?php echo $is_mobile; ?>" method="post">
-
-									<div class="form-group row g-3 g-lg-4">
-										<div class="col-12 position-relative mb-4">
-
-											<input class="form-control" id="email" name="username" type="text" placeholder="Utilisateur" autocomplete="off" value="<?php echo htmlspecialchars($user, ENT_QUOTES); ?>">
-											<span class="icon">
-												<i class="fa fa-user"></i>
-											</span>
-										</div>
-										<div class="col-12 position-relative mb-4">
-											<input class="form-control password" id="password" name="password" type="password" placeholder="Mot de passe">
-											<span class="icon">
-												<i class="fa fa-lock"></i>
-											</span>
-											<div class="btn-see-password">
-												<i class="fas fa-eye"></i>
-												<i class="fas fa-eye-slash"></i>
-											</div>
-										</div>
-										<div class="col-12">
-											<button class="btn btn-login" type="submit">
-												Se connecter
-											</button>
-
-										</div>
-									</div>
-
-								</form>
-							</div>
-						</div>
-					</div>
-				</div>
+	<main class="pt-acces">
+		<div class="pt-acces__marque">
+			<img src="assets/imgs/logo-white.png" alt="Blue App by Blue Energy">
+			<div>
+				<h2>Chaque compteur, du terrain au rapport.</h2>
+				<p>Identifications, installations et contrôles des compteurs Blue Energy, suivis au même endroit.</p>
+				<ul class="pt-acces__modules">
+					<li><?php echo Ui::pastille('id-card'); ?>Identifier</li>
+					<li><?php echo Ui::pastille('plug'); ?>Installer</li>
+					<li><?php echo Ui::pastille('clipboard-check'); ?>Contrôler</li>
+				</ul>
 			</div>
 		</div>
-	</div>
-	<!-- <div class="splash-container">
-		<div class="card ">
-			<div class="card-header text-center">
-					<a href="../index.html"><img class="logo-img" src="../assets/images/logo.png" alt="logo"></a> 
-				<h5 class="navbar-brand"><?php echo $APP_NAME; ?></h5>
-				<span class="splash-description">AUTHENTIFICATION</span>
-			</div>
-			<div class="card-body">
-
+		<div class="pt-acces__form">
+			<button type="button" class="pt-bouton-icone" data-theme-bouton aria-pressed="false" aria-label="Mode sombre" title="Mode sombre"><?php echo Ui::icone('moon'), Ui::icone('sun'); ?></button>
+			<div>
+				<h1>Connexion</h1>
+				<p class="intro">Entrez votre nom d'utilisateur et votre mot de passe.</p>
+				<?php if (isset($response['error'])) { ?>
+					<div class="alert alert-danger" role="alert"><?php echo $response['message']; ?></div>
+				<?php } ?>
 				<form action="login.php<?php echo $is_mobile; ?>" method="post">
 					<div class="form-group">
-						<input class="form-control form-control-lg" name="username" type="text" placeholder="Utilisateur" autocomplete="off" value="<?php echo htmlspecialchars($user, ENT_QUOTES); ?>">
+						<label for="email">Utilisateur</label>
+						<input class="form-control" id="email" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required <?php echo $user === '' ? 'autofocus' : ''; ?> value="<?php echo htmlspecialchars($user, ENT_QUOTES); ?>">
 					</div>
 					<div class="form-group">
-						<input class="form-control form-control-lg" name="password" type="password" placeholder="Mot de passe">
+						<label for="password">Mot de passe</label>
+						<div class="pt-mdp">
+							<input class="form-control" id="password" name="password" type="password" autocomplete="current-password" required <?php echo $user !== '' ? 'autofocus' : ''; ?>>
+							<button type="button" class="pt-bouton-icone" id="voir-mdp" aria-label="Afficher le mot de passe" aria-pressed="false"><i class="fas fa-eye" aria-hidden="true"></i></button>
+						</div>
 					</div>
-					     <div class="form-group">
-                        <label class="custom-control custom-checkbox">
-                            <input class="custom-control-input" type="checkbox"><span class="custom-control-label">Remember Me</span>
-                        </label>
-                    </div> 
-					<button type="submit" class="btn btn-primary btn-lg btn-block">Se connecter</button>
+					<button class="btn btn-primary btn-block" type="submit">Se connecter</button>
 				</form>
 			</div>
 		</div>
-	</div> -->
-
-	<script src="assets/js/jquery-3.3.1.min.js"></script>
-	<script src="assets/js/bootstrap.bundle.js"></script>
+	</main>
 	<script>
-		const btn_show_password = document.querySelectorAll(".btn-see-password")
-		console.log(btn_show_password);
-		btn_show_password.forEach(btn => {
-			$(btn).click(function() {
-				console.log($(this).parent().children().eq(1).attr('type'));
-				if ($(this).parent().find($('.password')).attr('type') === 'password') {
-					$(this).parent().find($('.password')).attr('type', 'text')
-					$(this).addClass('clicked')
-				} else {
-					$(this).parent().find($('.password')).attr('type', 'password')
-					$(this).removeClass('clicked')
-				}
-			})
+		document.getElementById('voir-mdp').addEventListener('click', function() {
+			var champ = document.getElementById('password');
+			var visible = champ.type === 'password';
+			champ.type = visible ? 'text' : 'password';
+			this.setAttribute('aria-pressed', visible);
+			this.setAttribute('aria-label', visible ? 'Masquer le mot de passe' : 'Afficher le mot de passe');
+			this.firstElementChild.className = visible ? 'fas fa-eye-slash' : 'fas fa-eye';
 		});
 	</script>
 </body>
 
-<?php
-$db = null;
-?>
-
 </html>
+<?php $db = null; ?>

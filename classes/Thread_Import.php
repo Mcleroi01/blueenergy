@@ -15,16 +15,16 @@ class Thread_Import extends Thread
 	public $import_mode = 0; // Compteur(0),Adresse(1)
 	public function __construct($site_id, $FILES, $user_context, $marque_compteur, $connection)
 	{
-		$this->site_id = strip_tags($site_id);
-		$this->marque_compteur = strip_tags($marque_compteur);
+		$this->site_id = strip_tags((string)$site_id);
+		$this->marque_compteur = strip_tags((string)$marque_compteur);
 		$this->FILES =  $FILES;
 		$this->user_context =  $user_context;
 		$this->connection = $connection;
 	}
 	/*
     public function __construct($parent_id,$category_id,$FILES, $user_context,$connection) {
-       $this->parent_id = strip_tags($parent_id);
-        $this->category_id = strip_tags($category_id);
+       $this->parent_id = strip_tags((string)$parent_id);
+        $this->category_id = strip_tags((string)$category_id);
         $this->FILES =  $FILES;
         $this->user_context =  $user_context;
 		$this->connection = $connection; 

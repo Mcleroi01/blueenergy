@@ -1,7 +1,7 @@
 <?php
 // session_start();
 $mnu_title = "Compteurs";
-$page_title = "Liste des Compteurss";
+$page_title = "Liste des Compteurs";
 $home_page = "index.php";
 $page_root = "compteurs.php";
 $active = "compteurs";
@@ -23,23 +23,36 @@ if ($utilisateur->is_logged_in() == false) {
 	$utilisateur->redirect("login.php");
 }
 $utilisateur->readOne();
-$search_term = isset($_GET["s"]) ? $_GET["s"] : "";
-$stmt = null;
-$page_url = "compteurs.php?";
+$peutVoir = $utilisateur->HasDroits("10_523");
 
+$marques = array_column($marquecompteur->read()->fetchAll(PDO::FETCH_ASSOC), 'libelle', 'code');
+$sites = array_column($site->read()->fetchAll(PDO::FETCH_ASSOC), 'intitule_site', 'code_site');
+$magasin = new MagasinCompteurs($db);
+$filtres = MagasinCompteurs::filtres($_GET);
+$etat = isset($_GET['etat'], MagasinCompteurs::ETATS[$_GET['etat']]) ? $_GET['etat'] : 'tous';
+
+// Adresse de la page avec les filtres en cours, en changeant seulement $change
+$lien = function (array $change = []) use ($filtres, $etat) {
+	$p = array_merge(['etat' => $etat === 'tous' ? '' : $etat, 's' => $filtres['q']], array_diff_key($filtres, ['q' => 1]), $change);
+	return 'compteurs.php?' . http_build_query(array_filter($p, fn($v) => $v !== ''));
+};
+
+if ($peutVoir && isset($_GET['export'])) {
+	set_time_limit(300);
+	header('Content-Type: text/csv; charset=UTF-8');
+	header('Content-Disposition: attachment; filename="compteurs_' . $etat . '_' . date('Ymd_His') . '.csv"');
+	$magasin->exporter(fopen('php://output', 'w'), $etat, $filtres, $sites, $marques);
+	exit;
+}
 
 $records_per_page = 20;
-// calculate for the query LIMIT clause
+$page = max(1, (int)$page);
 $from_record_num = ($records_per_page * $page) - $records_per_page;
-if ($search_term == "") {
-	$stmt = $item->readAll($from_record_num, $records_per_page);
-	$total_rows = $item->countAll();
-} else {
-	$page_url .= "s={$search_term}&";
-	$stmt = $item->search($search_term, $from_record_num, $records_per_page);
-	$total_rows = $item->countAll_BySearch($search_term);
-}
-$search_value = isset($search_term) ? "value='{$search_term}'" : "";
+$resultat = $peutVoir ? $magasin->chercher($etat, $filtres, $from_record_num, $records_per_page) : null;
+$lignes = $peutVoir ? $magasin->details($resultat['cles']) : [];
+$total_rows = $resultat['totaux'][$etat]['fiches'] ?? 0;
+$page_url = $lien() . (substr($lien(), -1) === '?' ? '' : '&');
+$filtre_actif = implode('', $filtres) !== '';
 ?>
 <!doctype html>
 <html lang="fr">
@@ -169,90 +182,123 @@ $search_value = isset($search_term) ? "value='{$search_term}'" : "";
 		?>
 		<div class="dashboard-wrapper">
 			<div class="container-fluid  dashboard-content">
-				<div class="row">
-					<div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
-						<div class="page-header">
-							<div id="breadcrumbs" class="clearfix">
-								<a href="<?php echo $page_root; ?>" class="breadcrumbs_home"><i class="fab fa-fw fa-wpforms nav_icon"></i> <?php echo $mnu_title; ?></a> <span class="raquo">»</span>
-							</div>
-						</div>
-					</div>
-				</div>
-				<div class="row">
-					<div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
-						<div class="card">
-							<div class="card-body">
-								<div class="form-row">
-									<div class="col-xl-8 col-lg-8 col-md-12 col-sm-12 col-12 mb-2">
-										<label for="validationCustom03"><?php echo $page_title; ?></label>
-									</div>
-									<div class="col-xl-4 col-lg-4 col-md-12 col-sm-12 col-12 ">
-										<form method="get" role="search" id="frm_search">
-											<div class="input-group mb-3">
-												<input type="text" id="srch-term" name="s" class="form-control" placeholder="Recherche..." required <?php echo $search_value; ?>>
-												<button type="submit" name="search" id="search-btn" class="btn btn-primary"><i class="fa fa-search"></i>
-												</button>
-											</div>
-										</form>
-									</div>
+				<?php
+				echo Ui::entete('Compteurs', 'Magasin des compteurs, avec leur état réel sur le terrain',
+					$peutVoir ? '<a class="btn btn-outline-primary" href="' . Ui::e($lien(['export' => 1])) . '">' . Ui::icone('file-excel') . ' Exporter en CSV</a>' : '');
+				if ($peutVoir) {
+				?>
+					<nav class="pt-onglets" aria-label="État des compteurs">
+						<?php
+						foreach (['tous' => 'Tous', 'installe' => 'Installés', 'non_installe' => 'Non installés', 'depose' => 'Déposés'] as $code => $libelle) {
+							echo '<a href="' . Ui::e($lien(['etat' => $code === 'tous' ? '' : $code])) . '"' . ($code === $etat ? ' class="actif" aria-current="page"' : '') . '>'
+								. $libelle . ' <span>' . Ui::nombre($resultat['totaux'][$code]['fiches']) . '</span></a>';
+						}
+						?>
+					</nav>
+					<div class="card">
+						<div class="card-body">
+							<form method="get" action="compteurs.php" role="search" class="pt-filtres" id="frm_search">
+								<?php if ($etat !== 'tous') echo '<input type="hidden" name="etat" value="' . $etat . '">'; ?>
+								<div class="form-group est-large">
+									<label for="srch-term">Recherche</label>
+									<input type="search" id="srch-term" name="s" class="form-control" placeholder="N° compteur, order" value="<?php echo Ui::e($filtres['q']); ?>">
 								</div>
-								<table class="table table-bordered table-hover">
-									<thead>
-										<tr>
-											<th>#</th>
-											<th>N° Série</th>
-											<th>Order Number</th>
-											<th>Fabricant</th>
-											<th>Site</th>
-											<th>Année Fabrication</th>
-											<th style="width:5%;"></th>
-										</tr>
-									</thead>
-									<tbody>
-										<?php
-										if ($utilisateur->HasDroits("10_523")) {
-											$num_line = 0;
-											while ($row_ = $stmt->fetch(PDO::FETCH_ASSOC)) {
-												$num_line++;
-												echo "<tr><td>" . $num_line . "</td>";
-												echo "<td>" . $row_["serial_number"] . "</td>";
-												echo "<td>" . $row_["order_number"] . "</td>";
-
-												$marquecompteur->code = $row_["manufacturer_ref"];
-												$marquecompteur->GetDetailIN();
-												echo "<td>" . $marquecompteur->libelle . "</td>";
-
-												$site_classe->code_site = $row_["site_id_affectation"];
-												$site_classe->GetDetailIN();
-
-												echo "<td>" . $site_classe->intitule_site . "</td>";
-												echo "<td>" . $row_["annee_fabrication"] . "</td>";
-												echo '<td>
- 											<button type="button" data-toggle="dropdown" class="btn btn-secondary dropdown-toggle" aria-expanded="false"></button>
- 								<ul class="dropdown-menu" x-placement="bottom-start" style="position: absolute; transform: translate3d(705px, 40px, 0px); top: 0px; left: 0px; will-change: transform;">';
-												//		if($utilisateur->HasDroits("12_39")){
-												echo '<a href="#" class="dropdown-item edit"  data-id="' . $row_["ref_produit_series"] . '">Modifier</a>';
-												//			}	
-												//			if($utilisateur->HasDroits("12_40")){
-												echo '<a href="#" class="dropdown-item delete" data-name="' . $row_["serial_number"] . '" data-id="' . $row_["ref_produit_series"] . '">Supprimer</a>';
-												//}
-										?>
-												</ul>
-												</td>
+								<div class="form-group">
+									<label for="f_du"><?php echo $etat === 'non_installe' ? 'Entré du' : 'Installé du'; ?></label>
+									<input type="date" id="f_du" name="du" class="form-control" value="<?php echo $filtres['du']; ?>">
+								</div>
+								<div class="form-group">
+									<label for="f_au">Au</label>
+									<input type="date" id="f_au" name="au" class="form-control" value="<?php echo $filtres['au']; ?>">
+								</div>
+								<div class="form-group">
+									<label for="f_fabricant">Fabricant</label>
+									<select id="f_fabricant" name="fabricant" class="form-control">
+										<option value="">Tous</option>
+										<?php foreach (MagasinCompteurs::FABRICANTS as $prefixe => $nom) {
+											echo '<option value="' . $prefixe . '"' . ((string)$prefixe === $filtres['fabricant'] ? ' selected' : '') . '>' . $nom . ' (' . $prefixe . ')</option>';
+										} ?>
+									</select>
+								</div>
+								<div class="form-group">
+									<label for="f_site">Site</label>
+									<select id="f_site" name="site" class="form-control">
+										<option value="">Tous</option>
+										<?php foreach ($sites as $code => $nom) {
+											echo '<option value="' . Ui::e($code) . '"' . ((string)$code === $filtres['site'] ? ' selected' : '') . '>' . Ui::e($nom) . '</option>';
+										} ?>
+									</select>
+								</div>
+								<button type="submit" id="search-btn" class="btn btn-primary"><?php echo Ui::icone('search'); ?> Filtrer</button>
+								<?php if ($filtre_actif) echo '<a class="btn btn-outline-secondary" href="' . Ui::e('compteurs.php' . ($etat === 'tous' ? '' : '?etat=' . $etat)) . '">Effacer</a>'; ?>
+							</form>
+							<p class="pt-note">
+								<?php
+								echo Ui::nombre($total_rows) . ' fiche' . ($total_rows > 1 ? 's' : '') . ' pour ' . Ui::nombre($resultat['totaux'][$etat]['numeros']) . ' numéros différents.';
+								if ($filtres['du'] . $filtres['au'] !== '' && $etat === 'tous') {
+									echo ' La période porte sur la date d’installation ou, pour un compteur non installé, sur son entrée au magasin.';
+								}
+								if ($filtres['du'] . $filtres['au'] !== '' && $etat === 'non_installe') {
+									echo ' Les compteurs sans date d’entrée ne sont pas listés.';
+								}
+								?>
+							</p>
+							<?php if (!$lignes) {
+								echo Ui::vide('Aucun compteur trouvé', 'Élargissez la période ou effacez les filtres.');
+							} else { ?>
+								<div class="table-responsive">
+									<table class="table table-hover">
+										<thead>
+											<tr>
+												<th>#</th>
+												<th>N° compteur</th>
+												<th>État</th>
+												<?php if ($etat !== 'non_installe') echo '<th>Installé le</th><th>Client</th>'; ?>
+												<th>Fabricant</th>
+												<th>Site</th>
+												<th>Entré le</th>
+												<th><span class="sr-only">Actions</span></th>
+											</tr>
+										</thead>
+										<tbody>
+											<?php foreach ($lignes as $k => $l) {
+												$infos = MagasinCompteurs::ETATS[$l['etat']];
+												$lieu = implode(' · ', array_filter([$l['p_a'] ? 'PA ' . $l['p_a'] : '', $l['commune']]));
+												$modele = $marques[$l['manufacturer_ref']] ?? MagasinCompteurs::fabricant($l['numero']);
+											?>
+												<tr>
+													<td><?php echo $from_record_num + $k + 1; ?></td>
+													<td><strong><?php echo Ui::e($l['numero']); ?></strong><?php if ($l['order_number'] != '') echo '<small class="d-block text-muted">Order ' . Ui::e($l['order_number']) . '</small>'; ?></td>
+													<td><?php echo Ui::badge($infos[0], $infos[2]); ?></td>
+													<?php if ($etat !== 'non_installe') { ?>
+														<td><?php echo MagasinCompteurs::jour($l['date_installation']) ?: '—'; ?></td>
+														<td><?php echo $l['client'] !== '' ? Ui::e($l['client']) : '—';
+															if ($lieu !== '') echo '<small class="d-block text-muted">' . Ui::e($lieu) . '</small>'; ?></td>
+													<?php } ?>
+													<td><?php echo $modele !== '' ? Ui::e($modele) : '—'; ?></td>
+													<td><?php echo Ui::e($sites[$l['site_id_affectation']] ?? '—'); ?></td>
+													<td><?php echo MagasinCompteurs::jour($l['datesys']) ?: '—'; ?></td>
+													<td>
+														<button type="button" data-toggle="dropdown" class="btn btn-secondary btn-sm dropdown-toggle" aria-expanded="false" aria-label="Actions sur le compteur <?php echo Ui::e($l['numero']); ?>"></button>
+														<div class="dropdown-menu dropdown-menu-right">
+															<a href="#" class="dropdown-item edit" data-id="<?php echo Ui::e($l['ref_produit_series']); ?>">Modifier</a>
+															<a href="#" class="dropdown-item delete" data-name="<?php echo Ui::e($l['serial_number']); ?>" data-id="<?php echo Ui::e($l['ref_produit_series']); ?>">Supprimer</a>
+														</div>
+													</td>
 												</tr>
-										<?php			}
-										}			?>
-									</tbody>
-								</table>
-								<div class="clearfix">
-									<?php
-									include_once "layout_paging.php";
-									?>
+											<?php } ?>
+										</tbody>
+									</table>
 								</div>
-							</div>
+								<div class="clearfix">
+									<?php include_once "layout_paging.php"; ?>
+								</div>
+							<?php } ?>
 						</div>
 					</div>
-				</div>
+				<?php } else {
+					echo Ui::vide('Accès non autorisé', 'Votre groupe n’a pas le droit de voir le magasin des compteurs.', 'lock');
+				} ?>
 			</div>
 			<?php
 			//include_once "layout_footer.php";
@@ -364,7 +410,7 @@ $search_value = isset($search_term) ? "value='{$search_term}'" : "";
 							</select>
 						</div>
 						<div class="form-group">
-							<label>MARQUE COMPTEUR</label>
+							<label>Marque compteur</label>
 							<div class="input-group" style="width: 100%;">
 								<select class='form-control select2 allow-numeric' style='width: 100%;' name='marque_compteur' id='marque_compteur' required>
 									<option selected='selected' disabled> </option>
@@ -379,7 +425,7 @@ $search_value = isset($search_term) ? "value='{$search_term}'" : "";
 						</div>
 
 						<div class="form-group">
-							<label>Fichier XLS:</label>
+							<label>Fichier xls:</label>
 							<div class="input-group" style="width: 100%;">
 								<input type="file" class="form-control pull-right" name="frm">
 							</div>

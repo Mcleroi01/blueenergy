@@ -1,6 +1,6 @@
 <?php
 // session_start();
-$mnu_title = "DEMANDE DE RE-LEGALISATION";
+$mnu_title = "Demandes de ré-légalisation";
 $page_title = "Historique des demandes de ré-légalisation";
 $home_page = "demande_legal.php";
 $active = "demande_legal";
@@ -102,7 +102,7 @@ if (isset($_GET['Du']) && isset($_GET['Au'])) {
         $stmt = $Abonne->search($search_term, $from_record_num, $records_per_page, $utilisateur);
         $total_rows = $Abonne->countAll_BySearch($search_term, $utilisateur);
     }
-    $search_value = isset($search_term) ? "value='{$search_term}'" : "";
+    $search_value = isset($search_term) ? "value='" . htmlspecialchars((string)$search_term, ENT_QUOTES) . "'" : "";
 }
 ?>
 <!doctype html>
@@ -488,14 +488,7 @@ if (isset($_GET['Du']) && isset($_GET['Au'])) {
                                                                 </div>
                                                                 <div class="font-medium text-primary client-phone"><?php echo  $cvs->libelle;      ?></div>
                                                             </div>
-                                                            <!--	<div class="col-sm-4">
-						<div class="text-dark">
-							Statut
-						</div>
-						<div>
-						<span class="badge <?php echo Utils::getAssign_Control_Badge($row_["statut_"]); ?>"><?php echo Utils::getAssign_Control_Statut($row_["statut_"]);   ?></span>	
-						</div>
-					</div> -->
+                                                            
 
                                                         </div>
                                                     </div>
@@ -560,7 +553,6 @@ if (isset($_GET['Du']) && isset($_GET['Au'])) {
             </div>
         </div>
 
-        <script type="text/javascript" src="assets/js/webcam-easy.min.js"></script>
 
         <script src="assets/js/select2.min.js"></script>
         <script src="assets/js/parsley.js"></script>
@@ -838,7 +830,7 @@ if (isset($_GET['Du']) && isset($_GET['Au'])) {
                              var itemId = $(this).parents('tr.item-row-install').attr('item-id');
                              var label = $('tr.item-row-install[item-id="' + itemId + '"]').find('span.sn').html();
                              var qte = $('tr.item-row-install[item-id="' + itemId + '"]').find('span.qte').html();
-                             $('#item_titre_install').html('MODIFICATION MATERIEL');
+                             $('#item_titre_install').html("Modifier le matériel");
                              $('#ligne_form_install').modal('show');
                              $('#item-id').val(itemId);
                              $('#item_label_install').val(label).change();
@@ -856,7 +848,7 @@ if (isset($_GET['Du']) && isset($_GET['Au'])) {
                         });
                         //$('#cpteur_selecteur').prop("display","none");
                         $('#mainForm #view').val("create_control_assign");
-                        $('#titre').html('NOUVELLE ASSIGNATION POUR CONTROLE');
+                        $('#titre').html("Nouvelle assignation pour contrôle");
                         $('#dlg_main').modal('show');
                         //var d = new Date($.now());
                         //alert(d.getDate()+"-"+(d.getMonth() + 1)+"-"+d.getFullYear()+" "+d.getHours()+":"+d.getMinutes()+":"+d.getSeconds());

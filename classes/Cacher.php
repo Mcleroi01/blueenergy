@@ -7,6 +7,7 @@ $dotenv = Dotenv\Dotenv::createImmutable(dirname(__DIR__));
 $dotenv->load();
 class Cacher
 {
+    private static $partage = null;
     private $cache;
     private $prefix = "";
     private $disable;
@@ -14,7 +15,8 @@ class Cacher
 
     public function __construct()
     {
-        $this->cache = new FilesystemAdapter();
+        // Un seul accès au cache par requête HTTP : cette classe est créée à chaque ligne de liste
+        $this->cache = self::$partage ?? (self::$partage = new FilesystemAdapter());
         $this->expireAt = isset($_ENV['CACHE_EXPIRE_AT']) ? intval($_ENV['CACHE_EXPIRE_AT']) : 60;
         $this->disable =  filter_var($_ENV['ENABLE_CACHE'] ?? false, FILTER_VALIDATE_BOOLEAN);
     }
@@ -30,7 +32,8 @@ class Cacher
             return $callback();
         }
 
-        $finalKey = implode('-', [$this->prefix, ...$cacheKey]);
+        // Les filtres contiennent des caractères interdits dans une clé de cache : on la hache
+        $finalKey = hash('sha256', serialize([$this->prefix, $cacheKey]));
 
         $value = $this->cache->get($finalKey, function (ItemInterface $item) use ($callback) {
             $item->expiresAfter($this->expireAt);

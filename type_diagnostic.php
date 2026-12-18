@@ -165,6 +165,7 @@ $utilisateur->readOne();
 		?>
 		<div class="dashboard-wrapper">
 			<div class="container-fluid  dashboard-content">
+<?php echo Ui::entete($mnu_title); ?>
 
 
 				<div class="row">

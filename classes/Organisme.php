@@ -2,6 +2,9 @@
 
 class Organisme
 {
+    public $user_create;
+    public $user_update;
+    public $date_update;
 
   public function __construct($db)
   {
@@ -33,25 +36,25 @@ class Organisme
   {
     $query = "INSERT INTO " . $this->table_name . "  SET ref_organisme=:ref_organisme,denomination=:denomination,adresse=:adresse,contact_organisme=:contact_organisme,ref_org_principal=:ref_org_principal,phone=:phone,n_user_create=:n_user_create,is_blue_energy=:is_blue_energy,id_province=:id_province,id_ville=:id_ville,id_commune=:id_commune,id_quartier=:id_quartier";
     $stmt = $this->connection->prepare($query);
-    $this->ref_organisme = strip_tags($this->ref_organisme);
-    $this->denomination = strip_tags($this->denomination);
-    $this->adresse = strip_tags($this->adresse);
-    $this->contact_organisme = strip_tags($this->contact_organisme);
-    $this->ref_org_principal = strip_tags($this->ref_org_principal);
+    $this->ref_organisme = strip_tags((string)$this->ref_organisme);
+    $this->denomination = strip_tags((string)$this->denomination);
+    $this->adresse = strip_tags((string)$this->adresse);
+    $this->contact_organisme = strip_tags((string)$this->contact_organisme);
+    $this->ref_org_principal = strip_tags((string)$this->ref_org_principal);
 
-    $this->phone = strip_tags($this->phone);
-    $this->is_blue_energy = strip_tags($this->is_blue_energy);
-    $this->id_province = strip_tags($this->id_province);
-    $this->id_ville = strip_tags($this->id_ville);
-    $this->id_commune = strip_tags($this->id_commune);
-    $this->id_quartier = strip_tags($this->id_quartier);
+    $this->phone = strip_tags((string)$this->phone);
+    $this->is_blue_energy = strip_tags((string)$this->is_blue_energy);
+    $this->id_province = strip_tags((string)$this->id_province);
+    $this->id_ville = strip_tags((string)$this->id_ville);
+    $this->id_commune = strip_tags((string)$this->id_commune);
+    $this->id_quartier = strip_tags((string)$this->id_quartier);
 
 
-    $this->n_user_create = strip_tags($this->n_user_create);
-    //$this->annule_=strip_tags($this->annule_);
-    // $this->type_=strip_tags($this->type_);
-    // $this->signature_id=strip_tags($this->signature_id);
-    //$this->is_sync=strip_tags($this->is_sync);
+    $this->n_user_create = strip_tags((string)$this->n_user_create);
+    //$this->annule_=strip_tags((string)$this->annule_);
+    // $this->type_=strip_tags((string)$this->type_);
+    // $this->signature_id=strip_tags((string)$this->signature_id);
+    //$this->is_sync=strip_tags((string)$this->is_sync);
     $this->datesys = date("Y-m-d H:i:s");
 
     $stmt->bindParam(":ref_organisme", $this->ref_organisme);
@@ -88,26 +91,26 @@ class Organisme
   {
     $query = "UPDATE " . $this->table_name . "  SET denomination=:denomination,adresse=:adresse,contact_organisme=:contact_organisme,ref_org_principal=:ref_org_principal,phone=:phone,n_user_update=:n_user_update,datelastupdate=:datelastupdate,is_blue_energy=:is_blue_energy,id_province=:id_province,id_ville=:id_ville,id_commune=:id_commune,id_quartier=:id_quartier WHERE ref_organisme=:ref_organisme";
     $stmt = $this->connection->prepare($query);
-    $this->ref_organisme = strip_tags($this->ref_organisme);
-    $this->denomination = strip_tags($this->denomination);
-    $this->adresse = strip_tags($this->adresse);
-    $this->contact_organisme = strip_tags($this->contact_organisme);
-    $this->ref_org_principal = strip_tags($this->ref_org_principal);
-    $this->phone = strip_tags($this->phone);
-    $this->n_user_update = strip_tags($this->n_user_update);
-    $this->datelastupdate = strip_tags($this->datelastupdate);
-    $this->annule_ = strip_tags($this->annule_);
-    $this->type_ = strip_tags($this->type_);
-    $this->signature_id = strip_tags($this->signature_id);
-    $this->is_sync = strip_tags($this->is_sync);
+    $this->ref_organisme = strip_tags((string)$this->ref_organisme);
+    $this->denomination = strip_tags((string)$this->denomination);
+    $this->adresse = strip_tags((string)$this->adresse);
+    $this->contact_organisme = strip_tags((string)$this->contact_organisme);
+    $this->ref_org_principal = strip_tags((string)$this->ref_org_principal);
+    $this->phone = strip_tags((string)$this->phone);
+    $this->n_user_update = strip_tags((string)$this->n_user_update);
+    $this->datelastupdate = strip_tags((string)$this->datelastupdate);
+    $this->annule_ = strip_tags((string)$this->annule_);
+    $this->type_ = strip_tags((string)$this->type_);
+    $this->signature_id = strip_tags((string)$this->signature_id);
+    $this->is_sync = strip_tags((string)$this->is_sync);
     $this->date_update = date("Y-m-d H:i:s");
 
 
-    $this->is_blue_energy = strip_tags($this->is_blue_energy);
-    $this->id_province = strip_tags($this->id_province);
-    $this->id_ville = strip_tags($this->id_ville);
-    $this->id_commune = strip_tags($this->id_commune);
-    $this->id_quartier = strip_tags($this->id_quartier);
+    $this->is_blue_energy = strip_tags((string)$this->is_blue_energy);
+    $this->id_province = strip_tags((string)$this->id_province);
+    $this->id_ville = strip_tags((string)$this->id_ville);
+    $this->id_commune = strip_tags((string)$this->id_commune);
+    $this->id_quartier = strip_tags((string)$this->id_quartier);
 
 
     $stmt->bindParam(":ref_organisme", $this->ref_organisme);
@@ -144,7 +147,7 @@ class Organisme
   {
     $query = "DELETE FROM " . $this->table_name . " WHERE ref_organisme=:ref_organisme";
     $stmt = $this->connection->prepare($query);
-    $this->ref_organisme = strip_tags($this->ref_organisme);
+    $this->ref_organisme = strip_tags((string)$this->ref_organisme);
     $stmt->bindParam(":ref_organisme", $this->ref_organisme);
     if ($stmt->execute()) {
       $result["error"] = 0;
@@ -160,7 +163,7 @@ class Organisme
   {
     $query = "SELECT * FROM " . $this->table_name . " WHERE ref_organisme = ? 	LIMIT 0,1";
     $stmt = $this->connection->prepare($query);
-    $this->ref_organisme = strip_tags($this->ref_organisme);
+    $this->ref_organisme = strip_tags((string)$this->ref_organisme);
     $stmt->bindParam(1, $this->ref_organisme);
     $stmt->execute();
     $row = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -171,7 +174,7 @@ class Organisme
   {
     $query = "SELECT * FROM " . $this->table_name . " WHERE ref_organisme = ? 	LIMIT 0,1";
     $stmt = $this->connection->prepare($query);
-    $this->ref_organisme = strip_tags($this->ref_organisme);
+    $this->ref_organisme = strip_tags((string)$this->ref_organisme);
     $stmt->bindParam(1, $this->ref_organisme);
 
     $cacher = new Cacher();
@@ -182,7 +185,7 @@ class Organisme
     });
 
     if (isset($row["denomination"])) {
-      $this->denomination = strip_tags($row["denomination"]);
+      $this->denomination = strip_tags((string)$row["denomination"]);
     }
   }
   function read()

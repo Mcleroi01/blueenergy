@@ -1,8 +1,8 @@
 <?php
 // session_start();
-$mnu_title = "VISITE PA";
+$mnu_title = "Journal des visites";
 $page_title = "Historiques visites PA";
-$home_page = "dashboard.php";
+$home_page = "accueil.php";
 $active = "log_visit_pa";
 $parambase = "";
 
@@ -257,7 +257,7 @@ $utilisateur->readOne();
                                 <div class="row">
                                     <div class="col-sm-6">
                                         <div class="h5 font-weight-bold text-primary"> Journal visites </div>
-                                        <div id="record_count" class="font-semi-bold" style="color:#5e6e82;font-size:16px">
+                                        <div id="record_count" class="font-semi-bold" style="color:var(--encre-2);font-size:16px">
                                             - </div>
                                     </div>
 
@@ -405,7 +405,7 @@ $utilisateur->readOne();
         <div class="modal-dialog  modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 id="fiche_viewer_title" class="modal-title">VISUALISATION FICHE</h4>
+                    <h4 id="fiche_viewer_title" class="modal-title">Fiche</h4>
                     <a href="#" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </a>

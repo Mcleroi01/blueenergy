@@ -1,6 +1,6 @@
 <?php
 // Module Audit — Journal d'activité (connexions + actions sensibles)
-$mnu_title = "Audit — Journal d'activité";
+$mnu_title = "Journal d'audit";
 $page_title = "Audit — Journal d'activité";
 $parambase = "";
 $active = "audit_activites";
@@ -135,6 +135,7 @@ function qs($extra = [])
 		.audit-page h2 { word-break: break-word; }
 		.audit-filters { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: 1rem; }
 		.audit-filters label { margin: 0; }
+		.audit-filters .form-control { width: auto; }
 		.audit-motifs { display: flex; flex-wrap: wrap; gap: .4rem; }
 		.audit-motifs .badge { font-size: .8rem; padding: .5em .65em; font-weight: 500; }
 		.audit-tabs { margin-bottom: 1rem; }
@@ -143,9 +144,9 @@ function qs($extra = [])
 		.audit-table .col-date { width: 150px; white-space: nowrap; }
 		.audit-table .col-cat { width: 150px; }
 		.audit-table .col-ip { width: 120px; white-space: nowrap; }
-		.audit-cible { word-break: break-word; font-family: monospace; font-size: .85rem; color: #555; }
+		.audit-cible { word-break: break-word; font-family: monospace; font-size: .85rem; color: var(--encre-3); }
 		.audit-action { word-break: break-word; }
-		.audit-ua { max-width: 220px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: inline-block; vertical-align: middle; color: #777; font-size: .8rem; }
+		.audit-ua { max-width: 220px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: inline-block; vertical-align: middle; color: var(--encre-3); font-size: .8rem; }
 		@media (max-width: 575.98px) { .audit-ua { max-width: 120px; } }
 	</style>
 </head>

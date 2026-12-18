@@ -185,7 +185,7 @@ function ClientToDbDateFormat($c_date){
 
 										<div class="card-body">
 											<form method="post" action="reporting/rpt_compteur_defectueux_xls.php" target="blank">
-												<div class="h5 font-weight-bold text-primary"> Liste des compteurs défectueux </div>
+												<div class="pt-bloc-titre"><?php echo Ui::pastille('exclamation-triangle'); ?>Liste des compteurs défectueux</div>
 												<div class="row">
 
 													<div class="form-row">
@@ -248,7 +248,7 @@ function ClientToDbDateFormat($c_date){
 
 
 														<!--		<div class="form-group">
-							<label>SOCIETE</label>			
+							<label>Société</label>			
 														<select class='form-control select2' style='width: 100%;' name='id_equipe'  id='id_equipe'  required>
 															<option selected='selected' disabled>Veuillez préciser</option>
 															<?php
@@ -275,8 +275,8 @@ function ClientToDbDateFormat($c_date){
 														<div class="col-xl-1 col-lg-1 col-md-12 col-sm-12 col-12 ">
 															<label> </label>
 															<p class="text-right">
-																<button type="submit" class="btn btn-outline-primary">
-																	<i class="fas fa-search mr-2"></i>Extraire</button>
+																<button type="submit" class="btn btn-success">
+																	<i class="fas fa-file-excel mr-2"></i>Extraire en Excel</button>
 															</p>
 														</div>
 													</div>
@@ -310,7 +310,7 @@ function ClientToDbDateFormat($c_date){
 
 										<div class="card-body">
 											<form method="post" action="reporting/rpt_compteur_install_chef_tech_xls.php" target="blank">
-												<div class="h5 font-weight-bold text-primary"> Liste des installations par technicien </div>
+												<div class="pt-bloc-titre"><?php echo Ui::pastille('plug'); ?>Liste des installations par technicien</div>
 												<div class="row">
 
 													<div class="form-row">
@@ -371,7 +371,7 @@ function ClientToDbDateFormat($c_date){
 														</div>
 														<div class="col-xl-2 col-lg-2 col-md-12 col-sm-12 col-12 mb-2 ">
 															<div class="form-group">
-																<label>CHEF D'EQUIPE *</label>
+																<label>Chef d'équipe *</label>
 																<div class="input-group" style="width: 100%;"> <select class='form-control select2' style='width: 100%;' name='chef_item' id='chef_item' required>
 																		<option selected='selected' disabled> </option>
 																		<?php
@@ -396,8 +396,8 @@ function ClientToDbDateFormat($c_date){
 														<div class="col-xl-1 col-lg-1 col-md-12 col-sm-12 col-12 ">
 															<label> </label>
 															<p class="text-right">
-																<button type="submit" class="btn btn-outline-primary">
-																	<i class="fas fa-search mr-2"></i>Extraire</button>
+																<button type="submit" class="btn btn-success">
+																	<i class="fas fa-file-excel mr-2"></i>Extraire en Excel</button>
 															</p>
 														</div>
 													</div>
@@ -440,7 +440,7 @@ function ClientToDbDateFormat($c_date){
 
 										<div class="card-body">
 											<form method="post" action="reporting/rpt_compteur_control_chef_tech_xls.php" target="blank">
-												<div class="h5 font-weight-bold text-primary"> Liste des contrôles par technicien </div>
+												<div class="pt-bloc-titre"><?php echo Ui::pastille('clipboard-check'); ?>Liste des contrôles par technicien</div>
 												<div class="row">
 
 													<div class="form-row">
@@ -501,7 +501,7 @@ function ClientToDbDateFormat($c_date){
 														</div>
 														<div class="col-xl-2 col-lg-2 col-md-12 col-sm-12 col-12 mb-2 ">
 															<div class="form-group">
-																<label>CHEF D'EQUIPE *</label>
+																<label>Chef d'équipe *</label>
 																<div class="input-group" style="width: 100%;"> <select class='form-control select2' style='width: 100%;' name='chef_item' id='chef_item_ctl' required>
 																		<option selected='selected' disabled> </option>
 																		<?php
@@ -526,8 +526,8 @@ function ClientToDbDateFormat($c_date){
 														<div class="col-xl-1 col-lg-1 col-md-12 col-sm-12 col-12 ">
 															<label> </label>
 															<p class="text-right">
-																<button type="submit" class="btn btn-outline-primary">
-																	<i class="fas fa-search mr-2"></i>Extraire</button>
+																<button type="submit" class="btn btn-success">
+																	<i class="fas fa-file-excel mr-2"></i>Extraire en Excel</button>
 															</p>
 														</div>
 													</div>

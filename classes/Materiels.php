@@ -43,10 +43,10 @@ class Materiels
 
     $query = "INSERT INTO " . $this->table_name . "  SET ref_produit=:ref_produit,designation=:designation,unite_de_mesure=:unite_de_mesure,n_user_create=:n_user_create,datesys=:datesys";
     $stmt = $this->connection->prepare($query);
-    $this->ref_produit = strip_tags($this->ref_produit);
-    $this->designation = strip_tags($this->designation);
-    $this->unite_de_mesure = strip_tags($this->unite_de_mesure);
-    $this->n_user_create = strip_tags($this->n_user_create);
+    $this->ref_produit = strip_tags((string)$this->ref_produit);
+    $this->designation = strip_tags((string)$this->designation);
+    $this->unite_de_mesure = strip_tags((string)$this->unite_de_mesure);
+    $this->n_user_create = strip_tags((string)$this->n_user_create);
     $this->datesys = date("Y-m-d H:i:s");
 
     $stmt->bindParam(":ref_produit", $this->ref_produit);
@@ -82,10 +82,10 @@ class Materiels
     }
     $query = "UPDATE " . $this->table_name . "  SET designation=:designation,unite_de_mesure=:unite_de_mesure,n_user_update=:n_user_update,date_update=:date_update WHERE ref_produit=:ref_produit";
     $stmt = $this->connection->prepare($query);
-    $this->ref_produit = strip_tags($this->ref_produit);
-    $this->designation = strip_tags($this->designation);
-    $this->unite_de_mesure = strip_tags($this->unite_de_mesure);
-    $this->n_user_update = strip_tags($this->n_user_update);
+    $this->ref_produit = strip_tags((string)$this->ref_produit);
+    $this->designation = strip_tags((string)$this->designation);
+    $this->unite_de_mesure = strip_tags((string)$this->unite_de_mesure);
+    $this->n_user_update = strip_tags((string)$this->n_user_update);
     $this->date_update = date("Y-m-d H:i:s");
 
     $stmt->bindParam(":ref_produit", $this->ref_produit);
@@ -107,7 +107,7 @@ class Materiels
   {
     $query = "DELETE FROM " . $this->table_name . " WHERE ref_produit=:ref_produit";
     $stmt = $this->connection->prepare($query);
-    $this->ref_produit = strip_tags($this->ref_produit);
+    $this->ref_produit = strip_tags((string)$this->ref_produit);
     $stmt->bindParam(":ref_produit", $this->ref_produit);
     if ($stmt->execute()) {
       $result["error"] = 0;
@@ -123,7 +123,7 @@ class Materiels
   {
     $query = "SELECT * FROM " . $this->table_name . " WHERE ref_produit = ? 	LIMIT 0,1";
     $stmt = $this->connection->prepare($query);
-    $this->ref_produit = strip_tags($this->ref_produit);
+    $this->ref_produit = strip_tags((string)$this->ref_produit);
     $stmt->bindParam(1, $this->ref_produit);
     $stmt->execute();
     $row = $stmt->fetch(PDO::FETCH_ASSOC);

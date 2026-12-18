@@ -26,7 +26,7 @@ class MotDePasse
 		if ($saisi === '' || $stocke === '') return false;
 
 		// Les anciens mots de passe étaient enregistrés après strip_tags().
-		foreach (array_unique([$saisi, strip_tags($saisi)]) as $essai) {
+		foreach (array_unique([$saisi, strip_tags((string)$saisi)]) as $essai) {
 			if ($essai === '') continue;
 			$ok = self::estHache($stocke) ? password_verify($essai, $stocke) : hash_equals($stocke, $essai);
 			if ($ok) return true;

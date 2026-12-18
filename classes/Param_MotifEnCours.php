@@ -47,8 +47,8 @@ class Param_MotifEnCours
 
             $stmt = $this->connection->prepare($query);
 
-            $this->code = htmlspecialchars(strip_tags($this->code));
-            $this->libelle = htmlspecialchars(strip_tags($this->libelle));
+            $this->code = htmlspecialchars(strip_tags((string)$this->code));
+            $this->libelle = htmlspecialchars(strip_tags((string)$this->libelle));
 
             $stmt->bindParam(":code", $this->code);
             $stmt->bindParam(":libelle", $this->libelle);
@@ -87,8 +87,8 @@ class Param_MotifEnCours
 
             $stmt = $this->connection->prepare($query);
 
-            $this->code = htmlspecialchars(strip_tags($this->code));
-            $this->libelle = htmlspecialchars(strip_tags($this->libelle));
+            $this->code = htmlspecialchars(strip_tags((string)$this->code));
+            $this->libelle = htmlspecialchars(strip_tags((string)$this->libelle));
 
             $stmt->bindParam(":code", $this->code);
             $stmt->bindParam(":libelle", $this->libelle);
@@ -158,6 +158,11 @@ class Param_MotifEnCours
                   WHERE annule = 0
                   ORDER BY libelle";
 
+        // Base sans cette table (db/migrations/2026_12_17_motif_en_cours.sql pas encore passée) : liste vide
+        if (!$this->connection->query("SHOW TABLES LIKE '" . $this->table_name . "'")->fetch()) {
+            $query = "SELECT NULL AS code, NULL AS libelle LIMIT 0";
+        }
+
         $stmt = $this->connection->prepare($query);
         $stmt->execute();
 
@@ -171,7 +176,7 @@ class Param_MotifEnCours
     {
         $query = "SELECT * FROM " . $this->table_name . " WHERE code = ? LIMIT 0,1";
         $stmt = $this->connection->prepare($query);
-        $this->code = strip_tags($this->code);
+        $this->code = strip_tags((string)$this->code);
         $stmt->bindParam(1, $this->code);
         $stmt->execute();
         $row = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -185,7 +190,7 @@ class Param_MotifEnCours
     {
         $query = "SELECT * FROM " . $this->table_name . " WHERE code = ? LIMIT 0,1";
         $stmt = $this->connection->prepare($query);
-        $this->code = strip_tags($this->code);
+        $this->code = strip_tags((string)$this->code);
         $stmt->bindParam(1, $this->code);
         $stmt->execute();
         $row = $stmt->fetch(PDO::FETCH_ASSOC);

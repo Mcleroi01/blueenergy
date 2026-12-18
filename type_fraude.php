@@ -1,7 +1,7 @@
 <?php
 
 // session_start();
-$mnu_title = "Type Fraude";
+$mnu_title = "Types de fraude";
 $page_title = "Liste des Types Fraudes";
 $home_page = "index.php";
 $active = "type_fraude";
@@ -165,6 +165,7 @@ $category_id = '10'; //Avenue
 		?>
 		<div class="dashboard-wrapper">
 			<div class="container-fluid  dashboard-content">
+<?php echo Ui::entete($mnu_title); ?>
 
 
 				<div class="row">

@@ -1,6 +1,7 @@
 <?php
 class Installation
 {
+	public $lst_materiels;
 
 	// database connection and table name
 	private $connection;
@@ -108,7 +109,7 @@ class Installation
 	{
 		$query = "UPDATE  " . $this->table_name . " SET n_user_approuver=:n_user_approuver ,date_approbation=:date_approbation,is_draft_install=:is_draft_install,statut_installation=:statut_installation,approbation_installation=:approbation_installation,commenteur_controle_blue=:commenteur_controle_blue WHERE id_install=:id_install";
 		$stmt = $this->connection->prepare($query);
-		$this->id_install = (strip_tags($this->id_install));
+		$this->id_install = (strip_tags((string)$this->id_install));
 		$stmt->bindValue(":id_install", $this->id_install);
 		$stmt->bindValue(":n_user_approuver", $this->n_user_create);
 		$stmt->bindValue(":commenteur_controle_blue", $this->commenteur_controle_blue);
@@ -127,7 +128,7 @@ class Installation
 	{
 		$query = "UPDATE  " . $this->table_name . " SET n_user_cloture=:n_user_cloture ,date_fin_installation=:date_fin_installation,is_draft_install=:is_draft_install,statut_installation=:statut_installation,comment_cloture=:comment_cloture WHERE id_install=:id_install";
 		$stmt = $this->connection->prepare($query);
-		$this->id_install = (strip_tags($this->id_install));
+		$this->id_install = (strip_tags((string)$this->id_install));
 		$stmt->bindValue(":id_install", $this->id_install);
 		$stmt->bindValue(":statut_installation", '1'); //Cloturer
 		$stmt->bindValue(":is_draft_install", '0'); //Cloturer
@@ -167,7 +168,7 @@ class Installation
 	{
 		$query = "update " . $this->table_name . " set annule=1 WHERE id_install=:id_install";
 		$stmt = $this->connection->prepare($query);
-		$this->id_install = (strip_tags($this->id_install));
+		$this->id_install = (strip_tags((string)$this->id_install));
 		$stmt->bindParam(":id_install", $this->id_install);
 		if ($stmt->execute()) {
 			$query = "update t_main_data set  num_compteur_actuel='',est_installer=0 where ref_installation_actuel=:ref_installation_actuel";
@@ -189,20 +190,20 @@ class Installation
  
         $stmt = $this->connection->prepare($query);
 		$value->id_install = $this->uniqUid($this->table_name, "id_install");  
-		$value->ref_identific=(strip_tags($value->ref_identific));
-		$value->date_debut_installation=(strip_tags($value->date_debut_installation));
-		$value->date_fin_installation=(strip_tags($value->date_fin_installation));
-		$value->p_a=(strip_tags($value->p_a));
-		$value->nom_installateur=(strip_tags($value->nom_installateur));
-		$value->id_equipe=(strip_tags($value->id_equipe));
-		$value->nom_equipe=(strip_tags($value->nom_equipe));
-		$value->numero_compteur=(strip_tags($value->numero_compteur));
-		$value->photo_compteur=(strip_tags($value->photo_compteur));
-		$value->marque_compteur=(strip_tags($value->marque_compteur));
-		//$value->commentaires=(strip_tags($value->commentaires));
-		$value->datesys=(strip_tags($value->datesys)); 
+		$value->ref_identific=(strip_tags((string)$value->ref_identific));
+		$value->date_debut_installation=(strip_tags((string)$value->date_debut_installation));
+		$value->date_fin_installation=(strip_tags((string)$value->date_fin_installation));
+		$value->p_a=(strip_tags((string)$value->p_a));
+		$value->nom_installateur=(strip_tags((string)$value->nom_installateur));
+		$value->id_equipe=(strip_tags((string)$value->id_equipe));
+		$value->nom_equipe=(strip_tags((string)$value->nom_equipe));
+		$value->numero_compteur=(strip_tags((string)$value->numero_compteur));
+		$value->photo_compteur=(strip_tags((string)$value->photo_compteur));
+		$value->marque_compteur=(strip_tags((string)$value->marque_compteur));
+		//$value->commentaires=(strip_tags((string)$value->commentaires));
+		$value->datesys=(strip_tags((string)$value->datesys)); 
 
-		//$this->n_user_create=(strip_tags($this->n_user_create));    
+		//$this->n_user_create=(strip_tags((string)$this->n_user_create));    
         //$this->datesys = date('Y-m-d H:i:s');
  
         $stmt->bindValue(":id_install", $value->id_install); 
@@ -241,7 +242,7 @@ class Installation
 	function CreateWeb($type_inst)
 	{
 		$adress_Ent = new AdresseEntity($this->connection);
-		$this->numero_compteur = strip_tags($this->numero_compteur);        //EVITER DUPLICATE COMPTEUR (on ignore les installations dont le compteur a été désaffecté)
+		$this->numero_compteur = strip_tags((string)$this->numero_compteur);        //EVITER DUPLICATE COMPTEUR (on ignore les installations dont le compteur a été désaffecté)
 		$stmt = $this->connection->prepare('SELECT md.id_,md.num_compteur_actuel,md.ref_installation_actuel,md.ref_dernier_log_controle,li.compteur_desaffecte FROM t_main_data md LEFT JOIN t_log_installation li ON li.id_install = md.ref_installation_actuel where md.num_compteur_actuel=?');
 		$stmt->bindParam(1, $this->numero_compteur);
 		//$stmt->bindParam(1, $_GET['id'], PDO::PARAM_INT);
@@ -274,60 +275,60 @@ class Installation
 
 		$stmt = $this->connection->prepare($query);
 		$this->id_install = $this->uniqUid($this->table_name, "id_install");
-		$this->id_install = strip_tags($this->id_install);
-		$this->is_draft_install = strip_tags($this->is_draft_install);
-		$this->ref_identific = strip_tags($this->ref_identific);
-		$this->post_paie_trouver = strip_tags($this->post_paie_trouver);
-		$this->cabine = strip_tags($this->cabine);
-		$this->num_depart = strip_tags($this->num_depart);
-		$this->num_poteau = strip_tags($this->num_poteau);
-		$this->type_raccordement = strip_tags($this->type_raccordement);
-		$this->type_cpteur_raccord = strip_tags($this->type_cpteur_raccord);
-		$this->nbre_alimentation = strip_tags($this->nbre_alimentation);
-		$this->section_cable_alimentation = strip_tags($this->section_cable_alimentation);
-		$this->section_cable_alimentation_deux = strip_tags($this->section_cable_alimentation_deux);
-		$this->section_cable_sortie = strip_tags($this->section_cable_sortie);
-		$this->presence_inverseur = strip_tags($this->presence_inverseur);
-		$this->marque_cpteur_post_paie = strip_tags($this->marque_cpteur_post_paie);
-		//$this->date_retrait_cpteur_post_paie=strip_tags($this->date_retrait_cpteur_post_paie);
-		$this->num_serie_cpteur_post_paie = strip_tags($this->num_serie_cpteur_post_paie);
-		$this->index_credit_restant_cpteur_post_paie = strip_tags($this->index_credit_restant_cpteur_post_paie);
-		$this->marque_cpteur_replaced = strip_tags($this->marque_cpteur_replaced);
-		$this->num_serie_cpteur_replaced = strip_tags($this->num_serie_cpteur_replaced);
-		$this->index_credit_restant_cpteur_replaced = strip_tags($this->index_credit_restant_cpteur_replaced);
-		$this->type_defaut = strip_tags($this->type_defaut);
-		$this->marque_compteur = strip_tags($this->marque_compteur);
+		$this->id_install = strip_tags((string)$this->id_install);
+		$this->is_draft_install = strip_tags((string)$this->is_draft_install);
+		$this->ref_identific = strip_tags((string)$this->ref_identific);
+		$this->post_paie_trouver = strip_tags((string)$this->post_paie_trouver);
+		$this->cabine = strip_tags((string)$this->cabine);
+		$this->num_depart = strip_tags((string)$this->num_depart);
+		$this->num_poteau = strip_tags((string)$this->num_poteau);
+		$this->type_raccordement = strip_tags((string)$this->type_raccordement);
+		$this->type_cpteur_raccord = strip_tags((string)$this->type_cpteur_raccord);
+		$this->nbre_alimentation = strip_tags((string)$this->nbre_alimentation);
+		$this->section_cable_alimentation = strip_tags((string)$this->section_cable_alimentation);
+		$this->section_cable_alimentation_deux = strip_tags((string)$this->section_cable_alimentation_deux);
+		$this->section_cable_sortie = strip_tags((string)$this->section_cable_sortie);
+		$this->presence_inverseur = strip_tags((string)$this->presence_inverseur);
+		$this->marque_cpteur_post_paie = strip_tags((string)$this->marque_cpteur_post_paie);
+		//$this->date_retrait_cpteur_post_paie=strip_tags((string)$this->date_retrait_cpteur_post_paie);
+		$this->num_serie_cpteur_post_paie = strip_tags((string)$this->num_serie_cpteur_post_paie);
+		$this->index_credit_restant_cpteur_post_paie = strip_tags((string)$this->index_credit_restant_cpteur_post_paie);
+		$this->marque_cpteur_replaced = strip_tags((string)$this->marque_cpteur_replaced);
+		$this->num_serie_cpteur_replaced = strip_tags((string)$this->num_serie_cpteur_replaced);
+		$this->index_credit_restant_cpteur_replaced = strip_tags((string)$this->index_credit_restant_cpteur_replaced);
+		$this->type_defaut = strip_tags((string)$this->type_defaut);
+		$this->marque_compteur = strip_tags((string)$this->marque_compteur);
 
-		$this->type_new_cpteur = strip_tags($this->type_new_cpteur);
-		$this->motif_en_cours = strip_tags($this->motif_en_cours);
-		$this->disjoncteur = strip_tags($this->disjoncteur);
-		$this->replace_client_disjonct = strip_tags($this->replace_client_disjonct);
-		$this->client_disjonct_amperage = strip_tags($this->client_disjonct_amperage);
-		$this->scelle_un_cpteur = strip_tags($this->scelle_un_cpteur);
-		$this->scelle_deux_coffret = strip_tags($this->scelle_deux_coffret);
-		$this->commentaire_installateur = strip_tags($this->commentaire_installateur);
-		$this->commenteur_controle_blue = strip_tags($this->commenteur_controle_blue);
-		$this->installateur = strip_tags($this->installateur);
-		$this->chef_equipe = strip_tags($this->chef_equipe);
-		$this->controleur_blue = strip_tags($this->controleur_blue);
-		$this->agent_cvs = strip_tags($this->agent_cvs);
-		$this->n_user_create = strip_tags($this->n_user_create);
-		$this->is_sync = 0; //strip_tags($this->is_sync);
-		//$this->date_pose_scelle=strip_tags($this->date_pose_scelle);
-		$this->type_installation = $type_inst; //0 installation - 1 remplacement;//strip_tags($this->type_installation);
-		$this->usage_electricity = strip_tags($this->usage_electricity);
-		$this->etat_poc = strip_tags($this->etat_poc);
-		$this->etat_compteur_reaffected = strip_tags($this->etat_compteur_reaffected);
-		$this->gps_longitude = strip_tags($this->gps_longitude);
-		$this->gps_latitude = strip_tags($this->gps_latitude);
-		$this->code_installateur = strip_tags($this->code_installateur);
-		$this->id_equipe = strip_tags($this->id_equipe);
-		$this->nom_equipe = strip_tags($this->nom_equipe);
-		//$this->code_installateur=strip_tags($this->code_installateur);
-		$this->index_par_defaut = strip_tags($this->index_par_defaut);
-		$this->ref_site_install = strip_tags($this->ref_site_install);
-		$this->code_tarif = strip_tags($this->code_tarif);
-		$this->is_autocollant_posed = strip_tags($this->is_autocollant_posed);
+		$this->type_new_cpteur = strip_tags((string)$this->type_new_cpteur);
+		$this->motif_en_cours = strip_tags((string)$this->motif_en_cours);
+		$this->disjoncteur = strip_tags((string)$this->disjoncteur);
+		$this->replace_client_disjonct = strip_tags((string)$this->replace_client_disjonct);
+		$this->client_disjonct_amperage = strip_tags((string)$this->client_disjonct_amperage);
+		$this->scelle_un_cpteur = strip_tags((string)$this->scelle_un_cpteur);
+		$this->scelle_deux_coffret = strip_tags((string)$this->scelle_deux_coffret);
+		$this->commentaire_installateur = strip_tags((string)$this->commentaire_installateur);
+		$this->commenteur_controle_blue = strip_tags((string)$this->commenteur_controle_blue);
+		$this->installateur = strip_tags((string)$this->installateur);
+		$this->chef_equipe = strip_tags((string)$this->chef_equipe);
+		$this->controleur_blue = strip_tags((string)$this->controleur_blue);
+		$this->agent_cvs = strip_tags((string)$this->agent_cvs);
+		$this->n_user_create = strip_tags((string)$this->n_user_create);
+		$this->is_sync = 0; //strip_tags((string)$this->is_sync);
+		//$this->date_pose_scelle=strip_tags((string)$this->date_pose_scelle);
+		$this->type_installation = $type_inst; //0 installation - 1 remplacement;//strip_tags((string)$this->type_installation);
+		$this->usage_electricity = strip_tags((string)$this->usage_electricity);
+		$this->etat_poc = strip_tags((string)$this->etat_poc);
+		$this->etat_compteur_reaffected = strip_tags((string)$this->etat_compteur_reaffected);
+		$this->gps_longitude = strip_tags((string)$this->gps_longitude);
+		$this->gps_latitude = strip_tags((string)$this->gps_latitude);
+		$this->code_installateur = strip_tags((string)$this->code_installateur);
+		$this->id_equipe = strip_tags((string)$this->id_equipe);
+		$this->nom_equipe = strip_tags((string)$this->nom_equipe);
+		//$this->code_installateur=strip_tags((string)$this->code_installateur);
+		$this->index_par_defaut = strip_tags((string)$this->index_par_defaut);
+		$this->ref_site_install = strip_tags((string)$this->ref_site_install);
+		$this->code_tarif = strip_tags((string)$this->code_tarif);
+		$this->is_autocollant_posed = strip_tags((string)$this->is_autocollant_posed);
 		$this->photo_compteur = $this->id_install . '_inst.png';
 
 		$this->date_debut_installation = date('Y-m-d H:i:s');
@@ -562,62 +563,62 @@ class Installation
 		//  date_fin_installation=(case when coalesce(date_fin_installation,'') != '' then date_fin_installation else (case when :statut_installation = '1' then  :date_fin else '' end) end),
 		$stmt = $this->connection->prepare($query);
 		//$this->id_install = $this->uniqUid($this->table_name, "id_install"); 
-		$this->id_install = strip_tags($this->id_install);
-		$this->ref_identific = strip_tags($this->ref_identific);
-		$this->cabine = strip_tags($this->cabine);
-		$this->is_draft_install = strip_tags($this->is_draft_install);
-		$this->etat_compteur_reaffected = strip_tags($this->etat_compteur_reaffected);
-		$this->num_depart = strip_tags($this->num_depart);
-		$this->num_poteau = strip_tags($this->num_poteau);
-		$this->type_raccordement = strip_tags($this->type_raccordement);
-		$this->type_cpteur_raccord = strip_tags($this->type_cpteur_raccord);
-		$this->nbre_alimentation = strip_tags($this->nbre_alimentation);
-		$this->section_cable_alimentation = strip_tags($this->section_cable_alimentation);
-		$this->section_cable_alimentation_deux = strip_tags($this->section_cable_alimentation_deux);
-		$this->section_cable_sortie = strip_tags($this->section_cable_sortie);
-		$this->presence_inverseur = strip_tags($this->presence_inverseur);
-		$this->marque_cpteur_post_paie = strip_tags($this->marque_cpteur_post_paie);
-		//$this->date_retrait_cpteur_post_paie=strip_tags($this->date_retrait_cpteur_post_paie);
-		$this->num_serie_cpteur_post_paie = strip_tags($this->num_serie_cpteur_post_paie);
-		$this->index_credit_restant_cpteur_post_paie = strip_tags($this->index_credit_restant_cpteur_post_paie);
-		$this->marque_cpteur_replaced = strip_tags($this->marque_cpteur_replaced);
-		$this->num_serie_cpteur_replaced = strip_tags($this->num_serie_cpteur_replaced);
-		$this->index_credit_restant_cpteur_replaced = strip_tags($this->index_credit_restant_cpteur_replaced);
-		$this->marque_compteur = strip_tags($this->marque_compteur);
-		$this->numero_compteur = strip_tags($this->numero_compteur);
-		$this->type_new_cpteur = strip_tags($this->type_new_cpteur);
-		$this->disjoncteur = strip_tags($this->disjoncteur);
-		$this->replace_client_disjonct = strip_tags($this->replace_client_disjonct);
-		$this->client_disjonct_amperage = strip_tags($this->client_disjonct_amperage);
-		$this->index_par_defaut = strip_tags($this->index_par_defaut);
-		$this->scelle_un_cpteur = strip_tags($this->scelle_un_cpteur);
-		$this->scelle_deux_coffret = strip_tags($this->scelle_deux_coffret);
-		$this->commentaire_installateur = strip_tags($this->commentaire_installateur);
-		$this->commenteur_controle_blue = strip_tags($this->commenteur_controle_blue);
-		$this->installateur = strip_tags($this->installateur);
-		$this->chef_equipe = strip_tags($this->chef_equipe);
-		$this->controleur_blue = strip_tags($this->controleur_blue);
-		$this->agent_cvs = strip_tags($this->agent_cvs);
-		$this->n_user_update = strip_tags($this->n_user_update);
-		$this->is_sync = 0; //strip_tags($this->is_sync);
-		//$this->date_pose_scelle=strip_tags($this->date_pose_scelle);
-		// $this->type_installation= 0;//strip_tags($this->type_installation);
-		$this->usage_electricity = strip_tags($this->usage_electricity);
-		$this->etat_poc = strip_tags($this->etat_poc);
-		$this->gps_longitude = strip_tags($this->gps_longitude);
-		$this->gps_latitude = strip_tags($this->gps_latitude);
-		$this->code_installateur = strip_tags($this->code_installateur);
-		$this->id_equipe = strip_tags($this->id_equipe);
-		$this->nom_equipe = strip_tags($this->nom_equipe);
-		//$this->code_installateur=strip_tags($this->code_installateur);
-		//$this->ref_site_install=strip_tags($this->ref_site_install);
-		//$this->statut_installation=strip_tags($this->statut_installation);
-		$this->is_autocollant_posed = strip_tags($this->is_autocollant_posed);
-		$this->code_tarif = strip_tags($this->code_tarif);
+		$this->id_install = strip_tags((string)$this->id_install);
+		$this->ref_identific = strip_tags((string)$this->ref_identific);
+		$this->cabine = strip_tags((string)$this->cabine);
+		$this->is_draft_install = strip_tags((string)$this->is_draft_install);
+		$this->etat_compteur_reaffected = strip_tags((string)$this->etat_compteur_reaffected);
+		$this->num_depart = strip_tags((string)$this->num_depart);
+		$this->num_poteau = strip_tags((string)$this->num_poteau);
+		$this->type_raccordement = strip_tags((string)$this->type_raccordement);
+		$this->type_cpteur_raccord = strip_tags((string)$this->type_cpteur_raccord);
+		$this->nbre_alimentation = strip_tags((string)$this->nbre_alimentation);
+		$this->section_cable_alimentation = strip_tags((string)$this->section_cable_alimentation);
+		$this->section_cable_alimentation_deux = strip_tags((string)$this->section_cable_alimentation_deux);
+		$this->section_cable_sortie = strip_tags((string)$this->section_cable_sortie);
+		$this->presence_inverseur = strip_tags((string)$this->presence_inverseur);
+		$this->marque_cpteur_post_paie = strip_tags((string)$this->marque_cpteur_post_paie);
+		//$this->date_retrait_cpteur_post_paie=strip_tags((string)$this->date_retrait_cpteur_post_paie);
+		$this->num_serie_cpteur_post_paie = strip_tags((string)$this->num_serie_cpteur_post_paie);
+		$this->index_credit_restant_cpteur_post_paie = strip_tags((string)$this->index_credit_restant_cpteur_post_paie);
+		$this->marque_cpteur_replaced = strip_tags((string)$this->marque_cpteur_replaced);
+		$this->num_serie_cpteur_replaced = strip_tags((string)$this->num_serie_cpteur_replaced);
+		$this->index_credit_restant_cpteur_replaced = strip_tags((string)$this->index_credit_restant_cpteur_replaced);
+		$this->marque_compteur = strip_tags((string)$this->marque_compteur);
+		$this->numero_compteur = strip_tags((string)$this->numero_compteur);
+		$this->type_new_cpteur = strip_tags((string)$this->type_new_cpteur);
+		$this->disjoncteur = strip_tags((string)$this->disjoncteur);
+		$this->replace_client_disjonct = strip_tags((string)$this->replace_client_disjonct);
+		$this->client_disjonct_amperage = strip_tags((string)$this->client_disjonct_amperage);
+		$this->index_par_defaut = strip_tags((string)$this->index_par_defaut);
+		$this->scelle_un_cpteur = strip_tags((string)$this->scelle_un_cpteur);
+		$this->scelle_deux_coffret = strip_tags((string)$this->scelle_deux_coffret);
+		$this->commentaire_installateur = strip_tags((string)$this->commentaire_installateur);
+		$this->commenteur_controle_blue = strip_tags((string)$this->commenteur_controle_blue);
+		$this->installateur = strip_tags((string)$this->installateur);
+		$this->chef_equipe = strip_tags((string)$this->chef_equipe);
+		$this->controleur_blue = strip_tags((string)$this->controleur_blue);
+		$this->agent_cvs = strip_tags((string)$this->agent_cvs);
+		$this->n_user_update = strip_tags((string)$this->n_user_update);
+		$this->is_sync = 0; //strip_tags((string)$this->is_sync);
+		//$this->date_pose_scelle=strip_tags((string)$this->date_pose_scelle);
+		// $this->type_installation= 0;//strip_tags((string)$this->type_installation);
+		$this->usage_electricity = strip_tags((string)$this->usage_electricity);
+		$this->etat_poc = strip_tags((string)$this->etat_poc);
+		$this->gps_longitude = strip_tags((string)$this->gps_longitude);
+		$this->gps_latitude = strip_tags((string)$this->gps_latitude);
+		$this->code_installateur = strip_tags((string)$this->code_installateur);
+		$this->id_equipe = strip_tags((string)$this->id_equipe);
+		$this->nom_equipe = strip_tags((string)$this->nom_equipe);
+		//$this->code_installateur=strip_tags((string)$this->code_installateur);
+		//$this->ref_site_install=strip_tags((string)$this->ref_site_install);
+		//$this->statut_installation=strip_tags((string)$this->statut_installation);
+		$this->is_autocollant_posed = strip_tags((string)$this->is_autocollant_posed);
+		$this->code_tarif = strip_tags((string)$this->code_tarif);
 		$this->photo_compteur = $this->id_install . '_CTR.jpeg';
 
 
-		$this->date_debut_installation = date('Y-m-d H:i:s'); //strip_tags($this->date_debut_installation);
+		$this->date_debut_installation = date('Y-m-d H:i:s'); //strip_tags((string)$this->date_debut_installation);
 		/*if($this->statut_installation == '1'){  //terminé
 		  $this->date_fin_installation = date('Y-m-d H:i:s'); 
 		}*/
@@ -813,7 +814,7 @@ class Installation
 		$result = array();
 		$items = array();
 		$stmt = $this->connection->prepare($query);
-		$this->id_install = (strip_tags($this->id_install));
+		$this->id_install = (strip_tags((string)$this->id_install));
 		$stmt->bindParam(1, $this->id_install);
 		$stmt->execute();
 		$row = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -915,7 +916,7 @@ function GetDetail_Light($ref_install)
     LIMIT 0,1";
     
     $stmt = $this->connection->prepare($query);
-    $ref_install = (strip_tags($ref_install));
+    $ref_install = (strip_tags((string)$ref_install));
     $stmt->bindParam(1, $ref_install);
     $stmt->execute();
     $row = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -951,365 +952,118 @@ function GetDetail_Light($ref_install)
 
 
 
-	function readAll($from_record_num, $records_per_page, $user_context, $filtre)
+	/** Description du journal pour ListeRapide */
+	private function journal()
 	{
-		$user_filtre = $this->GetUserFilter($user_context);
-		$query = "SELECT t_log_installation.motif_en_cours, t_log_installation.motif_desaffectation,t_log_installation.compteur_desaffecte, t_log_installation.id_install,t_log_installation.is_draft_install,t_log_installation.etat_compteur_reaffected,t_log_installation.type_installation,t_log_installation.id_equipe,t_log_installation.type_new_cpteur, t_log_installation.ref_identific,DATE_FORMAT( t_log_installation.date_debut_installation,'%d/%m/%Y %H:%i:%S')  as date_debut_installation_fr, t_log_installation.date_debut_installation, t_log_installation.date_fin_installation,DATE_FORMAT(date_fin_installation,'%d/%m/%Y %H:%i:%S')  as date_fin_installation_fr, COALESCE(t_main_data.p_a, t_log_installation.p_a) as p_a, t_log_installation.nom_installateur, t_log_installation.nom_equipe, t_log_installation.numero_compteur,t_log_installation.num_serie_cpteur_post_paie,t_main_data.num_compteur_actuel,t_main_data.identificateur, t_log_installation.photo_compteur, t_log_installation.marque_compteur,  t_log_installation.datesys, t_log_installation.date_update, t_log_installation.code_installateur,Concat(coalesce(identite_client.nom,''),' ',coalesce(identite_client.postnom,''),' ',coalesce(identite_client.prenom,'')) as nom_client_blue, coalesce(identite_client.phone_number,'-') as phone_client_blue, t_main_data.adresse_id, t_main_data.photo_pa_avant, t_main_data.cvs_id, t_main_data.section_cable, t_main_data.nbre_branchement,t_log_installation.statut_installation,t_log_installation.approbation_installation,t_param_cvs.libelle,e_quartier.libelle as quartier,e_commune.libelle as commune,t_utilisateurs.nom_utilisateur,t_utilisateurs.nom_complet,t_chef_equipe.nom_complet as nom_chef_equipe,t_utilisateurs.code_utilisateur,t_param_organisme.denomination,t_main_data.is_draft FROM t_log_installation STRAIGHT_JOIN t_main_data ON t_log_installation.ref_identific = t_main_data.id_  INNER JOIN t_param_cvs ON t_param_cvs.`code` = t_main_data.cvs_id INNER JOIN t_log_adresses ON t_main_data.adresse_id = t_log_adresses.id INNER JOIN t_param_adresse_entity AS e_quartier ON t_log_adresses.quartier_id = e_quartier.`code` INNER JOIN t_param_adresse_entity AS e_commune  ON t_log_adresses.commune_id = e_commune.`code` 
-			INNER JOIN t_param_adresse_entity AS e_ville ON t_log_adresses.ville_id = e_ville.`code` 
-			INNER JOIN t_utilisateurs ON t_log_installation.code_installateur = t_utilisateurs.code_utilisateur INNER JOIN t_utilisateurs as t_chef_equipe ON t_log_installation.chef_equipe = t_chef_equipe.code_utilisateur  INNER JOIN t_param_organisme ON t_main_data.id_equipe_identification = t_param_organisme.ref_organisme INNER JOIN t_param_adresse_entity AS e_avenue ON t_log_adresses.avenue = e_avenue.`code`  INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id  where    t_log_installation.annule=0 "  . $filtre  . $user_filtre . " ORDER BY t_log_installation.date_fin_installation DESC LIMIT {$from_record_num}, {$records_per_page}";
-		$stmt = $this->connection->prepare($query);
-
-		$stmt->execute();
-		return $stmt;
+		return [
+			'table' => 't_log_installation',
+			'cle' => 't_log_installation.id_install',
+			// Une fiche ouverte puis jamais remplie n'a pas ces liens : elle n'est pas listée
+			'liens' => 'INNER JOIN t_main_data ON t_log_installation.ref_identific = t_main_data.id_',
+			'details' => [
+				't_log_adresses' => 'LEFT JOIN t_log_adresses ON t_main_data.adresse_id = t_log_adresses.id',
+				'identite_client' => 'LEFT JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id',
+				't_param_cvs' => 'LEFT JOIN t_param_cvs ON t_param_cvs.code = t_main_data.cvs_id',
+				't_utilisateurs' => 'LEFT JOIN t_utilisateurs ON t_log_installation.code_installateur = t_utilisateurs.code_utilisateur',
+				't_chef_equipe' => 'LEFT JOIN t_utilisateurs AS t_chef_equipe ON t_log_installation.chef_equipe = t_chef_equipe.code_utilisateur',
+				't_param_organisme' => 'LEFT JOIN t_param_organisme ON t_main_data.id_equipe_identification = t_param_organisme.ref_organisme',
+				'e_quartier' => 'LEFT JOIN t_param_adresse_entity AS e_quartier ON t_log_adresses.quartier_id = e_quartier.code',
+				'e_commune' => 'LEFT JOIN t_param_adresse_entity AS e_commune ON t_log_adresses.commune_id = e_commune.code',
+				'e_ville' => 'LEFT JOIN t_param_adresse_entity AS e_ville ON t_log_adresses.ville_id = e_ville.code',
+				'e_avenue' => 'LEFT JOIN t_param_adresse_entity AS e_avenue ON t_log_adresses.avenue = e_avenue.code',
+			],
+			'champs' => "t_log_installation.*, t_log_installation.motif_en_cours, t_log_installation.motif_desaffectation,t_log_installation.compteur_desaffecte, t_log_installation.id_install,t_log_installation.is_draft_install,t_log_installation.etat_compteur_reaffected,t_log_installation.type_installation,t_log_installation.id_equipe,t_log_installation.type_new_cpteur, t_log_installation.ref_identific,DATE_FORMAT( t_log_installation.date_debut_installation,'%d/%m/%Y %H:%i:%S') as date_debut_installation_fr, t_log_installation.date_debut_installation, t_log_installation.date_fin_installation,DATE_FORMAT(t_log_installation.date_fin_installation,'%d/%m/%Y %H:%i:%S') as date_fin_installation_fr, COALESCE(t_main_data.p_a, t_log_installation.p_a) as p_a, t_log_installation.nom_installateur, t_log_installation.nom_equipe, t_log_installation.numero_compteur,t_log_installation.num_serie_cpteur_post_paie,t_main_data.num_compteur_actuel,t_main_data.identificateur, t_log_installation.photo_compteur, t_log_installation.marque_compteur, t_log_installation.datesys, t_log_installation.date_update, t_log_installation.code_installateur,Concat(coalesce(identite_client.nom,''),' ',coalesce(identite_client.postnom,''),' ',coalesce(identite_client.prenom,'')) as nom_client_blue, coalesce(identite_client.phone_number,'-') as phone_client_blue, t_main_data.adresse_id, t_main_data.photo_pa_avant, t_main_data.cvs_id, t_main_data.section_cable, t_main_data.nbre_branchement,t_log_installation.statut_installation,t_log_installation.approbation_installation,t_param_cvs.libelle,e_quartier.libelle as quartier,e_commune.libelle as commune,t_utilisateurs.nom_utilisateur,t_utilisateurs.nom_complet,t_chef_equipe.nom_complet as nom_chef_equipe,t_utilisateurs.code_utilisateur,t_param_organisme.denomination,t_main_data.is_draft",
+			'ordre' => "t_log_installation.date_fin_installation DESC, t_log_installation.id_install DESC",
+		];
 	}
+
+	private function journalRecherche($texte)
+	{
+		$entite = ['t_param_adresse_entity', 'code', 'libelle'];
+		$agent = ['t_utilisateurs', 'code_utilisateur', 'nom_complet'];
+		$organisme = ['t_param_organisme', 'ref_organisme', 'denomination'];
+		return ListeRapide::contient(
+			$texte,
+			["CONCAT(COALESCE(identite_client.nom,''),' ',COALESCE(identite_client.postnom,''),' ',COALESCE(identite_client.prenom,''))", 't_log_installation.numero_compteur', 't_log_installation.id_install', 't_main_data.id_', 'COALESCE(t_log_installation.p_a, t_main_data.p_a)', 'identite_client.phone_number', 't_log_installation.motif_desaffectation'],
+			[
+				't_log_adresses.avenue' => $entite, 't_log_adresses.quartier_id' => $entite, 't_log_adresses.commune_id' => $entite, 't_log_adresses.ville_id' => $entite,
+				't_log_installation.code_installateur' => $agent, 't_log_installation.chef_equipe' => $agent, 't_main_data.id_equipe_identification' => $organisme,
+				't_main_data.cvs_id' => ['t_param_cvs', 'code', 'libelle'],
+			],
+			['t_log_installation.date_fin_installation' => '%d/%m/%Y']
+		);
+	}
+
+	private function journalCondition($filtre, $user_filtre)
+	{
+		return "t_log_installation.annule=0 " . $filtre . ' ' . $user_filtre;
+	}
+
+	public function readAll($from_record_num, $records_per_page, $user_context, $filtre)
+	{
+		$ou = $this->journalCondition($filtre, $this->GetUserFilter($user_context));
+		return ListeRapide::page($this->connection, $this->journal(), $ou, [], $from_record_num, $records_per_page);
+	}
+
 	public function countAll($user_context, $filtre)
 	{
-		$user_filtre = $this->GetUserFilter($user_context);
-		$clean_filtre = trim($filtre);
-
-		// Lightweight count: detect if filter references tables that need JOINs
-		$needs_joins = !empty($clean_filtre) && (
-			strpos($clean_filtre, 'e_commune.') !== false ||
-			strpos($clean_filtre, 'e_quartier.') !== false ||
-			strpos($clean_filtre, 'e_ville.') !== false ||
-			strpos($clean_filtre, 't_param_cvs.') !== false ||
-			strpos($clean_filtre, 'identite_client.') !== false ||
-			strpos($clean_filtre, 't_main_data.') !== false ||
-			strpos($clean_filtre, 'id_equipe') !== false ||
-			strpos($clean_filtre, 't_param_adresse_entity.') !== false ||
-			strpos($clean_filtre, 't_log_installation.ref_site_install') !== false
-		);
-
-		if (!$needs_joins) {
-			// Simple count - no JOINs needed (annule, statut, type, etc. are all on t_log_installation)
-			$query = "SELECT COUNT(*) as total_rows FROM t_log_installation WHERE annule=0 " . $clean_filtre . $user_filtre;
-			$stmt = $this->connection->prepare($query);
-			$stmt->execute();
-			$row = $stmt->fetch(PDO::FETCH_ASSOC);
-			return $row['total_rows'];
-		} else {
-			// Filter references other tables (commune, CVS, organisme...) —
-			// join exactly the tables the filter needs instead of a broken subquery.
-			$query = "SELECT COUNT(DISTINCT t_log_installation.id_install) as total_rows
-				FROM t_log_installation
-				LEFT JOIN t_main_data ON t_log_installation.ref_identific = t_main_data.id_
-				LEFT JOIN t_log_adresses ON t_main_data.adresse_id = t_log_adresses.id
-				LEFT JOIN t_param_adresse_entity AS e_commune ON t_log_adresses.commune_id = e_commune.code
-				LEFT JOIN t_param_adresse_entity AS e_quartier ON t_log_adresses.quartier_id = e_quartier.code
-				LEFT JOIN t_param_adresse_entity AS e_ville ON t_log_adresses.ville_id = e_ville.code
-				LEFT JOIN t_param_cvs ON t_param_cvs.code = t_main_data.cvs_id
-				LEFT JOIN t_param_organisme ON t_main_data.id_equipe_identification = t_param_organisme.ref_organisme
-				LEFT JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id
-				WHERE t_log_installation.annule=0 " . $clean_filtre . $user_filtre;
-			$stmt = $this->connection->prepare($query);
-			$stmt->execute();
-			$row = $stmt->fetch(PDO::FETCH_ASSOC);
-			return $row['total_rows'];
-		}
+		$ou = $this->journalCondition($filtre, $this->GetUserFilter($user_context));
+		return ListeRapide::total($this->connection, $this->journal(), $ou, []);
 	}
 
-
-public function search($search_term, $from_record_num, $records_per_page, $user_context, $filtre)
-{
-    $user_filtre = $this->GetUserFilterSearch($user_context);
-
- $query = "
-SELECT
-    t_log_installation.*,
-    COALESCE(t_main_data.p_a, t_log_installation.p_a) AS p_a,
-
-    DATE_FORMAT(t_log_installation.date_debut_installation,'%d/%m/%Y %H:%i:%S') AS date_debut_installation_fr,
-    DATE_FORMAT(t_log_installation.date_fin_installation,'%d/%m/%Y %H:%i:%S') AS date_fin_installation_fr,
-
-    t_main_data.num_compteur_actuel,
-    t_main_data.adresse_id,
-    t_main_data.photo_pa_avant,
-    t_main_data.cvs_id,
-    t_main_data.section_cable,
-    t_main_data.nbre_branchement,
-    t_main_data.is_draft,
-
-    CONCAT(
-        COALESCE(identite_client.nom,''),
-        ' ',
-        COALESCE(identite_client.postnom,''),
-        ' ',
-        COALESCE(identite_client.prenom,'')
-    ) AS nom_client_blue,
-
-    COALESCE(identite_client.phone_number,'-') AS phone_client_blue,
-
-    t_param_cvs.libelle,
-
-    e_quartier.libelle AS quartier,
-    e_commune.libelle AS commune,
-
-    u.nom_utilisateur,
-    u.nom_complet,
-
-    chef.nom_complet AS nom_chef_equipe,
-
-    t_param_organisme.denomination
-
-
-FROM t_log_installation
-
-STRAIGHT_JOIN t_main_data
-    ON t_log_installation.ref_identific = t_main_data.id_
-
-INNER JOIN t_param_cvs
-    ON t_param_cvs.code = t_main_data.cvs_id
-
-INNER JOIN t_log_adresses
-    ON t_main_data.adresse_id = t_log_adresses.id
-
-
-INNER JOIN t_param_adresse_entity AS e_quartier
-    ON t_log_adresses.quartier_id = e_quartier.code
-
-INNER JOIN t_param_adresse_entity AS e_commune
-    ON t_log_adresses.commune_id = e_commune.code
-
-
-LEFT JOIN t_utilisateurs u
-    ON t_log_installation.code_installateur = u.code_utilisateur
-
-
-LEFT JOIN t_utilisateurs chef
-    ON t_log_installation.chef_equipe = chef.code_utilisateur
-
-INNER JOIN t_param_organisme
-    ON t_main_data.id_equipe_identification = t_param_organisme.ref_organisme
-
-
-
-INNER JOIN t_param_identite AS identite_client
-    ON t_main_data.client_id = identite_client.id
-
-
-LEFT JOIN t_param_adresse_entity AS e_avenue
-    ON t_log_adresses.avenue = e_avenue.code
-
-
-WHERE
-(
-    CONCAT(
-        COALESCE(identite_client.nom,''),
-        ' ',
-        COALESCE(identite_client.postnom,''),
-        ' ',
-        COALESCE(identite_client.prenom,'')
-    ) LIKE :search_term
-
-    OR t_main_data.id_ LIKE :search_term
-    OR t_log_installation.id_install LIKE :search_term
-    OR u.nom_complet LIKE :search_term
-    OR chef.nom_complet LIKE :search_term
-    OR t_log_installation.numero_compteur LIKE :search_term
-    OR identite_client.phone_number LIKE :search_term
-    OR DATE_FORMAT(t_log_installation.date_fin_installation,'%d/%m/%Y') LIKE :search_term
-    OR e_avenue.libelle LIKE :search_term
-    OR e_commune.libelle LIKE :search_term
-    OR e_quartier.libelle LIKE :search_term
-    OR t_param_cvs.libelle LIKE :search_term
-    OR COALESCE(t_log_installation.p_a, t_main_data.p_a) LIKE :search_term
-    OR t_param_organisme.denomination LIKE :search_term
-    OR t_log_installation.motif_desaffectation LIKE :search_term
-)
-
-AND t_log_installation.annule = 0
-
-".$filtre."
-
-".$user_filtre."
-
-ORDER BY t_log_installation.date_fin_installation DESC
-
-LIMIT :from,:offset
-";
-
-
-    $stmt = $this->connection->prepare($query);
-
-    $search_term = "%{$search_term}%";
-
-    $stmt->bindParam(':search_term', $search_term);
-    $stmt->bindParam(':from', $from_record_num, PDO::PARAM_INT);
-    $stmt->bindParam(':offset', $records_per_page, PDO::PARAM_INT);
-
-    $stmt->execute();
-
-    return $stmt;
-}public function countAll_BySearch($search_term, $user_context, $filtre)
-{
-    $user_filtre = $this->GetUserFilterSearch($user_context);
-
-    $query = "
-    SELECT COUNT(*) as total_rows
-
-    FROM t_log_installation
-
-    STRAIGHT_JOIN t_main_data
-        ON t_log_installation.ref_identific = t_main_data.id_
-
-    INNER JOIN t_param_cvs
-        ON t_param_cvs.code = t_main_data.cvs_id
-
-    INNER JOIN t_log_adresses
-        ON t_main_data.adresse_id = t_log_adresses.id
-
-    INNER JOIN t_param_adresse_entity AS e_quartier
-        ON t_log_adresses.quartier_id = e_quartier.code
-
-    INNER JOIN t_param_adresse_entity AS e_commune
-        ON t_log_adresses.commune_id = e_commune.code
-
-    LEFT JOIN t_utilisateurs
-        ON t_log_installation.code_installateur = t_utilisateurs.code_utilisateur
-
-    LEFT JOIN t_utilisateurs AS t_chef_equipe
-        ON t_log_installation.chef_equipe = t_chef_equipe.code_utilisateur
-
-    INNER JOIN t_param_organisme
-        ON t_main_data.id_equipe_identification = t_param_organisme.ref_organisme
-
-    LEFT JOIN t_param_adresse_entity AS e_avenue
-        ON t_log_adresses.avenue = e_avenue.code
-
-    INNER JOIN t_param_identite AS identite_client
-        ON t_main_data.client_id = identite_client.id
-
-    WHERE
-    (
-        CONCAT(
-            COALESCE(identite_client.nom,''),
-            ' ',
-            COALESCE(identite_client.postnom,''),
-            ' ',
-            COALESCE(identite_client.prenom,'')
-        ) LIKE :search_term
-
-        OR t_main_data.id_ LIKE :search_term
-
-        OR t_log_installation.id_install LIKE :search_term
-
-        OR t_utilisateurs.nom_complet LIKE :search_term
-
-        OR t_chef_equipe.nom_complet LIKE :search_term
-
-        OR t_log_installation.numero_compteur LIKE :search_term    OR identite_client.phone_number LIKE :search_term
-
-    OR DATE_FORMAT(
-        t_log_installation.date_fin_installation,
-        '%d/%m/%Y'
-    ) LIKE :search_term
-
-    OR e_avenue.libelle LIKE :search_term
-
-    OR e_commune.libelle LIKE :search_term
-
-    OR e_quartier.libelle LIKE :search_term
-
-        OR t_param_cvs.libelle LIKE :search_term
-
-        OR COALESCE(t_log_installation.p_a, t_main_data.p_a) LIKE :search_term
-
-        OR t_param_organisme.denomination LIKE :search_term
-
-        OR t_log_installation.motif_desaffectation LIKE :search_term
-    )
-
-AND t_log_installation.annule = 0
-
-    ".$filtre."
-
-    ".$user_filtre;
-
-
-    $stmt = $this->connection->prepare($query);
-
-    $search_term = "%{$search_term}%";
-    $stmt->bindParam(':search_term', $search_term);
-    $stmt->execute();
-
-    $row = $stmt->fetch(PDO::FETCH_ASSOC);
-
-    return $row['total_rows'];
-}
-
+	public function search($search_term, $from_record_num, $records_per_page, $user_context, $filtre)
+	{
+		$ou = $this->journalCondition($filtre, $this->GetUserFilterSearch($user_context)) . ' AND ' . $this->journalRecherche($search_term);
+		return ListeRapide::pageRecherche($this->connection, $this->journal(), $ou, [':search_term' => "%{$search_term}%"], $from_record_num, $records_per_page);
+	}
+
+	public function countAll_BySearch($search_term, $user_context, $filtre)
+	{
+		$ou = $this->journalCondition($filtre, $this->GetUserFilterSearch($user_context)) . ' AND ' . $this->journalRecherche($search_term);
+		return ListeRapide::totalRecherche($this->connection, $this->journal(), $ou, [':search_term' => "%{$search_term}%"]);
+	}
 
 	public function search_advanced($du, $au, $search_term, $from_record_num, $records_per_page, $user_context, $filtre)
 	{
-		$user_filtre = $this->GetUserFilterSearch($user_context);
-		$query = "SELECT t_log_installation.motif_en_cours, t_log_installation.compteur_desaffecte, t_log_installation.id_install,t_log_installation.is_draft_install,t_log_installation.etat_compteur_reaffected,t_log_installation.type_installation,t_log_installation.id_equipe,t_log_installation.type_new_cpteur, t_log_installation.ref_identific,DATE_FORMAT( t_log_installation.date_debut_installation,'%d/%m/%Y %H:%i:%S')  as date_debut_installation_fr, t_log_installation.date_debut_installation, t_log_installation.date_fin_installation,DATE_FORMAT(date_fin_installation,'%d/%m/%Y %H:%i:%S')  as date_fin_installation_fr, COALESCE(t_main_data.p_a, t_log_installation.p_a) as p_a, t_log_installation.nom_installateur, t_log_installation.nom_equipe, t_log_installation.numero_compteur,t_log_installation.num_serie_cpteur_post_paie,t_main_data.num_compteur_actuel, t_log_installation.photo_compteur, t_log_installation.marque_compteur,  t_log_installation.datesys, t_log_installation.date_update, t_log_installation.code_installateur,Concat(coalesce(identite_client.nom,''),' ',coalesce(identite_client.postnom,''),' ',coalesce(identite_client.prenom,'')) as nom_client_blue, coalesce(identite_client.phone_number,'-') as phone_client_blue, t_main_data.adresse_id, t_main_data.photo_pa_avant, t_main_data.cvs_id, t_main_data.section_cable, t_main_data.nbre_branchement,t_log_installation.statut_installation,t_log_installation.approbation_installation,t_param_cvs.libelle,e_quartier.libelle as quartier,e_commune.libelle as commune,t_utilisateurs.nom_utilisateur,t_utilisateurs.nom_complet,t_chef_equipe.nom_complet as nom_chef_equipe,t_utilisateurs.code_utilisateur,t_param_organisme.denomination,t_main_data.is_draft FROM t_log_installation STRAIGHT_JOIN t_main_data ON t_log_installation.ref_identific = t_main_data.id_  INNER JOIN t_param_cvs ON t_param_cvs.`code` = t_main_data.cvs_id INNER JOIN t_log_adresses ON t_main_data.adresse_id = t_log_adresses.id INNER JOIN t_param_adresse_entity AS e_quartier ON t_log_adresses.quartier_id = e_quartier.`code` INNER JOIN t_param_adresse_entity AS e_commune  ON t_log_adresses.commune_id = e_commune.`code` 
-			INNER JOIN t_param_adresse_entity AS e_ville ON t_log_adresses.ville_id = e_ville.`code` 
-			INNER JOIN t_utilisateurs ON t_log_installation.code_installateur = t_utilisateurs.code_utilisateur  INNER JOIN t_utilisateurs as t_chef_equipe ON t_log_installation.chef_equipe = t_chef_equipe.code_utilisateur INNER JOIN t_param_organisme ON t_main_data.id_equipe_identification = t_param_organisme.ref_organisme INNER JOIN t_param_adresse_entity AS e_avenue ON t_log_adresses.avenue = e_avenue.`code`  INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id   WHERE (Concat(coalesce(identite_client.nom,''),' ',coalesce(identite_client.postnom,''),' ',coalesce(identite_client.prenom,'')) Like :search_term or t_main_data.id_ Like :search_term OR t_log_installation.id_install Like :search_term OR t_utilisateurs.nom_complet  Like :search_term  OR t_chef_equipe.nom_complet  Like :search_term OR t_log_installation.numero_compteur Like :search_term OR identite_client.phone_number Like :search_term OR DATE_FORMAT(date_fin_installation,'%d/%m/%Y') Like :search_term OR e_avenue.libelle Like :search_term OR e_commune.libelle Like :search_term OR e_quartier.libelle Like :search_term OR e_ville.libelle Like :search_term OR t_param_cvs.libelle Like :search_term OR COALESCE(t_log_installation.p_a, t_main_data.p_a) Like :search_term OR t_param_organisme.denomination Like :search_term OR t_log_installation.motif_desaffectation LIKE :search_term)  and (t_log_installation.date_fin_installation >= :du AND t_log_installation.date_fin_installation < DATE_ADD(:au, INTERVAL 1 DAY))  and  t_log_installation.annule=0 "  . $filtre  . $user_filtre . " ORDER BY t_log_installation.date_fin_installation DESC  LIMIT :from, :offset";
-		$stmt = $this->connection->prepare($query);
-		$search_term = "%{$search_term}%";
-		$stmt->bindParam(':search_term', $search_term);
-		$stmt->bindParam(':from', $from_record_num, PDO::PARAM_INT);
-		$stmt->bindParam(':offset', $records_per_page, PDO::PARAM_INT);
-		$stmt->bindParam(':du', $du);
-		$stmt->bindParam(':au', $au);
-
-		$stmt->execute();
-		return $stmt;
-		
+		[$ou, $valeurs] = $this->journalEntreDates($du, $au, $user_context, $filtre);
+		$ou .= ' AND ' . $this->journalRecherche($search_term);
+		return ListeRapide::pageRecherche($this->connection, $this->journal(), $ou, $valeurs + [':search_term' => "%{$search_term}%"], $from_record_num, $records_per_page);
 	}
-
 
 	public function countAll_BySearch_advanced($du, $au, $search_term, $user_context, $filtre)
 	{
-		$user_filtre = $this->GetUserFilterSearch($user_context);
-		$query = "SELECT COUNT(*) as total_rows FROM t_log_installation STRAIGHT_JOIN t_main_data ON t_log_installation.ref_identific = t_main_data.id_  INNER JOIN t_param_cvs ON t_param_cvs.`code` = t_main_data.cvs_id INNER JOIN t_log_adresses ON t_main_data.adresse_id = t_log_adresses.id INNER JOIN t_param_adresse_entity AS e_quartier ON t_log_adresses.quartier_id = e_quartier.`code` INNER JOIN t_param_adresse_entity AS e_commune  ON t_log_adresses.commune_id = e_commune.`code` 
-			INNER JOIN t_param_adresse_entity AS e_ville ON t_log_adresses.ville_id = e_ville.`code` 
-			INNER JOIN t_utilisateurs ON t_log_installation.code_installateur = t_utilisateurs.code_utilisateur  INNER JOIN t_utilisateurs as t_chef_equipe ON t_log_installation.chef_equipe = t_chef_equipe.code_utilisateur INNER JOIN t_param_organisme ON t_main_data.id_equipe_identification = t_param_organisme.ref_organisme INNER JOIN t_param_adresse_entity AS e_avenue ON t_log_adresses.avenue = e_avenue.`code`  INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id   WHERE (Concat(coalesce(identite_client.nom,''),' ',coalesce(identite_client.postnom,''),' ',coalesce(identite_client.prenom,'')) Like :search_term or t_main_data.id_ Like :search_term OR t_log_installation.id_install Like :search_term OR t_utilisateurs.nom_complet  Like :search_term  OR t_chef_equipe.nom_complet  Like :search_term OR t_log_installation.numero_compteur Like :search_term OR identite_client.phone_number Like :search_term OR DATE_FORMAT(date_fin_installation,'%d/%m/%Y') Like :search_term OR e_avenue.libelle Like :search_term OR e_commune.libelle Like :search_term OR e_quartier.libelle Like :search_term OR e_ville.libelle Like :search_term OR t_param_cvs.libelle Like :search_term OR COALESCE(t_log_installation.p_a, t_main_data.p_a) Like :search_term OR t_param_organisme.denomination Like :search_term OR t_log_installation.motif_desaffectation LIKE :search_term)  and (t_log_installation.date_fin_installation >= :du AND t_log_installation.date_fin_installation < DATE_ADD(:au, INTERVAL 1 DAY))  and  t_log_installation.annule=0 "  . $filtre  . $user_filtre;
-		$stmt = $this->connection->prepare($query);
-		$search_term = "%{$search_term}%";
-		$stmt->bindParam(':search_term', $search_term);
-		$stmt->bindParam(':du', $du);
-		$stmt->bindParam(':au', $au);
-
-		$stmt->execute();
-		$row = $stmt->fetch(PDO::FETCH_ASSOC);
-		return $row['total_rows'];
-		
+		[$ou, $valeurs] = $this->journalEntreDates($du, $au, $user_context, $filtre);
+		$ou .= ' AND ' . $this->journalRecherche($search_term);
+		return ListeRapide::totalRecherche($this->connection, $this->journal(), $ou, $valeurs + [':search_term' => "%{$search_term}%"]);
 	}
-
-
 
 	public function search_advanced_DateOnly($du, $au, $from_record_num, $records_per_page, $user_context, $filtre)
 	{
-		$user_filtre = $this->GetUserFilterSearch($user_context);
-
-		$query = "SELECT t_log_installation.motif_en_cours,t_log_installation.compteur_desaffecte, t_log_installation.id_install,t_log_installation.is_draft_install,t_log_installation.etat_compteur_reaffected,t_log_installation.type_installation,t_log_installation.id_equipe,t_log_installation.type_new_cpteur, t_log_installation.ref_identific,DATE_FORMAT( t_log_installation.date_debut_installation,'%d/%m/%Y %H:%i:%S')  as date_debut_installation_fr, t_log_installation.date_debut_installation, t_log_installation.date_fin_installation,DATE_FORMAT(date_fin_installation,'%d/%m/%Y %H:%i:%S')  as date_fin_installation_fr, COALESCE(t_main_data.p_a, t_log_installation.p_a) as p_a, t_log_installation.nom_installateur, t_log_installation.nom_equipe, t_log_installation.numero_compteur,t_log_installation.num_serie_cpteur_post_paie,t_main_data.num_compteur_actuel, t_log_installation.photo_compteur, t_log_installation.marque_compteur,  t_log_installation.datesys, t_log_installation.date_update, t_log_installation.code_installateur,Concat(coalesce(identite_client.nom,''),' ',coalesce(identite_client.postnom,''),' ',coalesce(identite_client.prenom,'')) as nom_client_blue, coalesce(identite_client.phone_number,'-') as phone_client_blue, t_main_data.adresse_id, t_main_data.photo_pa_avant, t_main_data.cvs_id, t_main_data.section_cable, t_main_data.nbre_branchement,t_log_installation.statut_installation,t_log_installation.approbation_installation,t_param_cvs.libelle,e_quartier.libelle as quartier,e_commune.libelle as commune,t_utilisateurs.nom_utilisateur,t_utilisateurs.nom_complet,t_chef_equipe.nom_complet as nom_chef_equipe,t_utilisateurs.code_utilisateur,t_param_organisme.denomination,t_main_data.is_draft FROM t_log_installation STRAIGHT_JOIN t_main_data ON t_log_installation.ref_identific = t_main_data.id_  INNER JOIN t_param_cvs ON t_param_cvs.`code` = t_main_data.cvs_id INNER JOIN t_log_adresses ON t_main_data.adresse_id = t_log_adresses.id INNER JOIN t_param_adresse_entity AS e_quartier ON t_log_adresses.quartier_id = e_quartier.`code` INNER JOIN t_param_adresse_entity AS e_commune  ON t_log_adresses.commune_id = e_commune.`code` 
-			INNER JOIN t_param_adresse_entity AS e_ville ON t_log_adresses.ville_id = e_ville.`code` 
-			INNER JOIN t_utilisateurs ON t_log_installation.code_installateur = t_utilisateurs.code_utilisateur  INNER JOIN t_utilisateurs as t_chef_equipe ON t_log_installation.chef_equipe = t_chef_equipe.code_utilisateur INNER JOIN t_param_organisme ON t_main_data.id_equipe_identification = t_param_organisme.ref_organisme INNER JOIN t_param_adresse_entity AS e_avenue ON t_log_adresses.avenue = e_avenue.`code`  INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id WHERE (t_log_installation.date_fin_installation >= :du AND t_log_installation.date_fin_installation < DATE_ADD(:au, INTERVAL 1 DAY))   and  t_log_installation.annule=0 "  . $filtre  . $user_filtre . " ORDER BY t_log_installation.date_fin_installation DESC LIMIT :from, :offset";
-
-		$stmt = $this->connection->prepare($query);
-		$stmt->bindParam(':du', $du);
-		$stmt->bindParam(':au', $au);
-		$stmt->bindParam(':from', $from_record_num, PDO::PARAM_INT);
-		$stmt->bindParam(':offset', $records_per_page, PDO::PARAM_INT);
-
-		$stmt->execute();
-		return $stmt;
-		
+		[$ou, $valeurs] = $this->journalEntreDates($du, $au, $user_context, $filtre);
+		return ListeRapide::page($this->connection, $this->journal(), $ou, $valeurs, $from_record_num, $records_per_page);
 	}
-
-
 
 	public function countAll_BySearch_advanced_DateOnly($du, $au, $user_context, $filtre)
 	{
-		$user_filtre = $this->GetUserFilterSearch($user_context);
-		$query = "SELECT COUNT(*) as total_rows FROM t_log_installation STRAIGHT_JOIN t_main_data ON t_log_installation.ref_identific = t_main_data.id_ INNER JOIN t_param_cvs ON t_param_cvs.code = t_main_data.cvs_id INNER JOIN t_log_adresses ON t_main_data.adresse_id = t_log_adresses.id INNER JOIN t_param_adresse_entity AS e_quartier ON t_log_adresses.quartier_id = e_quartier.code INNER JOIN t_param_adresse_entity AS e_commune ON t_log_adresses.commune_id = e_commune.code INNER JOIN t_param_adresse_entity AS e_ville ON t_log_adresses.ville_id = e_ville.code INNER JOIN t_utilisateurs ON t_log_installation.code_installateur = t_utilisateurs.code_utilisateur INNER JOIN t_utilisateurs as t_chef_equipe ON t_log_installation.chef_equipe = t_chef_equipe.code_utilisateur INNER JOIN t_param_organisme ON t_main_data.id_equipe_identification = t_param_organisme.ref_organisme INNER JOIN t_param_adresse_entity AS e_avenue ON t_log_adresses.avenue = e_avenue.code INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id WHERE (t_log_installation.date_fin_installation >= :du AND t_log_installation.date_fin_installation < DATE_ADD(:au, INTERVAL 1 DAY)) and t_log_installation.annule=0 " . $filtre . $user_filtre;
-		$stmt = $this->connection->prepare($query);
-		$stmt->bindParam(':du', $du);
-		$stmt->bindParam(':au', $au);
-
-		$stmt->execute();
-		$row = $stmt->fetch(PDO::FETCH_ASSOC);
-		return $row['total_rows'];
-		
+		[$ou, $valeurs] = $this->journalEntreDates($du, $au, $user_context, $filtre);
+		return ListeRapide::total($this->connection, $this->journal(), $ou, $valeurs);
 	}
+
+	private function journalEntreDates($du, $au, $user_context, $filtre)
+	{
+		$ou = $this->journalCondition($filtre, $this->GetUserFilterSearch($user_context)) . ' AND ' . ListeRapide::entreDates('t_log_installation.date_fin_installation');
+		return [$ou, [':du' => $du, ':au' => $au]];
+	}
+
+
+
+
+
+
+
+
+
+
+
+
 }

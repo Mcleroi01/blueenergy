@@ -2,6 +2,9 @@
 
 class Unite_de_Mesure
 {
+    public $user_create;
+    public $user_update;
+    public $date_update;
 
   public function __construct($db)
   {
@@ -22,13 +25,13 @@ class Unite_de_Mesure
   {
     $query = "INSERT INTO " . $this->table_name . "  SET code_unite=:code_unite,libelle_unite=:libelle_unite,symbole_unite=:symbole_unite,stateUpdate=:stateUpdate,date_sync=:date_sync,dateUpdate=:dateUpdate,id_boutique=:id_boutique";
     $stmt = $this->connection->prepare($query);
-    $this->code_unite = strip_tags($this->code_unite);
-    $this->libelle_unite = strip_tags($this->libelle_unite);
-    $this->symbole_unite = strip_tags($this->symbole_unite);
-    $this->stateUpdate = strip_tags($this->stateUpdate);
-    $this->date_sync = strip_tags($this->date_sync);
-    $this->dateUpdate = strip_tags($this->dateUpdate);
-    $this->id_boutique = strip_tags($this->id_boutique);
+    $this->code_unite = strip_tags((string)$this->code_unite);
+    $this->libelle_unite = strip_tags((string)$this->libelle_unite);
+    $this->symbole_unite = strip_tags((string)$this->symbole_unite);
+    $this->stateUpdate = strip_tags((string)$this->stateUpdate);
+    $this->date_sync = strip_tags((string)$this->date_sync);
+    $this->dateUpdate = strip_tags((string)$this->dateUpdate);
+    $this->id_boutique = strip_tags((string)$this->id_boutique);
     $this->datesys = date("Y-m-d H:i:s");
 
     $stmt->bindParam(":code_unite", $this->code_unite);
@@ -52,13 +55,13 @@ class Unite_de_Mesure
   {
     $query = "UPDATE " . $this->table_name . "  SET libelle_unite=:libelle_unite,symbole_unite=:symbole_unite,stateUpdate=:stateUpdate,date_sync=:date_sync,dateUpdate=:dateUpdate,id_boutique=:id_boutique WHERE code_unite=:code_unite";
     $stmt = $this->connection->prepare($query);
-    $this->code_unite = strip_tags($this->code_unite);
-    $this->libelle_unite = strip_tags($this->libelle_unite);
-    $this->symbole_unite = strip_tags($this->symbole_unite);
-    $this->stateUpdate = strip_tags($this->stateUpdate);
-    $this->date_sync = strip_tags($this->date_sync);
-    $this->dateUpdate = strip_tags($this->dateUpdate);
-    $this->id_boutique = strip_tags($this->id_boutique);
+    $this->code_unite = strip_tags((string)$this->code_unite);
+    $this->libelle_unite = strip_tags((string)$this->libelle_unite);
+    $this->symbole_unite = strip_tags((string)$this->symbole_unite);
+    $this->stateUpdate = strip_tags((string)$this->stateUpdate);
+    $this->date_sync = strip_tags((string)$this->date_sync);
+    $this->dateUpdate = strip_tags((string)$this->dateUpdate);
+    $this->id_boutique = strip_tags((string)$this->id_boutique);
     $this->date_update = date("Y-m-d H:i:s");
 
     $stmt->bindParam(":code_unite", $this->code_unite);
@@ -82,7 +85,7 @@ class Unite_de_Mesure
   {
     $query = "DELETE FROM " . $this->table_name . " WHERE code_unite=:code_unite";
     $stmt = $this->connection->prepare($query);
-    $this->code_unite = strip_tags($this->code_unite);
+    $this->code_unite = strip_tags((string)$this->code_unite);
     $stmt->bindParam(":code_unite", $this->code_unite);
     if ($stmt->execute()) {
       $result["error"] = 0;
@@ -98,7 +101,7 @@ class Unite_de_Mesure
   {
     $query = "SELECT * FROM " . $this->table_name . " WHERE code_unite = ? 	LIMIT 0,1";
     $stmt = $this->connection->prepare($query);
-    $this->code_unite = strip_tags($this->code_unite);
+    $this->code_unite = strip_tags((string)$this->code_unite);
     $stmt->bindParam(1, $this->code_unite);
     $stmt->execute();
     $row = $stmt->fetch(PDO::FETCH_ASSOC);

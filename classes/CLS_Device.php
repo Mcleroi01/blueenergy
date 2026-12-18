@@ -56,7 +56,7 @@ class CLS_Device
 			LIMIT 0,1";
 
         $stmt = $this->conn->prepare($query);
-        $this->sys_code_device = htmlspecialchars(strip_tags($this->sys_code_device));
+        $this->sys_code_device = htmlspecialchars(strip_tags((string)$this->sys_code_device));
         $stmt->bindParam(1, $this->sys_code_device);
         $stmt->execute();
         $row = $stmt->fetch(PDO::FETCH_ASSOC);

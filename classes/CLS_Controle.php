@@ -1,6 +1,9 @@
 <?php
 class CLS_Controle
 {
+	public $type_fraude;
+	public $refus_client_de_signer;
+	public $chef_equipe_control;
 	//Lorqu'on fait le controle recuperer le dernier ref_install et stocker pour le control for reporting 
 	// database connection and table name
 	private $connection;
@@ -126,7 +129,7 @@ class CLS_Controle
 	{
 		$query = "UPDATE " . $this->table_name . " SET n_user_approuver=:n_user_approuver, date_approbation=:date_approbation, is_draft_control=:is_draft_control, statut_control=:statut_control, approbation_control=:approbation_control, commenteur_controle_blue=:commenteur_controle_blue WHERE ref_fiche_controle=:ref_fiche_controle";
 		$stmt = $this->connection->prepare($query);
-		$this->ref_fiche_controle = (strip_tags($this->ref_fiche_controle));
+		$this->ref_fiche_controle = (strip_tags((string)$this->ref_fiche_controle));
 		$stmt->bindValue(":ref_fiche_controle", $this->ref_fiche_controle);
 		$stmt->bindValue(":n_user_approuver", $this->n_user_create);
 		$stmt->bindValue(":commenteur_controle_blue", $this->commenteur_controle_blue);
@@ -145,7 +148,7 @@ class CLS_Controle
 	{
 		$query = "UPDATE " . $this->table_name . " SET annule='1',motif_annule=:motif_annule,n_user_annule=:n_user_annule  WHERE ref_fiche_controle=:ref_fiche_controle";
 		$stmt = $this->connection->prepare($query);
-		$this->ref_fiche_controle = (strip_tags($this->ref_fiche_controle));
+		$this->ref_fiche_controle = (strip_tags((string)$this->ref_fiche_controle));
 		$stmt->bindParam(":ref_fiche_controle", $this->ref_fiche_controle);
 		$stmt->bindParam(":n_user_annule", $this->n_user_update);
 		$stmt->bindParam(":motif_annule", $this->motif_annule);
@@ -226,59 +229,59 @@ class CLS_Controle
 		$stmt = $this->connection->prepare($query);
 		$this->ref_fiche_controle = $this->uniqUid($this->table_name, "ref_fiche_controle");
 
-		$this->ref_fiche_identification = strip_tags($this->ref_fiche_identification);
-		$this->presence_inverseur = strip_tags($this->presence_inverseur);
-		$this->numero_serie_cpteur = strip_tags($this->numero_serie_cpteur);
-		$this->marque_compteur = strip_tags($this->marque_compteur);
-		$this->type_cpteur = strip_tags($this->type_cpteur);
-		$this->clavier_deporter = strip_tags($this->clavier_deporter);
-		$this->scelle_cpt_existant = strip_tags($this->scelle_cpt_existant);
-		$this->scelle_coffret_existant = strip_tags($this->scelle_coffret_existant);
-		$this->scelle_compteur_poser = strip_tags($this->scelle_compteur_poser);
-		$this->scelle_coffret_poser = strip_tags($this->scelle_coffret_poser);
-		$this->type_raccordement = strip_tags($this->type_raccordement);
-		$this->nbre_arrived = strip_tags($this->nbre_arrived);
-		$this->section_cable_arrived = strip_tags($this->section_cable_arrived);
-		$this->par_wifi_cpl = strip_tags($this->par_wifi_cpl);
-		$this->num_photo_cpteur = strip_tags($this->num_photo_cpteur);
-		$this->num_photo_raccord = strip_tags($this->num_photo_raccord);
-		$this->possibility_fraud_expliquer = strip_tags($this->possibility_fraud_expliquer);
-		$this->gps_latitude_control = strip_tags($this->gps_latitude_control);
-		$this->gps_longitude_control = strip_tags($this->gps_longitude_control);
-		$this->etat_interrupteur = strip_tags($this->etat_interrupteur);
-		$this->credit_restant = strip_tags($this->credit_restant);
-		$this->indicateur_led = strip_tags($this->indicateur_led);
-		$this->cas_de_fraude = strip_tags($this->cas_de_fraude);
-		$this->client_reconnait_pas = strip_tags($this->client_reconnait_pas);
-		$this->type_fraude = strip_tags($this->type_fraude);
-		$this->autocollant_place_controleur = strip_tags($this->autocollant_place_controleur);
-		$this->autocollant_trouver = strip_tags($this->autocollant_trouver);
-		$this->diagnostics_general = strip_tags($this->diagnostics_general);
-		$this->avis_client = strip_tags($this->avis_client);
-		$this->refus_client_de_signer = strip_tags($this->refus_client_de_signer);
-		$this->id_organisme_control = strip_tags($this->id_organisme_control);
-		$this->chef_equipe_control = strip_tags($this->chef_equipe_control);
-		$this->controleur = strip_tags($this->controleur);
-		$this->n_user_create = strip_tags($this->n_user_create);
-		$this->ref_site_controle = strip_tags($this->ref_site_controle);
-		$this->cvs_id = strip_tags($this->cvs_id);
-		$this->refus_access = strip_tags($this->refus_access);
-		$this->observation = strip_tags($this->observation);
-		$this->typ_conclusion = strip_tags($this->typ_conclusion);
-		$this->datesys = date('Y-m-d H:i:s'); //strip_tags($this->date_controle);
-		$this->date_controle = date('Y-m-d H:i:s'); //strip_tags($this->date_controle);
+		$this->ref_fiche_identification = strip_tags((string)$this->ref_fiche_identification);
+		$this->presence_inverseur = strip_tags((string)$this->presence_inverseur);
+		$this->numero_serie_cpteur = strip_tags((string)$this->numero_serie_cpteur);
+		$this->marque_compteur = strip_tags((string)$this->marque_compteur);
+		$this->type_cpteur = strip_tags((string)$this->type_cpteur);
+		$this->clavier_deporter = strip_tags((string)$this->clavier_deporter);
+		$this->scelle_cpt_existant = strip_tags((string)$this->scelle_cpt_existant);
+		$this->scelle_coffret_existant = strip_tags((string)$this->scelle_coffret_existant);
+		$this->scelle_compteur_poser = strip_tags((string)$this->scelle_compteur_poser);
+		$this->scelle_coffret_poser = strip_tags((string)$this->scelle_coffret_poser);
+		$this->type_raccordement = strip_tags((string)$this->type_raccordement);
+		$this->nbre_arrived = strip_tags((string)$this->nbre_arrived);
+		$this->section_cable_arrived = strip_tags((string)$this->section_cable_arrived);
+		$this->par_wifi_cpl = strip_tags((string)$this->par_wifi_cpl);
+		$this->num_photo_cpteur = strip_tags((string)$this->num_photo_cpteur);
+		$this->num_photo_raccord = strip_tags((string)$this->num_photo_raccord);
+		$this->possibility_fraud_expliquer = strip_tags((string)$this->possibility_fraud_expliquer);
+		$this->gps_latitude_control = strip_tags((string)$this->gps_latitude_control);
+		$this->gps_longitude_control = strip_tags((string)$this->gps_longitude_control);
+		$this->etat_interrupteur = strip_tags((string)$this->etat_interrupteur);
+		$this->credit_restant = strip_tags((string)$this->credit_restant);
+		$this->indicateur_led = strip_tags((string)$this->indicateur_led);
+		$this->cas_de_fraude = strip_tags((string)$this->cas_de_fraude);
+		$this->client_reconnait_pas = strip_tags((string)$this->client_reconnait_pas);
+		$this->type_fraude = strip_tags((string)$this->type_fraude);
+		$this->autocollant_place_controleur = strip_tags((string)$this->autocollant_place_controleur);
+		$this->autocollant_trouver = strip_tags((string)$this->autocollant_trouver);
+		$this->diagnostics_general = strip_tags((string)$this->diagnostics_general);
+		$this->avis_client = strip_tags((string)$this->avis_client);
+		$this->refus_client_de_signer = strip_tags((string)$this->refus_client_de_signer);
+		$this->id_organisme_control = strip_tags((string)$this->id_organisme_control);
+		$this->chef_equipe_control = strip_tags((string)$this->chef_equipe_control);
+		$this->controleur = strip_tags((string)$this->controleur);
+		$this->n_user_create = strip_tags((string)$this->n_user_create);
+		$this->ref_site_controle = strip_tags((string)$this->ref_site_controle);
+		$this->cvs_id = strip_tags((string)$this->cvs_id);
+		$this->refus_access = strip_tags((string)$this->refus_access);
+		$this->observation = strip_tags((string)$this->observation);
+		$this->typ_conclusion = strip_tags((string)$this->typ_conclusion);
+		$this->datesys = date('Y-m-d H:i:s'); //strip_tags((string)$this->date_controle);
+		$this->date_controle = date('Y-m-d H:i:s'); //strip_tags((string)$this->date_controle);
 		$this->photo_compteur = $this->ref_fiche_controle . '_ctl.png';
 
 
 
 
-		$this->consommation_journaliere = strip_tags($this->consommation_journaliere);
-		$this->date_de_dernier_ticket_rentre = strip_tags($this->date_de_dernier_ticket_rentre);
-		$this->consommation_de_30jours_actuels = strip_tags($this->consommation_de_30jours_actuels);
-		$this->consommation_de_30jours_precedents = strip_tags($this->consommation_de_30jours_precedents);
-		$this->valeur_du_dernier_ticket = strip_tags($this->valeur_du_dernier_ticket);
-		$this->index_de_tarif_du_compteur = strip_tags($this->index_de_tarif_du_compteur);
-		$this->is_draft_control = strip_tags($this->is_draft_control);
+		$this->consommation_journaliere = strip_tags((string)$this->consommation_journaliere);
+		$this->date_de_dernier_ticket_rentre = strip_tags((string)$this->date_de_dernier_ticket_rentre);
+		$this->consommation_de_30jours_actuels = strip_tags((string)$this->consommation_de_30jours_actuels);
+		$this->consommation_de_30jours_precedents = strip_tags((string)$this->consommation_de_30jours_precedents);
+		$this->valeur_du_dernier_ticket = strip_tags((string)$this->valeur_du_dernier_ticket);
+		$this->index_de_tarif_du_compteur = strip_tags((string)$this->index_de_tarif_du_compteur);
+		$this->is_draft_control = strip_tags((string)$this->is_draft_control);
 
 
 		$stmt->bindValue(":ref_fiche_controle", $this->ref_fiche_controle);
@@ -577,57 +580,57 @@ class CLS_Controle
 		$stmt = $this->connection->prepare($query);
 		//$this->ref_fiche_controle = $this->uniqUid($this->table_name, "ref_fiche_controle"); 
 
-		$this->ref_fiche_identification = strip_tags($this->ref_fiche_identification);
-		$this->presence_inverseur = strip_tags($this->presence_inverseur);
-		$this->numero_serie_cpteur = strip_tags($this->numero_serie_cpteur);
-		$this->marque_compteur = strip_tags($this->marque_compteur);
-		$this->type_cpteur = strip_tags($this->type_cpteur);
-		$this->clavier_deporter = strip_tags($this->clavier_deporter);
-		$this->scelle_cpt_existant = strip_tags($this->scelle_cpt_existant);
-		$this->scelle_coffret_existant = strip_tags($this->scelle_coffret_existant);
-		$this->scelle_compteur_poser = strip_tags($this->scelle_compteur_poser);
-		$this->scelle_coffret_poser = strip_tags($this->scelle_coffret_poser);
-		$this->type_raccordement = strip_tags($this->type_raccordement);
-		$this->nbre_arrived = strip_tags($this->nbre_arrived);
-		$this->section_cable_arrived = strip_tags($this->section_cable_arrived);
-		$this->par_wifi_cpl = strip_tags($this->par_wifi_cpl);
-		$this->num_photo_cpteur = strip_tags($this->num_photo_cpteur);
-		$this->num_photo_raccord = strip_tags($this->num_photo_raccord);
-		$this->possibility_fraud_expliquer = strip_tags($this->possibility_fraud_expliquer);
-		$this->gps_latitude_control = strip_tags($this->gps_latitude_control);
-		$this->gps_longitude_control = strip_tags($this->gps_longitude_control);
-		$this->etat_interrupteur = strip_tags($this->etat_interrupteur);
-		$this->credit_restant = strip_tags($this->credit_restant);
-		$this->indicateur_led = strip_tags($this->indicateur_led);
-		$this->cas_de_fraude = strip_tags($this->cas_de_fraude);
-		$this->client_reconnait_pas = strip_tags($this->client_reconnait_pas);
-		$this->type_fraude = strip_tags($this->type_fraude);
-		$this->autocollant_place_controleur = strip_tags($this->autocollant_place_controleur);
-		$this->autocollant_trouver = strip_tags($this->autocollant_trouver);
-		$this->diagnostics_general = strip_tags($this->diagnostics_general);
-		$this->avis_client = strip_tags($this->avis_client);
-		$this->refus_client_de_signer = strip_tags($this->refus_client_de_signer);
-		$this->id_organisme_control = strip_tags($this->id_organisme_control);
-		$this->chef_equipe_control = strip_tags($this->chef_equipe_control);
-		$this->controleur = strip_tags($this->controleur);
-		$this->n_user_create = strip_tags($this->n_user_create);
-		$this->ref_site_controle = strip_tags($this->ref_site_controle);
-		$this->cvs_id = strip_tags($this->cvs_id);
-		$this->refus_access = strip_tags($this->refus_access);
-		$this->observation = strip_tags($this->observation);
-		$this->typ_conclusion = strip_tags($this->typ_conclusion);
-		$this->datesys = date('Y-m-d H:i:s'); //strip_tags($this->date_controle);
-		$this->date_controle = date('Y-m-d H:i:s'); //strip_tags($this->date_controle);
+		$this->ref_fiche_identification = strip_tags((string)$this->ref_fiche_identification);
+		$this->presence_inverseur = strip_tags((string)$this->presence_inverseur);
+		$this->numero_serie_cpteur = strip_tags((string)$this->numero_serie_cpteur);
+		$this->marque_compteur = strip_tags((string)$this->marque_compteur);
+		$this->type_cpteur = strip_tags((string)$this->type_cpteur);
+		$this->clavier_deporter = strip_tags((string)$this->clavier_deporter);
+		$this->scelle_cpt_existant = strip_tags((string)$this->scelle_cpt_existant);
+		$this->scelle_coffret_existant = strip_tags((string)$this->scelle_coffret_existant);
+		$this->scelle_compteur_poser = strip_tags((string)$this->scelle_compteur_poser);
+		$this->scelle_coffret_poser = strip_tags((string)$this->scelle_coffret_poser);
+		$this->type_raccordement = strip_tags((string)$this->type_raccordement);
+		$this->nbre_arrived = strip_tags((string)$this->nbre_arrived);
+		$this->section_cable_arrived = strip_tags((string)$this->section_cable_arrived);
+		$this->par_wifi_cpl = strip_tags((string)$this->par_wifi_cpl);
+		$this->num_photo_cpteur = strip_tags((string)$this->num_photo_cpteur);
+		$this->num_photo_raccord = strip_tags((string)$this->num_photo_raccord);
+		$this->possibility_fraud_expliquer = strip_tags((string)$this->possibility_fraud_expliquer);
+		$this->gps_latitude_control = strip_tags((string)$this->gps_latitude_control);
+		$this->gps_longitude_control = strip_tags((string)$this->gps_longitude_control);
+		$this->etat_interrupteur = strip_tags((string)$this->etat_interrupteur);
+		$this->credit_restant = strip_tags((string)$this->credit_restant);
+		$this->indicateur_led = strip_tags((string)$this->indicateur_led);
+		$this->cas_de_fraude = strip_tags((string)$this->cas_de_fraude);
+		$this->client_reconnait_pas = strip_tags((string)$this->client_reconnait_pas);
+		$this->type_fraude = strip_tags((string)$this->type_fraude);
+		$this->autocollant_place_controleur = strip_tags((string)$this->autocollant_place_controleur);
+		$this->autocollant_trouver = strip_tags((string)$this->autocollant_trouver);
+		$this->diagnostics_general = strip_tags((string)$this->diagnostics_general);
+		$this->avis_client = strip_tags((string)$this->avis_client);
+		$this->refus_client_de_signer = strip_tags((string)$this->refus_client_de_signer);
+		$this->id_organisme_control = strip_tags((string)$this->id_organisme_control);
+		$this->chef_equipe_control = strip_tags((string)$this->chef_equipe_control);
+		$this->controleur = strip_tags((string)$this->controleur);
+		$this->n_user_create = strip_tags((string)$this->n_user_create);
+		$this->ref_site_controle = strip_tags((string)$this->ref_site_controle);
+		$this->cvs_id = strip_tags((string)$this->cvs_id);
+		$this->refus_access = strip_tags((string)$this->refus_access);
+		$this->observation = strip_tags((string)$this->observation);
+		$this->typ_conclusion = strip_tags((string)$this->typ_conclusion);
+		$this->datesys = date('Y-m-d H:i:s'); //strip_tags((string)$this->date_controle);
+		$this->date_controle = date('Y-m-d H:i:s'); //strip_tags((string)$this->date_controle);
 		$this->photo_compteur = $this->ref_fiche_controle . '_ctl.png';
 
 
-		$this->consommation_journaliere = strip_tags($this->consommation_journaliere);
-		$this->date_de_dernier_ticket_rentre = strip_tags($this->date_de_dernier_ticket_rentre);
-		$this->consommation_de_30jours_actuels = strip_tags($this->consommation_de_30jours_actuels);
-		$this->consommation_de_30jours_precedents = strip_tags($this->consommation_de_30jours_precedents);
-		$this->valeur_du_dernier_ticket = strip_tags($this->valeur_du_dernier_ticket);
-		$this->index_de_tarif_du_compteur = strip_tags($this->index_de_tarif_du_compteur);
-		$this->is_draft_control = strip_tags($this->is_draft_control);
+		$this->consommation_journaliere = strip_tags((string)$this->consommation_journaliere);
+		$this->date_de_dernier_ticket_rentre = strip_tags((string)$this->date_de_dernier_ticket_rentre);
+		$this->consommation_de_30jours_actuels = strip_tags((string)$this->consommation_de_30jours_actuels);
+		$this->consommation_de_30jours_precedents = strip_tags((string)$this->consommation_de_30jours_precedents);
+		$this->valeur_du_dernier_ticket = strip_tags((string)$this->valeur_du_dernier_ticket);
+		$this->index_de_tarif_du_compteur = strip_tags((string)$this->index_de_tarif_du_compteur);
+		$this->is_draft_control = strip_tags((string)$this->is_draft_control);
 
 
 
@@ -884,52 +887,52 @@ class CLS_Controle
 		$stmt = $this->connection->prepare($query);
 
 
-		$this->ref_fiche_controle = strip_tags($this->ref_fiche_controle);
-		$this->presence_inverseur = strip_tags($this->presence_inverseur);
-		$this->numero_serie_cpteur = strip_tags($this->numero_serie_cpteur);
-		$this->marque_compteur = strip_tags($this->marque_compteur);
-		$this->type_cpteur = strip_tags($this->type_cpteur);
-		$this->clavier_deporter = strip_tags($this->clavier_deporter);
-		$this->scelle_cpt_existant = strip_tags($this->scelle_cpt_existant);
-		$this->scelle_coffret_existant = strip_tags($this->scelle_coffret_existant);
-		$this->scelle_compteur_poser = strip_tags($this->scelle_compteur_poser);
-		$this->scelle_coffret_poser = strip_tags($this->scelle_coffret_poser);
-		$this->type_raccordement = strip_tags($this->type_raccordement);
-		$this->nbre_arrived = strip_tags($this->nbre_arrived);
-		$this->section_cable_arrived = strip_tags($this->section_cable_arrived);
-		$this->par_wifi_cpl = strip_tags($this->par_wifi_cpl);
-		$this->num_photo_cpteur = strip_tags($this->num_photo_cpteur);
-		$this->num_photo_raccord = strip_tags($this->num_photo_raccord);
-		$this->possibility_fraud_expliquer = strip_tags($this->possibility_fraud_expliquer);
-		$this->etat_interrupteur = strip_tags($this->etat_interrupteur);
-		$this->credit_restant = strip_tags($this->credit_restant);
-		$this->indicateur_led = strip_tags($this->indicateur_led);
-		$this->cas_de_fraude = strip_tags($this->cas_de_fraude);
-		$this->client_reconnait_pas = strip_tags($this->client_reconnait_pas);
-		$this->type_fraude = strip_tags($this->type_fraude);
-		$this->autocollant_place_controleur = strip_tags($this->autocollant_place_controleur);
-		$this->autocollant_trouver = strip_tags($this->autocollant_trouver);
-		$this->diagnostics_general = strip_tags($this->diagnostics_general);
-		$this->avis_client = strip_tags($this->avis_client);
-		$this->refus_client_de_signer = strip_tags($this->refus_client_de_signer);
-		$this->id_organisme_control = strip_tags($this->id_organisme_control);
-		$this->chef_equipe_control = strip_tags($this->chef_equipe_control);
-		$this->controleur = strip_tags($this->controleur);
-		$this->n_user_update = strip_tags($this->n_user_update);
-		$this->cvs_id = strip_tags($this->cvs_id);
-		//$this->refus_access = strip_tags($this->refus_access);
-		$this->observation = strip_tags($this->observation);
-		$this->date_update = date('Y-m-d H:i:s'); //strip_tags($this->date_controle); 
+		$this->ref_fiche_controle = strip_tags((string)$this->ref_fiche_controle);
+		$this->presence_inverseur = strip_tags((string)$this->presence_inverseur);
+		$this->numero_serie_cpteur = strip_tags((string)$this->numero_serie_cpteur);
+		$this->marque_compteur = strip_tags((string)$this->marque_compteur);
+		$this->type_cpteur = strip_tags((string)$this->type_cpteur);
+		$this->clavier_deporter = strip_tags((string)$this->clavier_deporter);
+		$this->scelle_cpt_existant = strip_tags((string)$this->scelle_cpt_existant);
+		$this->scelle_coffret_existant = strip_tags((string)$this->scelle_coffret_existant);
+		$this->scelle_compteur_poser = strip_tags((string)$this->scelle_compteur_poser);
+		$this->scelle_coffret_poser = strip_tags((string)$this->scelle_coffret_poser);
+		$this->type_raccordement = strip_tags((string)$this->type_raccordement);
+		$this->nbre_arrived = strip_tags((string)$this->nbre_arrived);
+		$this->section_cable_arrived = strip_tags((string)$this->section_cable_arrived);
+		$this->par_wifi_cpl = strip_tags((string)$this->par_wifi_cpl);
+		$this->num_photo_cpteur = strip_tags((string)$this->num_photo_cpteur);
+		$this->num_photo_raccord = strip_tags((string)$this->num_photo_raccord);
+		$this->possibility_fraud_expliquer = strip_tags((string)$this->possibility_fraud_expliquer);
+		$this->etat_interrupteur = strip_tags((string)$this->etat_interrupteur);
+		$this->credit_restant = strip_tags((string)$this->credit_restant);
+		$this->indicateur_led = strip_tags((string)$this->indicateur_led);
+		$this->cas_de_fraude = strip_tags((string)$this->cas_de_fraude);
+		$this->client_reconnait_pas = strip_tags((string)$this->client_reconnait_pas);
+		$this->type_fraude = strip_tags((string)$this->type_fraude);
+		$this->autocollant_place_controleur = strip_tags((string)$this->autocollant_place_controleur);
+		$this->autocollant_trouver = strip_tags((string)$this->autocollant_trouver);
+		$this->diagnostics_general = strip_tags((string)$this->diagnostics_general);
+		$this->avis_client = strip_tags((string)$this->avis_client);
+		$this->refus_client_de_signer = strip_tags((string)$this->refus_client_de_signer);
+		$this->id_organisme_control = strip_tags((string)$this->id_organisme_control);
+		$this->chef_equipe_control = strip_tags((string)$this->chef_equipe_control);
+		$this->controleur = strip_tags((string)$this->controleur);
+		$this->n_user_update = strip_tags((string)$this->n_user_update);
+		$this->cvs_id = strip_tags((string)$this->cvs_id);
+		//$this->refus_access = strip_tags((string)$this->refus_access);
+		$this->observation = strip_tags((string)$this->observation);
+		$this->date_update = date('Y-m-d H:i:s'); //strip_tags((string)$this->date_controle); 
 		$this->photo_compteur = $this->ref_fiche_controle . '_ctl.png';
 
-		$this->consommation_journaliere = strip_tags($this->consommation_journaliere);
-		$this->date_de_dernier_ticket_rentre = strip_tags($this->date_de_dernier_ticket_rentre);
-		$this->consommation_de_30jours_actuels = strip_tags($this->consommation_de_30jours_actuels);
-		$this->consommation_de_30jours_precedents = strip_tags($this->consommation_de_30jours_precedents);
-		$this->valeur_du_dernier_ticket = strip_tags($this->valeur_du_dernier_ticket);
-		$this->index_de_tarif_du_compteur = strip_tags($this->index_de_tarif_du_compteur);
-		$this->is_draft_control = strip_tags($this->is_draft_control);
-		$this->typ_conclusion = strip_tags($this->typ_conclusion);
+		$this->consommation_journaliere = strip_tags((string)$this->consommation_journaliere);
+		$this->date_de_dernier_ticket_rentre = strip_tags((string)$this->date_de_dernier_ticket_rentre);
+		$this->consommation_de_30jours_actuels = strip_tags((string)$this->consommation_de_30jours_actuels);
+		$this->consommation_de_30jours_precedents = strip_tags((string)$this->consommation_de_30jours_precedents);
+		$this->valeur_du_dernier_ticket = strip_tags((string)$this->valeur_du_dernier_ticket);
+		$this->index_de_tarif_du_compteur = strip_tags((string)$this->index_de_tarif_du_compteur);
+		$this->is_draft_control = strip_tags((string)$this->is_draft_control);
+		$this->typ_conclusion = strip_tags((string)$this->typ_conclusion);
 
 
 
@@ -1101,9 +1104,9 @@ class CLS_Controle
 				OR u_controleur.chef_equipe_id = :code_utilisateur3
 			)";
 		$stmt = $this->connection->prepare($query);
-		$stmt->bindValue(":ref_fiche_controle", strip_tags($ref_fiche_controle));
-		$stmt->bindValue(":code_utilisateur", strip_tags($code_utilisateur));
-		$stmt->bindValue(":code_utilisateur3", strip_tags($code_utilisateur));
+		$stmt->bindValue(":ref_fiche_controle", strip_tags((string)$ref_fiche_controle));
+		$stmt->bindValue(":code_utilisateur", strip_tags((string)$code_utilisateur));
+		$stmt->bindValue(":code_utilisateur3", strip_tags((string)$code_utilisateur));
 		$stmt->execute();
 		$row = $stmt->fetch(PDO::FETCH_ASSOC);
 		return $row && intval($row['nb']) > 0;
@@ -1118,7 +1121,7 @@ class CLS_Controle
 		$result = array();
 		$items = array();
 		$stmt = $this->connection->prepare($query);
-		$this->ref_fiche_controle = (strip_tags($this->ref_fiche_controle));
+		$this->ref_fiche_controle = (strip_tags((string)$this->ref_fiche_controle));
 		$stmt->bindParam(1, $this->ref_fiche_controle);
 		$stmt->execute();
 		$row = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -1193,138 +1196,120 @@ class CLS_Controle
 		return $retour;
 	}
 
-	function readAll($from_record_num, $records_per_page, $user_context, $filtre)
+	/** Description du journal pour ListeRapide */
+	private function journal()
 	{
-		$user_filtre = $this->GetUserFilter($user_context);
-		$query = "SELECT STRAIGHT_JOIN t_log_controle.gps_latitude_control,t_log_controle.gps_longitude_control,t_log_controle.ref_fiche_controle,t_log_controle.chef_equipe_control,t_log_controle.is_draft_control,t_log_controle.approbation_control,t_log_controle.id_organisme_control,t_log_controle.ref_fiche_identification,t_log_controle.ref_site_controle,t_log_controle.date_controle,t_log_controle.controleur,t_main_data.cvs_id ,t_log_controle.numero_serie_cpteur,DATE_FORMAT(t_log_controle.date_controle,'%d/%m/%Y %H:%i:%S')  as date_controle_fr,t_log_controle.etat_fraude,t_log_controle.type_fraude,t_log_controle.cas_de_fraude,t_log_controle.photo_compteur,t_log_controle.numero_serie_cpteur,t_log_controle.marque_compteur,t_log_controle.marque_autre,t_log_controle.type_cpteur, Concat(coalesce(identite_client.nom,' '),' ',coalesce(identite_client.postnom,''),' ',coalesce(identite_client.prenom,'')) as nom_client_blue, coalesce(identite_client.phone_number,'-') as phone_client_blue,t_main_data.adresse_id,t_param_cvs.libelle,e_quartier.libelle as quartier,e_commune.libelle as commune,t_utilisateurs.nom_utilisateur,t_utilisateurs.nom_complet,t_utilisateurs.code_utilisateur,t_param_organisme.denomination,t_main_data.is_draft FROM t_log_controle INNER JOIN t_main_data ON t_log_controle.ref_fiche_identification = t_main_data.id_  INNER JOIN t_param_cvs ON t_param_cvs.`code` = t_main_data.cvs_id INNER JOIN t_log_adresses ON t_main_data.adresse_id = t_log_adresses.id INNER JOIN t_param_adresse_entity AS e_quartier ON t_log_adresses.quartier_id = e_quartier.`code` INNER JOIN t_param_adresse_entity AS e_commune  ON t_log_adresses.commune_id = e_commune.`code` 
-INNER JOIN t_param_adresse_entity AS e_ville ON t_log_adresses.ville_id = e_ville.`code` 
-INNER JOIN t_utilisateurs ON t_log_controle.controleur = t_utilisateurs.code_utilisateur INNER JOIN t_param_organisme ON t_main_data.id_equipe_identification = t_param_organisme.ref_organisme INNER JOIN t_param_adresse_entity AS e_avenue ON t_log_adresses.avenue = e_avenue.`code`   INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id   where t_log_controle.annule=" . $this->is_valid  . $filtre . $user_filtre . "  ORDER BY t_log_controle.date_controle  DESC LIMIT {$from_record_num}, {$records_per_page}";
-		$stmt = $this->connection->prepare($query);
-		$stmt->execute();
-		return $stmt;
-	}
-	public function countAll($user_context, $filtre)
-	{
-		$user_filtre = $this->GetUserFilter($user_context);
-		// Lightweight: when filtre doesn't reference cross-table columns, count directly
-		$needsJoin = preg_match('/e_commune\.|e_quartier\.|e_ville\.|e_avenue\.|t_param_cvs\.|identite_client\.|e_quartier|e_commune|e_ville|e_avenue|identite_client/i', $filtre);
-		if (!$needsJoin && empty(trim($filtre))) {
-			$query = "SELECT COUNT(*) as total_rows FROM t_log_controle WHERE annule=" . $this->is_valid . $user_filtre;
-			$stmt = $this->connection->prepare($query);
-			$stmt->execute();
-			$row = $stmt->fetch(PDO::FETCH_ASSOC);
-			return $row['total_rows'];
-		}
-		$query = "SELECT STRAIGHT_JOIN t_log_controle.ref_fiche_controle FROM t_log_controle INNER JOIN t_main_data ON t_log_controle.ref_fiche_identification = t_main_data.id_  INNER JOIN t_param_cvs ON t_param_cvs.`code` = t_main_data.cvs_id INNER JOIN t_log_adresses ON t_main_data.adresse_id = t_log_adresses.id INNER JOIN t_param_adresse_entity AS e_quartier ON t_log_adresses.quartier_id = e_quartier.`code` INNER JOIN t_param_adresse_entity AS e_commune  ON t_log_adresses.commune_id = e_commune.`code` 
-INNER JOIN t_param_adresse_entity AS e_ville ON t_log_adresses.ville_id = e_ville.`code` 
-INNER JOIN t_utilisateurs ON t_log_controle.controleur = t_utilisateurs.code_utilisateur INNER JOIN t_param_organisme ON t_main_data.id_equipe_identification = t_param_organisme.ref_organisme INNER JOIN t_param_adresse_entity AS e_avenue ON t_log_adresses.avenue = e_avenue.`code`   INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id   where  t_log_controle.annule=" . $this->is_valid  . $filtre . $user_filtre;
-		$stmt = $this->connection->prepare($query);
-		$stmt->execute();
-		$num = $stmt->rowCount();
-		return $num;
+		return [
+			'table' => 't_log_controle',
+			'cle' => 't_log_controle.ref_fiche_controle',
+			// Une fiche ouverte puis jamais remplie n'a pas ces liens : elle n'est pas listée
+			'liens' => 'INNER JOIN t_main_data ON t_log_controle.ref_fiche_identification = t_main_data.id_',
+			'details' => [
+				't_log_adresses' => 'LEFT JOIN t_log_adresses ON t_main_data.adresse_id = t_log_adresses.id',
+				'identite_client' => 'LEFT JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id',
+				't_param_cvs' => 'LEFT JOIN t_param_cvs ON t_param_cvs.code = t_main_data.cvs_id',
+				't_utilisateurs' => 'LEFT JOIN t_utilisateurs ON t_log_controle.controleur = t_utilisateurs.code_utilisateur',
+				't_param_organisme' => 'LEFT JOIN t_param_organisme ON t_main_data.id_equipe_identification = t_param_organisme.ref_organisme',
+				'e_quartier' => 'LEFT JOIN t_param_adresse_entity AS e_quartier ON t_log_adresses.quartier_id = e_quartier.code',
+				'e_commune' => 'LEFT JOIN t_param_adresse_entity AS e_commune ON t_log_adresses.commune_id = e_commune.code',
+				'e_ville' => 'LEFT JOIN t_param_adresse_entity AS e_ville ON t_log_adresses.ville_id = e_ville.code',
+				'e_avenue' => 'LEFT JOIN t_param_adresse_entity AS e_avenue ON t_log_adresses.avenue = e_avenue.code',
+			],
+			'champs' => "t_log_controle.gps_latitude_control,t_log_controle.gps_longitude_control,t_log_controle.ref_fiche_controle,t_log_controle.chef_equipe_control,t_log_controle.is_draft_control,t_log_controle.approbation_control,t_log_controle.id_organisme_control,t_log_controle.ref_fiche_identification,t_log_controle.ref_site_controle,t_log_controle.date_controle,t_log_controle.controleur,t_main_data.cvs_id ,t_log_controle.numero_serie_cpteur,DATE_FORMAT(t_log_controle.date_controle,'%d/%m/%Y %H:%i:%S') as date_controle_fr,t_log_controle.etat_fraude,t_log_controle.type_fraude,t_log_controle.cas_de_fraude,t_log_controle.photo_compteur,t_log_controle.numero_serie_cpteur,t_log_controle.marque_compteur,t_log_controle.marque_autre,t_log_controle.type_cpteur, Concat(coalesce(identite_client.nom,' '),' ',coalesce(identite_client.postnom,''),' ',coalesce(identite_client.prenom,'')) as nom_client_blue, coalesce(identite_client.phone_number,'-') as phone_client_blue,t_main_data.adresse_id,t_param_cvs.libelle,e_quartier.libelle as quartier,e_commune.libelle as commune,t_utilisateurs.nom_utilisateur,t_utilisateurs.nom_complet,t_utilisateurs.code_utilisateur,t_param_organisme.denomination,t_main_data.is_draft",
+			'ordre' => "t_log_controle.date_controle DESC, t_log_controle.ref_fiche_controle DESC",
+		];
 	}
 
+	private function journalRecherche($texte)
+	{
+		$entite = ['t_param_adresse_entity', 'code', 'libelle'];
+		$agent = ['t_utilisateurs', 'code_utilisateur', 'nom_complet'];
+		$organisme = ['t_param_organisme', 'ref_organisme', 'denomination'];
+		return ListeRapide::contient(
+			$texte,
+			["CONCAT(COALESCE(identite_client.nom,''),' ',COALESCE(identite_client.postnom,''),' ',COALESCE(identite_client.prenom,''))", 't_log_controle.ref_fiche_controle', 't_log_controle.numero_serie_cpteur', 't_main_data.p_a', 't_main_data.id_', 'identite_client.phone_number', 't_log_adresses.numero'],
+			[
+				't_log_adresses.avenue' => $entite, 't_log_adresses.quartier_id' => $entite, 't_log_adresses.commune_id' => $entite, 't_log_adresses.ville_id' => $entite,
+				't_log_controle.controleur' => $agent, 't_main_data.id_equipe_identification' => $organisme,
+				't_main_data.cvs_id' => ['t_param_cvs', 'code', 'libelle'],
+			],
+			['t_log_controle.date_controle' => '%d/%m/%Y']
+		);
+	}
+
+	private function journalCondition($filtre, $user_filtre)
+	{
+		return "t_log_controle.annule=" . (int)$this->is_valid . " " . $filtre . ' ' . $user_filtre;
+	}
+
+	public function readAll($from_record_num, $records_per_page, $user_context, $filtre)
+	{
+		$ou = $this->journalCondition($filtre, $this->GetUserFilter($user_context));
+		return ListeRapide::page($this->connection, $this->journal(), $ou, [], $from_record_num, $records_per_page);
+	}
+
+	public function countAll($user_context, $filtre)
+	{
+		$ou = $this->journalCondition($filtre, $this->GetUserFilter($user_context));
+		return ListeRapide::total($this->connection, $this->journal(), $ou, []);
+	}
 
 	public function search($search_term, $from_record_num, $records_per_page, $user_context, $filtre)
 	{
-		$user_filtre = $this->GetUserFilter($user_context);
-		$query = "SELECT STRAIGHT_JOIN t_log_controle.gps_latitude_control,t_log_controle.gps_longitude_control,t_log_controle.ref_fiche_controle,t_log_controle.chef_equipe_control,t_log_controle.is_draft_control,t_log_controle.approbation_control,t_log_controle.id_organisme_control,t_log_controle.ref_fiche_identification,t_log_controle.ref_site_controle,t_log_controle.date_controle,t_log_controle.controleur,t_main_data.cvs_id ,t_log_controle.numero_serie_cpteur,DATE_FORMAT(t_log_controle.date_controle,'%d/%m/%Y %H:%i:%S')  as date_controle_fr,t_log_controle.etat_fraude,t_log_controle.type_fraude,t_log_controle.cas_de_fraude,t_log_controle.photo_compteur,t_log_controle.numero_serie_cpteur,t_log_controle.marque_compteur,t_log_controle.marque_autre,t_log_controle.type_cpteur,Concat(coalesce(identite_client.nom,''),' ',coalesce(identite_client.postnom,''),' ',coalesce(identite_client.prenom,'')) as nom_client_blue, coalesce(identite_client.phone_number,'-') as phone_client_blue,t_main_data.adresse_id,t_param_cvs.libelle,e_quartier.libelle as quartier,e_commune.libelle as commune,t_controleur.nom_utilisateur,t_controleur.nom_complet,t_controleur.code_utilisateur,t_param_organisme.denomination,t_main_data.is_draft FROM t_log_controle INNER JOIN t_main_data ON t_log_controle.ref_fiche_identification = t_main_data.id_  INNER JOIN t_param_cvs ON t_param_cvs.`code` = t_main_data.cvs_id INNER JOIN t_log_adresses ON t_main_data.adresse_id = t_log_adresses.id INNER JOIN t_param_adresse_entity AS e_quartier ON t_log_adresses.quartier_id = e_quartier.`code` INNER JOIN t_param_adresse_entity AS e_commune  ON t_log_adresses.commune_id = e_commune.`code` 
-INNER JOIN t_param_adresse_entity AS e_ville ON t_log_adresses.ville_id = e_ville.`code` 
-INNER JOIN t_utilisateurs as t_controleur ON t_log_controle.controleur = t_controleur.code_utilisateur INNER JOIN t_param_organisme ON t_main_data.id_equipe_identification = t_param_organisme.ref_organisme INNER JOIN t_param_adresse_entity AS e_avenue ON t_log_adresses.avenue = e_avenue.`code`  INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id  WHERE ((t_log_controle.ref_fiche_controle LIKE :begin_search_term or t_log_controle.ref_fiche_controle LIKE :search_term ) or t_log_controle.numero_serie_cpteur Like :search_term or Concat(identite_client.nom,' ',identite_client.postnom,' ',identite_client.prenom) Like :search_term  OR e_ville.libelle Like :search_term OR e_commune.libelle Like :search_term OR e_quartier.libelle Like :search_term OR e_avenue.libelle Like :search_term OR t_controleur.nom_complet  Like :search_term OR identite_client.phone_number Like :search_term OR t_main_data.p_a Like :search_term OR t_main_data.id_ Like :search_term OR t_log_adresses.numero Like :search_term OR t_param_organisme.denomination Like :search_term OR t_param_cvs.libelle Like :search_term OR DATE_FORMAT(t_log_controle.date_controle,'%d/%m/%Y') Like :search_term)  and   t_log_controle.annule=" . $this->is_valid  . $filtre . $user_filtre . " ORDER BY t_log_controle.ref_fiche_controle ASC ,t_log_controle.date_controle desc LIMIT :from, :offset";
-		$stmt = $this->connection->prepare($query);
-		$search_term = "%{$search_term}%";
-		$begin_search_term = "{$search_term}%";
-		$stmt->bindParam(':begin_search_term', $begin_search_term);
-		$stmt->bindParam(':search_term', $search_term);
-		$stmt->bindParam(':from', $from_record_num, PDO::PARAM_INT);
-		$stmt->bindParam(':offset', $records_per_page, PDO::PARAM_INT);
-		$stmt->execute();
-		return $stmt;
+		$ou = $this->journalCondition($filtre, $this->GetUserFilter($user_context)) . ' AND ' . $this->journalRecherche($search_term);
+		return ListeRapide::pageRecherche($this->connection, $this->journal(), $ou, [':search_term' => "%{$search_term}%"], $from_record_num, $records_per_page);
 	}
 
 	public function countAll_BySearch($search_term, $user_context, $filtre)
 	{
-		$user_filtre = $this->GetUserFilter($user_context);
-		$query = "SELECT STRAIGHT_JOIN COUNT(*) as total_rows FROM t_log_controle INNER JOIN t_main_data ON t_log_controle.ref_fiche_identification = t_main_data.id_  INNER JOIN t_param_cvs ON t_param_cvs.`code` = t_main_data.cvs_id INNER JOIN t_log_adresses ON t_main_data.adresse_id = t_log_adresses.id INNER JOIN t_param_adresse_entity AS e_quartier ON t_log_adresses.quartier_id = e_quartier.`code` INNER JOIN t_param_adresse_entity AS e_commune  ON t_log_adresses.commune_id = e_commune.`code` 
-INNER JOIN t_param_adresse_entity AS e_ville ON t_log_adresses.ville_id = e_ville.`code` 
-INNER JOIN t_utilisateurs as t_controleur ON t_log_controle.controleur = t_controleur.code_utilisateur INNER JOIN t_param_organisme ON t_main_data.id_equipe_identification = t_param_organisme.ref_organisme INNER JOIN t_param_adresse_entity AS e_avenue ON t_log_adresses.avenue = e_avenue.`code`  INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id  WHERE (t_log_controle.ref_fiche_controle Like :search_term or t_log_controle.numero_serie_cpteur Like :search_term or Concat(coalesce(identite_client.nom,''),' ',coalesce(identite_client.postnom,''),' ',coalesce(identite_client.prenom,'')) Like :search_term  OR e_ville.libelle Like :search_term OR e_commune.libelle Like :search_term OR e_quartier.libelle Like :search_term OR e_avenue.libelle Like :search_term OR t_controleur.nom_complet  Like :search_term OR identite_client.phone_number Like :search_term OR t_main_data.p_a Like :search_term OR t_main_data.id_ Like :search_term OR t_log_adresses.numero Like :search_term OR t_param_organisme.denomination Like :search_term OR t_param_cvs.libelle Like :search_term OR DATE_FORMAT(t_log_controle.date_controle,'%d/%m/%Y') Like :search_term)    and t_log_controle.annule=" . $this->is_valid  . $filtre . $user_filtre;
-		$stmt = $this->connection->prepare($query);
-		$search_term = "%{$search_term}%";
-		$stmt->bindParam(':search_term', $search_term);
-		$stmt->execute();
-		$row = $stmt->fetch(PDO::FETCH_ASSOC);
-		return $row['total_rows'];
+		$ou = $this->journalCondition($filtre, $this->GetUserFilter($user_context)) . ' AND ' . $this->journalRecherche($search_term);
+		return ListeRapide::totalRecherche($this->connection, $this->journal(), $ou, [':search_term' => "%{$search_term}%"]);
 	}
-
-
-
 
 	public function search_advanced($du, $au, $search_term, $from_record_num, $records_per_page, $user_context, $filtre)
 	{
-		$user_filtre = $this->GetUserFilter($user_context);
-		$query = "SELECT STRAIGHT_JOIN t_log_controle.gps_latitude_control,t_log_controle.gps_longitude_control,t_log_controle.ref_fiche_controle,t_log_controle.chef_equipe_control,t_log_controle.is_draft_control,t_log_controle.approbation_control,t_log_controle.id_organisme_control,t_log_controle.ref_fiche_identification,t_log_controle.ref_site_controle,t_log_controle.date_controle,t_log_controle.controleur,t_main_data.cvs_id ,t_log_controle.numero_serie_cpteur,DATE_FORMAT(t_log_controle.date_controle,'%d/%m/%Y %H:%i:%S')  as date_controle_fr,t_log_controle.etat_fraude,t_log_controle.type_fraude,t_log_controle.cas_de_fraude,t_log_controle.photo_compteur,t_log_controle.numero_serie_cpteur,t_log_controle.marque_compteur,t_log_controle.marque_autre,t_log_controle.type_cpteur,Concat(coalesce(identite_client.nom,''),' ',coalesce(identite_client.postnom,''),' ',coalesce(identite_client.prenom,'')) as nom_client_blue, coalesce(identite_client.phone_number,'-') as phone_client_blue,t_main_data.adresse_id,t_param_cvs.libelle,e_quartier.libelle as quartier,e_commune.libelle as commune,t_controleur.nom_utilisateur,t_controleur.nom_complet,t_controleur.code_utilisateur,t_param_organisme.denomination,t_main_data.is_draft FROM t_log_controle INNER JOIN t_main_data ON t_log_controle.ref_fiche_identification = t_main_data.id_  INNER JOIN t_param_cvs ON t_param_cvs.`code` = t_main_data.cvs_id INNER JOIN t_log_adresses ON t_main_data.adresse_id = t_log_adresses.id INNER JOIN t_param_adresse_entity AS e_quartier ON t_log_adresses.quartier_id = e_quartier.`code` INNER JOIN t_param_adresse_entity AS e_commune  ON t_log_adresses.commune_id = e_commune.`code` 
-INNER JOIN t_param_adresse_entity AS e_ville ON t_log_adresses.ville_id = e_ville.`code` 
-INNER JOIN t_utilisateurs as t_controleur ON t_log_controle.controleur = t_controleur.code_utilisateur INNER JOIN t_param_organisme ON t_main_data.id_equipe_identification = t_param_organisme.ref_organisme INNER JOIN t_param_adresse_entity AS e_avenue ON t_log_adresses.avenue = e_avenue.`code`  INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id  WHERE ((t_log_controle.ref_fiche_controle LIKE :begin_search_term OR t_log_controle.ref_fiche_controle LIKE :search_term) or t_log_controle.numero_serie_cpteur Like :search_term or Concat(coalesce(identite_client.nom,''),' ',coalesce(identite_client.postnom,''),' ',coalesce(identite_client.prenom,'')) Like :search_term  OR e_ville.libelle Like :search_term OR e_commune.libelle Like :search_term OR e_quartier.libelle Like :search_term OR e_avenue.libelle Like :search_term OR t_controleur.nom_complet  Like :search_term OR identite_client.phone_number Like :search_term OR t_main_data.p_a Like :search_term OR t_main_data.id_ Like :search_term OR t_log_adresses.numero Like :search_term OR t_param_organisme.denomination Like :search_term OR t_param_cvs.libelle Like :search_term OR DATE_FORMAT(t_log_controle.date_controle,'%d/%m/%Y') Like :search_term)  and (DATE_FORMAT(t_log_controle.date_controle,'%Y-%m-%d')  between :du and :au)  and t_log_controle.annule=" . $this->is_valid  . $filtre . $user_filtre . " ORDER BY t_log_controle.ref_fiche_controle ASC ,t_log_controle.date_controle desc LIMIT :from, :offset";
-		$stmt = $this->connection->prepare($query);
-		$search_term = "%{$search_term}%";
-		$begin_search_term = "{$search_term}%";
-		$stmt->bindParam(':begin_search_term', $begin_search_term);
-		$stmt->bindParam(':search_term', $search_term);
-		$stmt->bindParam(':from', $from_record_num, PDO::PARAM_INT);
-		$stmt->bindParam(':offset', $records_per_page, PDO::PARAM_INT);
-		$stmt->bindParam(':du', $du);
-		$stmt->bindParam(':au', $au);
-		$stmt->execute();
-		return $stmt;
+		[$ou, $valeurs] = $this->journalEntreDates($du, $au, $user_context, $filtre);
+		$ou .= ' AND ' . $this->journalRecherche($search_term);
+		return ListeRapide::pageRecherche($this->connection, $this->journal(), $ou, $valeurs + [':search_term' => "%{$search_term}%"], $from_record_num, $records_per_page);
 	}
-
 
 	public function countAll_BySearch_advanced($du, $au, $search_term, $user_context, $filtre)
 	{
-		$user_filtre = $this->GetUserFilter($user_context);
-		$query = "SELECT STRAIGHT_JOIN COUNT(*) as total_rows  FROM t_log_controle INNER JOIN t_main_data ON t_log_controle.ref_fiche_identification = t_main_data.id_  INNER JOIN t_param_cvs ON t_param_cvs.`code` = t_main_data.cvs_id INNER JOIN t_log_adresses ON t_main_data.adresse_id = t_log_adresses.id INNER JOIN t_param_adresse_entity AS e_quartier ON t_log_adresses.quartier_id = e_quartier.`code` INNER JOIN t_param_adresse_entity AS e_commune  ON t_log_adresses.commune_id = e_commune.`code` 
-INNER JOIN t_param_adresse_entity AS e_ville ON t_log_adresses.ville_id = e_ville.`code` 
-INNER JOIN t_utilisateurs as t_controleur ON t_log_controle.controleur = t_controleur.code_utilisateur INNER JOIN t_param_organisme ON t_main_data.id_equipe_identification = t_param_organisme.ref_organisme INNER JOIN t_param_adresse_entity AS e_avenue ON t_log_adresses.avenue = e_avenue.`code`  INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id  WHERE (t_log_controle.ref_fiche_controle Like :search_term or t_log_controle.numero_serie_cpteur Like :search_term or  Concat(coalesce(identite_client.nom,''),' ',coalesce(identite_client.postnom,''),' ',coalesce(identite_client.prenom,'')) Like :search_term   OR e_ville.libelle Like :search_term OR e_commune.libelle Like :search_term OR e_quartier.libelle Like :search_term OR e_avenue.libelle Like :search_term OR t_controleur.nom_complet  Like :search_term OR identite_client.phone_number Like :search_term OR t_main_data.p_a Like :search_term OR t_main_data.id_ Like :search_term OR t_log_adresses.numero Like :search_term OR t_param_organisme.denomination Like :search_term OR t_param_cvs.libelle Like :search_term OR DATE_FORMAT(t_log_controle.date_controle,'%d/%m/%Y') Like :search_term)  and (DATE_FORMAT(t_log_controle.date_controle,'%Y-%m-%d')  between :du and :au)  and t_log_controle.annule=" . $this->is_valid  . $filtre . $user_filtre;
-		$stmt = $this->connection->prepare($query);
-		$search_term = "%{$search_term}%";
-		$stmt->bindParam(':search_term', $search_term);
-		$stmt->bindParam(':du', $du);
-		$stmt->bindParam(':au', $au);
-		$stmt->execute();
-		$row = $stmt->fetch(PDO::FETCH_ASSOC);
-		return $row['total_rows'];
+		[$ou, $valeurs] = $this->journalEntreDates($du, $au, $user_context, $filtre);
+		$ou .= ' AND ' . $this->journalRecherche($search_term);
+		return ListeRapide::totalRecherche($this->connection, $this->journal(), $ou, $valeurs + [':search_term' => "%{$search_term}%"]);
 	}
-
-
 
 	public function search_advanced_DateOnly($du, $au, $from_record_num, $records_per_page, $user_context, $filtre)
 	{
-		$user_filtre = $this->GetUserFilter($user_context);
-		$query = "SELECT STRAIGHT_JOIN t_log_controle.gps_latitude_control,t_log_controle.gps_longitude_control,t_log_controle.ref_fiche_controle,t_log_controle.chef_equipe_control,t_log_controle.is_draft_control,t_log_controle.approbation_control,t_log_controle.id_organisme_control,t_log_controle.ref_fiche_identification,t_log_controle.ref_site_controle,t_log_controle.date_controle,t_log_controle.controleur,t_main_data.cvs_id ,t_log_controle.numero_serie_cpteur,DATE_FORMAT(t_log_controle.date_controle,'%d/%m/%Y %H:%i:%S')  as date_controle_fr,t_log_controle.etat_fraude,t_log_controle.type_fraude,t_log_controle.cas_de_fraude,t_log_controle.photo_compteur,t_log_controle.numero_serie_cpteur,t_log_controle.marque_compteur,t_log_controle.marque_autre,t_log_controle.type_cpteur, Concat(coalesce(identite_client.nom,''),' ',coalesce(identite_client.postnom,''),' ',coalesce(identite_client.prenom,'')) as nom_client_blue, coalesce(identite_client.phone_number,'-') as phone_client_blue,t_main_data.adresse_id,t_param_cvs.libelle,e_quartier.libelle as quartier,e_commune.libelle as commune,t_controleur.nom_utilisateur,t_controleur.nom_complet,t_controleur.code_utilisateur,t_param_organisme.denomination,t_main_data.is_draft FROM t_log_controle INNER JOIN t_main_data ON t_log_controle.ref_fiche_identification = t_main_data.id_  INNER JOIN t_param_cvs ON t_param_cvs.`code` = t_main_data.cvs_id INNER JOIN t_log_adresses ON t_main_data.adresse_id = t_log_adresses.id INNER JOIN t_param_adresse_entity AS e_quartier ON t_log_adresses.quartier_id = e_quartier.`code` INNER JOIN t_param_adresse_entity AS e_commune  ON t_log_adresses.commune_id = e_commune.`code` 
-INNER JOIN t_param_adresse_entity AS e_ville ON t_log_adresses.ville_id = e_ville.`code` 
-INNER JOIN t_utilisateurs as t_controleur ON t_log_controle.controleur = t_controleur.code_utilisateur INNER JOIN t_param_organisme ON t_main_data.id_equipe_identification = t_param_organisme.ref_organisme INNER JOIN t_param_adresse_entity AS e_avenue ON t_log_adresses.avenue = e_avenue.`code` INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id  WHERE (DATE_FORMAT(t_log_controle.date_controle,'%Y-%m-%d')  between :du and :au) and t_log_controle.annule=" . $this->is_valid  . $filtre . $user_filtre . "  ORDER BY t_log_controle.date_controle desc LIMIT :from, :offset";
-		$stmt = $this->connection->prepare($query);
-		$stmt->bindParam(':du', $du);
-		$stmt->bindParam(':au', $au);
-		$stmt->bindParam(':from', $from_record_num, PDO::PARAM_INT);
-		$stmt->bindParam(':offset', $records_per_page, PDO::PARAM_INT);
-		$stmt->execute();
-		return $stmt;
+		[$ou, $valeurs] = $this->journalEntreDates($du, $au, $user_context, $filtre);
+		return ListeRapide::page($this->connection, $this->journal(), $ou, $valeurs, $from_record_num, $records_per_page);
 	}
-
-
 
 	public function countAll_BySearch_advanced_DateOnly($du, $au, $user_context, $filtre)
 	{
-		$user_filtre = $this->GetUserFilter($user_context);
-		$query = "SELECT STRAIGHT_JOIN COUNT(*) as total_rows FROM t_log_controle INNER JOIN t_main_data ON t_log_controle.ref_fiche_identification = t_main_data.id_  INNER JOIN t_param_cvs ON t_param_cvs.`code` = t_main_data.cvs_id INNER JOIN t_log_adresses ON t_main_data.adresse_id = t_log_adresses.id INNER JOIN t_param_adresse_entity AS e_quartier ON t_log_adresses.quartier_id = e_quartier.`code` INNER JOIN t_param_adresse_entity AS e_commune  ON t_log_adresses.commune_id = e_commune.`code` 
-INNER JOIN t_param_adresse_entity AS e_ville ON t_log_adresses.ville_id = e_ville.`code` 
-INNER JOIN t_utilisateurs as t_controleur ON t_log_controle.controleur = t_controleur.code_utilisateur INNER JOIN t_param_organisme ON t_main_data.id_equipe_identification = t_param_organisme.ref_organisme INNER JOIN t_param_adresse_entity AS e_avenue ON t_log_adresses.avenue = e_avenue.`code` INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id  WHERE (DATE_FORMAT(t_log_controle.date_controle,'%Y-%m-%d')  between :du and :au) and t_log_controle.annule=" . $this->is_valid . $filtre . $user_filtre;
-		$stmt = $this->connection->prepare($query);
-		$stmt->bindParam(':du', $du);
-		$stmt->bindParam(':au', $au);
-		$stmt->execute();
-		$row = $stmt->fetch(PDO::FETCH_ASSOC);
-		return $row['total_rows'];
+		[$ou, $valeurs] = $this->journalEntreDates($du, $au, $user_context, $filtre);
+		return ListeRapide::total($this->connection, $this->journal(), $ou, $valeurs);
 	}
+
+	private function journalEntreDates($du, $au, $user_context, $filtre)
+	{
+		$ou = $this->journalCondition($filtre, $this->GetUserFilter($user_context)) . ' AND ' . ListeRapide::entreDates('t_log_controle.date_controle');
+		return [$ou, [':du' => $du, ':au' => $au]];
+	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

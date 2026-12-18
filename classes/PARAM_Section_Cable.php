@@ -24,9 +24,9 @@ class PARAM_Section_Cable
   {
     $query = "INSERT INTO " . $this->table_name . "  SET code=:code,libelle=:libelle,n_user_create=:n_user_create,datesys=:datesys";
     $stmt = $this->connection->prepare($query);
-    $this->code = strip_tags($this->code);
-    $this->libelle = strip_tags($this->libelle);
-    $this->n_user_create = strip_tags($this->n_user_create);
+    $this->code = strip_tags((string)$this->code);
+    $this->libelle = strip_tags((string)$this->libelle);
+    $this->n_user_create = strip_tags((string)$this->n_user_create);
     $this->datesys = date("Y-m-d H:i:s");
 
     $stmt->bindParam(":code", $this->code);
@@ -49,9 +49,9 @@ class PARAM_Section_Cable
   {
     $query = "Update " . $this->table_name . "  SET libelle=:libelle,n_user_update=:n_user_update,date_update=:date_update where code=:code";
     $stmt = $this->connection->prepare($query);
-    $this->code = strip_tags($this->code);
-    $this->libelle = strip_tags($this->libelle);
-    $this->n_user_create = strip_tags($this->n_user_create);
+    $this->code = strip_tags((string)$this->code);
+    $this->libelle = strip_tags((string)$this->libelle);
+    $this->n_user_create = strip_tags((string)$this->n_user_create);
     $this->datesys = date("Y-m-d H:i:s");
 
     $stmt->bindParam(":code", $this->code);
@@ -74,8 +74,8 @@ class PARAM_Section_Cable
   {
     $query = "Delete From " . $this->table_name . " where code=:code";
     $stmt = $this->connection->prepare($query);
-    $this->code = strip_tags($this->code);
-    $this->n_user_create = strip_tags($this->n_user_create);
+    $this->code = strip_tags((string)$this->code);
+    $this->n_user_create = strip_tags((string)$this->n_user_create);
     $this->datesys = date("Y-m-d H:i:s");
     $stmt->bindParam(":code", $this->code);
     if ($stmt->execute()) {
@@ -93,7 +93,7 @@ class PARAM_Section_Cable
   {
     $query = "SELECT * FROM " . $this->table_name . " WHERE code = ? 	LIMIT 0,1";
     $stmt = $this->connection->prepare($query);
-    $this->code = strip_tags($this->code);
+    $this->code = strip_tags((string)$this->code);
     $stmt->bindParam(1, $this->code);
     $stmt->execute();
     $row = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -103,7 +103,7 @@ class PARAM_Section_Cable
   {
     $query = "SELECT * FROM " . $this->table_name . " WHERE code = ? 	LIMIT 0,1";
     $stmt = $this->connection->prepare($query);
-    $this->code = strip_tags($this->code);
+    $this->code = strip_tags((string)$this->code);
     $stmt->bindParam(1, $this->code);
     $stmt->execute();
     $row = $stmt->fetch(PDO::FETCH_ASSOC);

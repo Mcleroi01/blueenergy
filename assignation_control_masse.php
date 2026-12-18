@@ -1,6 +1,6 @@
 <?php
 // session_start(); 
-$mnu_title = "Assignation Directe pour Contrôle";
+$mnu_title = "Assignation directe pour contrôle";
 $page_title = "Assignation Directe pour Contrôle";
 $active = "assignation_control_masse";
 $parambase = "";
@@ -80,32 +80,14 @@ $utilisateur->readOne();
 					<div class="col-lg-12 pl-0 grid-margin stretch-card">
 						<div class="card">
 							<div class="card-body">
-								<div class="page-header flex-wrap">
-									<h4 class="mb-0">Liste des compteurs pour contrôle
-										<span class="pl-0 h6 pl-sm-2 text-muted d-inline-block"></span>
-									</h4>
-								</div>
-
-								<div class="page-header flex-wrap">
-									<!--	<form method="post" action="reporting/journal_caisse.php" target="blank">  -->
-									<form id="frm_main_rep_inpp" method="post" enctype="multipart/form-data">
-										<div class="row">
-											<div class="col-xl-9 col-lg-9 col-md-9 col-sm-12 col-12 mb-2 ">
-												<label>*.XLSX </label>
-												<div class="form-group">
-													<input class="form-control" type="file" name="file" required />
-												</div>
-											</div>
-
-											<div class="col-xl-3 col-lg-3 col-md-3 col-sm-12 col-12 mt-4">
-												<button type="button" name="search" id="btn_import_rep_inpp" class="btn btn-primary pr-1 pl-1">
-													<i class="fas fa-sync text-white mr-2"></i>Importer</button>
-											</div>
-
-
-										</div>
-									</form>
-								</div>
+								<div class="pt-bloc-titre"><?php echo Ui::pastille('file-excel'); ?>Liste des compteurs pour contrôle</div>
+								<form id="frm_main_rep_inpp" class="pt-filtres" method="post" enctype="multipart/form-data">
+									<div class="form-group est-large">
+										<label for="fichier">Fichier Excel (.xlsx)</label>
+										<input class="form-control" id="fichier" type="file" name="file" required />
+									</div>
+									<button type="button" name="search" id="btn_import_rep_inpp" class="btn btn-primary"><?php echo Ui::icone('cloud-upload-alt'); ?>Importer</button>
+								</form>
 							</div>
 						</div>
 					</div>
@@ -213,7 +195,7 @@ $utilisateur->readOne();
 							var assigned = result.assigned_list || [];
 							var errors = result.error_list || [];
 							var nbErr = (result.nbre_error || 0) - (result.nbre_warning || 0);
-							var str_log = '<div class="container py-4"><h4 class="text-center text-uppercase">DETAIL IMPORTATION</h4>';
+							var str_log = '<div class="container py-4"><h4 class="text-center">Détail de l\'importation</h4>';
 							if (result.error == 1) {
 								str_log += '<div class="alert alert-danger">' + esc(result.message) + '</div>';
 							}

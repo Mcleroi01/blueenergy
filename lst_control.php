@@ -8,7 +8,7 @@ ADD COLUMN `access_au_module_deux` int(1) NULL DEFAULT 0 AFTER `id_organisme_chi
 // session_start();
 $mnu_title = "Contrôles";
 $page_title = "Liste des contrôles";
-$home_page = "dashboard.php";
+$home_page = "accueil.php";
 $active = "lst_control";
 $parambase = "";
 header('Content-type: text/html;charset=utf-8');
@@ -380,7 +380,7 @@ $utilisateur->readOne();
 								<div class="row">
 									<div class="col-sm-6">
 										<div class="h5 font-weight-bold text-primary"> Journal des contrôles</div>
-										<div id="record_count" class="font-semi-bold" style="color:#5e6e82;font-size:16px">
+										<div id="record_count" class="font-semi-bold" style="color:var(--encre-2);font-size:16px">
 											- </div>
 									</div>
 
@@ -559,7 +559,7 @@ $utilisateur->readOne();
 						<!-- ============================================================== -->
 						<div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
 							<div class="card">
-								<h5 class="card-header">INFORMATIONS GENERALES</h5>
+								<h5 class="card-header">Informations générales</h5>
 								<div class="row">
 
 									<div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">
@@ -567,25 +567,25 @@ $utilisateur->readOne();
 											<div class="card-body">
 
 												<div class="form-group">
-													<label>N° COMPTEUR</label>
+													<label>N° compteur</label>
 													<div class="input-group" style="width: 100%;">
 														<input type="text" class="form-control pull-right" id="num_compteur_actuel" disabled>
 													</div>
 												</div>
 												<!-- <div class="form-group">
-												<label>REFERENCE FICHE D'IDENTIFICATION</label>
+												<label>Référence fiche d'identification</label>
 												<div class="input-group"  style="width: 100%;" >  -->
 												<input type="hidden" class="form-control pull-right" name="ref_identific" id="ref_identific" readOnly>
 												<!--	</div>                
 											</div> -->
 												<div class="form-group">
-													<label>NOM DU PROPRIETAIRE (Identité sur la facture SNEL)</label>
+													<label>Nom du propriétaire (Identité sur la facture SNEL)</label>
 													<div class="input-group" style="width: 100%;">
 														<input type="text" class="form-control pull-right" id="nom_responsable_inst" disabled>
 													</div>
 												</div>
 												<div class="form-group">
-													<label>NOM DU LOCATAIRE (ou Ménage à connecté)</label>
+													<label>Nom du locataire (ou Ménage à connecté)</label>
 													<div class="input-group" style="width: 100%;">
 														<input type="text" class="form-control pull-right" id="nom_abonne" disabled>
 													</div>
@@ -598,20 +598,20 @@ $utilisateur->readOne();
 										<div class="card">
 											<div class="card-body">
 												<div class="form-group">
-													<label>DATE INSTALLATION</label>
+													<label>Date installation</label>
 													<div class="input-group" style="width: 100%;">
 														<input type="text" class="form-control pull-right" id="date_identification_inst" disabled>
 													</div>
 												</div>
 												<div class="form-group">
-													<label>ADRESSE</label>
+													<label>Adresse</label>
 													<div class="input-group" style="width: 100%;">
 														<textarea class="form-control pull-right" id="adresse_inst" disabled></textarea>
 													</div>
 												</div>
 
 												<div class="form-group">
-													<label>ACCESSIBILITE CLIENT</label>
+													<label>Accessibilité client</label>
 													<select class='form-control select2' style='width: 100%;' name='accessibility_client' id='accessibility_client' required>
 														<option selected='selected' disabled>Veuillez préciser</option>
 														<?php
@@ -673,7 +673,7 @@ $utilisateur->readOne();
 										<div class="card">
 											<div class="card-body">
 												<div class="form-group">
-													<label>TARIF</label>
+													<label>Tarif</label>
 													<div class="input-group" style="width: 100%;">
 														<input type="text" class="form-control pull-right" id="tarif_identif" disabled>
 													</div>
@@ -685,7 +685,7 @@ $utilisateur->readOne();
 									<div class="card">
 										<div class="card-body">  
 											<div class="form-group"> 
-												<label>MARQUE COMPTEUR</label>
+												<label>Marque compteur</label>
 												<div class="input-group"  style="width: 100%;" > 
 													<input type="text" class="form-control pull-right" id="marque_compteur_inst" disabled>
 												</div>                
@@ -706,14 +706,14 @@ $utilisateur->readOne();
 						<!-- ============================================================== -->
 						<div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
 							<div class="card">
-								<h5 class="card-header">INFORMATIONS SUR LE COMPTEUR</h5>
+								<h5 class="card-header">Compteur</h5>
 								<div class="row">
 
 									<div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">
 										<div class="card">
 											<div class="card-body">
 												<div class="form-group">
-													<label>PRESENCE COMPTEUR</label>
+													<label>Présence compteur</label>
 													<div class="input-group" style="width: 100%;">
 														<select class='form-control select2' style='width: 100%;' name='presence_inverseur' id='presence_inverseur' required>
 															<option selected='selected' disabled> </option>
@@ -728,7 +728,7 @@ $utilisateur->readOne();
 												</div>
 
 												<div class="form-group">
-													<label>CLAVIER DEPORTE</label>
+													<label>Clavier déporté</label>
 													<select class='form-control select2' style='width: 100%;' name='clavier_deporter' id='clavier_deporter' required>
 														<option selected='selected' disabled> </option>
 														<?php
@@ -740,7 +740,7 @@ $utilisateur->readOne();
 													</select>
 												</div>
 												<div class="form-group">
-													<label>NUMERO DE SERIE</label>
+													<label>Numéro de série</label>
 													<div class="input-group" style="width: 100%;">
 														<input type="text" disabled class="form-control pull-right allow-numeric" name="numero_serie_cpteur" id="numero_serie_cpteur" required>
 														<div class="input-group-text" id="add_on_du"><a id="verify_compteur" href="#" class="icon"><i class="fas fa-search"></i></a>
@@ -748,7 +748,7 @@ $utilisateur->readOne();
 													</div>
 												</div>
 												<div class="form-group">
-													<label>MARQUE DU COMPTEUR</label>
+													<label>Marque du compteur</label>
 													<div class="input-group" style="width: 100%;">
 														<select class='form-control select2' style='width: 100%;' name='marque_compteur' id='marque_compteur' required>
 															<option selected='selected' disabled> </option>
@@ -762,7 +762,7 @@ $utilisateur->readOne();
 													</div>
 												</div>
 												<div class="form-group">
-													<label>TYPE COMPTEUR</label>
+													<label>Type compteur</label>
 													<select class='form-control select2' style='width: 100%;' name='type_cpteur' id='type_cpteur' required>
 														<option selected='selected' disabled> </option>
 														<?php
@@ -782,7 +782,7 @@ $utilisateur->readOne();
 									<div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">
 										<div class="card">
 											<div class="card-body">													<div class="form-group">
-														<label>PHOTO COMPTEUR</label>
+														<label>Photo compteur</label>
 														<div class="multi-image-container" id="container_photo_compteur">
 															<div class="multi-image-slots">
 																<div class="image-slot" data-index="0">
@@ -806,7 +806,7 @@ $utilisateur->readOne();
 									<div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12" id="bloc_photo_avant_ctl">
 										<div class="card">
 											<div class="card-body">													<div class="form-group">
-														<label>PHOTO AVANT CONTROLE</label>
+														<label>Photo avant contrôle</label>
 
 
 
@@ -834,7 +834,7 @@ $utilisateur->readOne();
 									<div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12" id="bloc_photo_after_ctl">
 										<div class="card">
 											<div class="card-body">													<div class="form-group">
-														<label>PHOTO APRES CONTROLE</label>
+														<label>Photo après contrôle</label>
 														<div class="multi-image-container" id="container_photo_apres_control">
 															<div class="multi-image-slots">
 																<div class="image-slot" data-index="0">
@@ -860,7 +860,7 @@ $utilisateur->readOne();
 									<div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12" id="bloc_photo_sceller_un">
 										<div class="card">
 											<div class="card-body">													<div class="form-group">
-														<label>PHOTO SCELLE 1</label>
+														<label>Photo scellé 1</label>
 														<div class="multi-image-container" id="container_photo_sceller_un">
 															<div class="multi-image-slots">
 																<div class="image-slot" data-index="0">
@@ -885,7 +885,7 @@ $utilisateur->readOne();
 									<div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12" id="bloc_photo_scelle_deux">
 										<div class="card">
 											<div class="card-body">													<div class="form-group">
-														<label>PHOTO SCELLE 2</label>
+														<label>Photo scellé 2</label>
 														<div class="multi-image-container" id="container_photo_sceller_deux">
 															<div class="multi-image-slots">
 																<div class="image-slot" data-index="0">
@@ -916,7 +916,7 @@ $utilisateur->readOne();
 											<div class="card-body">
 
 												<div class="form-group">
-													<label>DERNIER SCELLE COFFRET</label>
+													<label>Dernier scellé coffret</label>
 													<div class="input-group" style="width: 100%;">
 														<input type="text" class="form-control pull-right" name="dernier_sceller_coffret" id="dernier_sceller_coffret" readOnly>
 													</div>
@@ -928,7 +928,7 @@ $utilisateur->readOne();
 										<div class="card">
 											<div class="card-body">
 												<div class="form-group">
-													<label>DERNIER SCELLE COMPTEUR</label>
+													<label>Dernier scellé compteur</label>
 													<div class="input-group" style="width: 100%;">
 														<input type="text" class="form-control pull-right" name="dernier_sceller_compteur" id="dernier_sceller_compteur" readOnly>
 													</div>
@@ -945,7 +945,7 @@ $utilisateur->readOne();
 									<!-- ============================================================== -->
 									<div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">
 										<div class="card">
-											<h5 class="card-header">SCELLES TROUVES</h5>
+											<h5 class="card-header">Scellés trouvés</h5>
 											<div class="card-body">
 
 												<div class="form-group">
@@ -954,13 +954,13 @@ $utilisateur->readOne();
 													</label>
 												</div>
 												<div class="form-group">
-													<label>SCELLE COFFRET</label>
+													<label>Scellé coffret</label>
 													<div class="input-group" style="width: 100%;">
 														<input type="text" class="form-control pull-right allow-numeric" name="scelle_coffret_existant" id="scelle_coffret_existant">
 													</div>
 												</div>
 												<div class="form-group">
-													<label>SCELLE COMPTEUR</label>
+													<label>Scellé compteur</label>
 													<div class="input-group" style="width: 100%;">
 														<input type="text" class="form-control pull-right allow-numeric" name="scelle_cpt_existant" id="scelle_cpt_existant">
 													</div>
@@ -979,16 +979,16 @@ $utilisateur->readOne();
 									<!-- ============================================================== -->
 									<div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">
 										<div class="card">
-											<h5 class="card-header">SCELLES POSES PAR LE CONTROLEUR</h5>
+											<h5 class="card-header">Scellés posés par le contrôleur</h5>
 											<div class="card-body">
 												<div class="form-group">
-													<label>SCELLE COFFRET</label>
+													<label>Scellé coffret</label>
 													<div class="input-group" style="width: 100%;">
 														<input type="text" class="form-control pull-right allow-numeric" name="scelle_coffret_poser" id="scelle_coffret_poser">
 													</div>
 												</div>
 												<div class="form-group">
-													<label>SCELLE COMPTEUR</label>
+													<label>Scellé compteur</label>
 													<div class="input-group" style="width: 100%;">
 														<input type="text" class="form-control pull-right allow-numeric" name="scelle_compteur_poser" id="scelle_compteur_poser">
 													</div>
@@ -1015,14 +1015,14 @@ $utilisateur->readOne();
 						<!-- ============================================================== -->
 						<div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
 							<div class="card">
-								<h5 class="card-header">EXAMEN DU RACCORDEMENT </h5>
+								<h5 class="card-header">Examen du raccordement</h5>
 								<div class="row">
 
 									<div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">
 										<div class="card">
 											<div class="card-body">
 												<div class="form-group">
-													<label>TYPE RACCORDEMENT</label>
+													<label>Type raccordement</label>
 													<div class="input-group" style="width: 100%;">
 														<select class='form-control select2' style='width: 100%;' name='type_raccordement' id='type_raccordement' required>
 															<option selected='selected' disabled> </option>
@@ -1038,13 +1038,13 @@ $utilisateur->readOne();
 												</div>
 
 												<div class="form-group">
-													<label>NOMBRE D'ARRIVEES</label>
+													<label>Nombre d'arrivées</label>
 													<div class="input-group" style="width: 100%;">
 														<input type="number" class="form-control pull-right allow-numeric" name="nbre_arrived" id="nbre_arrived">
 													</div>
 												</div>
 												<div class="form-group">
-													<label>SECTION CABLE ARRIVEE</label>
+													<label>Section câble arrivée</label>
 													<div class="input-group" style="width: 100%;">
 														<select class='form-control select2' style='width: 100%;' name='section_cable_arrived' id='section_cable_arrived' required>
 															<option selected='selected' disabled>Veuillez préciser</option>
@@ -1074,7 +1074,7 @@ $utilisateur->readOne();
 											<div class="card-body">
 
 												<div class="form-group">
-													<label>PAR WIFI/CPL</label>
+													<label>Par WIFI/CPL</label>
 													<div class="input-group" style="width: 100%;">
 														<select class='form-control select2' style='width: 100%;' name='par_wifi_cpl' id='par_wifi_cpl'>
 															<option selected='selected' disabled> </option>
@@ -1089,7 +1089,7 @@ $utilisateur->readOne();
 												</div>
 
 												<div class="form-group">
-													<label>POSSIBILITES DE FRAUDE (EXPLIQUER)</label>
+													<label>Possibilités de fraude (expliquer)</label>
 													<div class="input-group" style="width: 100%;">
 														<textarea class="form-control pull-right" name="possibility_fraud_expliquer" id="possibility_fraud_expliquer"></textarea>
 													</div>
@@ -1109,12 +1109,12 @@ $utilisateur->readOne();
 												<?php if (Utils::IsWebView($_SERVER)) { ?>
 													<a class="btn btn-outline-light float-right" id="btn_gps_native"><i class="fas fa-map-marker-alt"></i> GPS Native </a>
 												<?php } ?>
-												<label>LATITUDE</label>
+												<label>Latitude</label>
 												<div class="input-group" style="width: 50%;">
 													<input type="text" class="form-control pull-right" name="gps_latitude_control" id="gps_latitude" required>
 												</div>
 
-												<label>LONGITUDE</label>
+												<label>Longitude</label>
 												<div class="input-group" style="width: 50%;">
 													<input type="text" class="form-control pull-right" name="gps_longitude_control" id="gps_longitude" required>
 												</div>
@@ -1140,14 +1140,14 @@ $utilisateur->readOne();
 						<!-- ============================================================== -->
 						<div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
 							<div class="card">
-								<h5 class="card-header">EXAMEN APPROFONDI DU COMPTEUR A PREPAIEMENT</h5>
+								<h5 class="card-header">Examen approfondi du compteur à prépaiement</h5>
 								<div class="row">
 
 									<div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">
 										<div class="card">
 											<div class="card-body">
 												<div class="form-group">
-													<label>INTERRUPTEUR</label>
+													<label>Interrupteur</label>
 													<div class="input-group" style="width: 100%;">
 														<select class='form-control select2' style='width: 100%;' name='etat_interrupteur' id='etat_interrupteur' required>
 															<option selected='selected' disabled> </option>
@@ -1161,14 +1161,14 @@ $utilisateur->readOne();
 													</div>
 												</div>
 												<div class="form-group">
-													<label>CREDIT RESTANT</label>
+													<label>Crédit restant</label>
 													<div class="input-group" style="width: 100%;">
 														<input type="text" class="form-control pull-right" name="credit_restant" id="credit_restant">
 													</div>
 												</div>
 
 												<div class="form-group">
-													<label>INDICATEUR LED</label>
+													<label>Indicateur LED</label>
 													<div class="input-group" style="width: 100%;">
 														<select class='form-control select2' style='width: 100%;' name='indicateur_led' id='indicateur_led' required>
 															<option selected='selected' disabled> </option>
@@ -1184,7 +1184,7 @@ $utilisateur->readOne();
 
 
 												<div class="form-group">
-													<label>CONSOMMATION JOURNALIERE</label>
+													<label>Consommation journalière</label>
 													<div class="input-group" style="width: 100%;">
 														<input type="text" class="form-control pull-right" name="consommation_journaliere" id="consommation_journaliere">
 													</div>
@@ -1192,14 +1192,14 @@ $utilisateur->readOne();
 
 
 												<div class="form-group">
-													<label>CONSOMMATION DE 30 JOURS ACTUELS</label>
+													<label>Consommation de 30 jours actuels</label>
 													<div class="input-group" style="width: 100%;">
 														<input type="text" class="form-control pull-right" name="consommation_de_30jours_actuels" id="consommation_de_30jours_actuels">
 													</div>
 												</div>
 
 												<div class="form-group">
-													<label>CONSOMMATION DE 30 JOURS PRECEDENTS</label>
+													<label>Consommation de 30 jours précédents</label>
 													<div class="input-group" style="width: 100%;">
 														<input type="text" class="form-control pull-right" name="consommation_de_30jours_precedents" id="consommation_de_30jours_precedents">
 													</div>
@@ -1228,7 +1228,7 @@ $utilisateur->readOne();
 														</label>
 													</div>
 													<div class="form-group">
-														<label>TYPE DE FRAUDE</label>
+														<label>Type de fraude</label>
 														<div class="input-group" style="width: 100%;">
 															<input type="text" class="form-control pull-right" name="txt_frd_search" id="txt_frd_search" placeholder="Filtrer Fraude ...">
 														</div>
@@ -1255,7 +1255,7 @@ $utilisateur->readOne();
 													</div>
 													<div class="card">
 														<div class="card-body">
-															<div class="form-group">																<label>PHOTO SIGNATURE CLIENT</label>
+															<div class="form-group">																<label>Photo signature client</label>
 																<div class="multi-image-container" id="container_photo_signature_client">
 																	<div class="multi-image-slots">
 																		<div class="image-slot" data-index="0">
@@ -1287,7 +1287,7 @@ $utilisateur->readOne();
 
 												</div>
 												<?php    /* <div class="form-group">
-                                    <label>CAS DE FRAUDE</label>
+                                    <label>Cas de fraude</label>
                                     <div class="input-group"  style="width: 100%;" > 
                                   <!--  <select class='form-control select2' style='width: 100%;' name='cas_de_fraude'  id='cas_de_fraude' required >
                                         <option selected='selected' disabled> </option>
@@ -1302,7 +1302,7 @@ $utilisateur->readOne();
                                 </div>				*/ ?>
 
 												<div class="form-group">
-													<label>AUTOCOLLANT PLACE</label>
+													<label>Autocollant placé</label>
 													<div class="input-group" style="width: 100%;">
 														<select class='form-control select2' style='width: 100%;' name='autocollant_place_controleur' id='autocollant_place_controleur' required>
 															<option selected='selected' disabled>Veuillez préciser</option>
@@ -1316,7 +1316,7 @@ $utilisateur->readOne();
 													</div>
 												</div>
 												<div class="form-group">
-													<label>AUTOCOLLANT TROUVE</label>
+													<label>Autocollant trouvé</label>
 													<div class="input-group" style="width: 100%;">
 
 														<select class='form-control select2' style='width: 100%;' name='autocollant_trouver' id='autocollant_trouver' required>
@@ -1333,7 +1333,7 @@ $utilisateur->readOne();
 
 
 												<div class="form-group" style="width : 135px;margin-right:120px;">
-													<label>DATE DERNIER TICKET</label>
+													<label>Date dernier ticket</label>
 													<div class="input-group date" style="width: 100%;">
 														<input type="text" class="form-control datetimepicker-input" name="date_de_dernier_ticket_rentre" id="date_de_dernier_ticket_rentre" />
 														<div class="input-group-append">
@@ -1342,13 +1342,13 @@ $utilisateur->readOne();
 													</div>
 												</div>
 												<div class="form-group">
-													<label>VALEUR DU DERNIER TICKET</label>
+													<label>Valeur du dernier ticket</label>
 													<div class="input-group" style="width: 100%;">
 														<input type="text" class="form-control pull-right" name="valeur_du_dernier_ticket" id="valeur_du_dernier_ticket">
 													</div>
 												</div>
 												<div class="form-group">
-													<label>INDEX DE TARIF DU COMPTEUR</label>
+													<label>Index de tarif du compteur</label>
 													<div class="input-group" style="width: 100%;">
 														<input type="text" class="form-control pull-right" name="index_de_tarif_du_compteur" id="index_de_tarif_du_compteur">
 													</div>
@@ -1370,7 +1370,7 @@ $utilisateur->readOne();
 						<div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
 
 							<div class="form-group">
-								<label>CODES DES DIAGNOSTICS</label>
+								<label>Codes des diagnostics</label>
 								<div class="input-group" style="width: 100%;">
 									<input type="text" class="form-control pull-right" name="txt_obser_search" id="txt_obser_search" placeholder="Filtrer Codes  ...">
 								</div>
@@ -1403,7 +1403,7 @@ $utilisateur->readOne();
 						</div>
 						<div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
 							<div class="form-group">
-								<label>OBSERVATIONS COMPLEMENTAIRES</label>
+								<label>Observations complémentaires</label>
 								<div class="input-group" style="width: 100%;">
 									<textarea class="form-control pull-right" name="diagnostics_general" id="diagnostics_general" required></textarea>
 								</div>
@@ -1411,7 +1411,7 @@ $utilisateur->readOne();
 						</div>
 						<div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
 							<div class="form-group">
-								<label>AVIS DU CLIENT</label>
+								<label>Avis du client</label>
 								<div class="input-group" style="width: 100%;">
 									<textarea class="form-control pull-right" name="avis_client" id="avis_client"></textarea>
 								</div>
@@ -1449,7 +1449,7 @@ $utilisateur->readOne();
 								<div class="card">
 									<div class="card-body">
 										<div class="form-group">
-											<label>SOCIETE EN CHARGE DU CONTROLE<span class="ml-1 text-danger">*</span></label>
+											<label>Société en charge du contrôle<span class="ml-1 text-danger">*</span></label>
 											<div class="input-group" style="width: 100%;">
 
 												<select class='form-control select2' style='width: 100%;' name='id_organisme_control' id='id_organisme_control' required>
@@ -1483,7 +1483,7 @@ $utilisateur->readOne();
 								<div class="card">
 									<div class="card-body">
 										<div class="form-group">
-											<label>CHEF D'EQUIPE CONTROLE<span class="ml-1 text-danger">*</span></label>
+											<label>Chef d'équipe contrôle<span class="ml-1 text-danger">*</span></label>
 											<div class="input-group" style="width: 100%;">
 
 
@@ -1520,7 +1520,7 @@ $utilisateur->readOne();
 								<div class="card">
 									<div class="card-body">
 										<div class="form-group">
-											<label>CONTROLEUR <span class="ml-1 text-danger">*</span></label>
+											<label>Contrôleur <span class="ml-1 text-danger">*</span></label>
 											<div class="input-group" style="width: 100%;">
 
 												<select class='form-control select2' style='width: 100%;' name='controleur' id='controleur' required>
@@ -1580,7 +1580,7 @@ $utilisateur->readOne();
 		<div class="modal-dialog" role="document">
 			<div class="modal-content" style="width: 355px;">
 				<div class="modal-header">
-					<h4 id="item_titre_control" class="modal-title">CAPTURE PHOTO</h4>
+					<h4 id="item_titre_control" class="modal-title">Prendre une photo</h4>
 					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
 						<span aria-hidden="true">&times;</span> </button>
 				</div>
@@ -1603,7 +1603,7 @@ $utilisateur->readOne();
 	</div>
 
 	<div class="modal" id="dlg_main-control-assign" tabindex="-1" role="dialog" aria-labelledby="edit-control" aria-hidden="true" data-backdrop="static" style="overflow: scroll;">
-		<div class="modal-dialog modal-lg" style="background-color: #f4f8fc;">
+		<div class="modal-dialog modal-lg" style="background-color: var(--surface-2);">
 			<div class="modal-content">
 				<form id="client_lst" method="post" enctype="multipart/form-data">
 					<div class="modal-header">
@@ -1670,7 +1670,7 @@ $utilisateur->readOne();
 							</div>
 						</div>
 						<div class="form-group mt-4 text-left">
-							<label class="text-dark text-left">COMMETAIRE</label>
+							<label class="text-dark text-left">Commentaire</label>
 							<div class="input-group" style="width: 100%;">
 								<textarea class="form-control pull-right" name="refus_commentaire" id="refus_commentaire"></textarea>
 							</div>
@@ -1762,7 +1762,7 @@ $utilisateur->readOne();
 		<div class="modal-dialog  modal-lg" role="document">
 			<div class="modal-content">
 				<div class="modal-header">
-					<h4 id="fiche_viewer_title" class="modal-title">VISUALISATION FICHE</h4>
+					<h4 id="fiche_viewer_title" class="modal-title">Fiche</h4>
 					<a href="#" class="close" data-dismiss="modal" aria-label="Close">
 						<span aria-hidden="true">&times;</span>
 					</a>
@@ -2683,7 +2683,7 @@ $utilisateur->readOne();
 				ShowLoader("Chargement détails liés au compteur en cours...");
 				var jeton_actuel = jQuery(this).attr("data-id-detail");
 				var id_assign = jQuery(this).attr("data-id-assign");
-				$('#titre_control').html('NOUVEAU CONTROLE');
+				$('#titre_control').html("Nouveau contrôle");
 				$.ajax({
 					url: "controller.php",
 					dataType: "json",
@@ -3329,7 +3329,7 @@ $utilisateur->readOne();
 					ClearForm();
 
 					var jeton_actuel = jQuery(this).attr("data-id-control");
-					$('#titre_control').html('MODIFICATION INFORMATIONS CONTROLE');
+					$('#titre_control').html("Modifier le contrôle");
 					$.ajax({
 						url: "controller.php",
 						dataType: "json",

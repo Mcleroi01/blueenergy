@@ -2,6 +2,7 @@
 
 class MarqueCompteur
 {
+    public $user_update;
 
   public function __construct($db)
   {
@@ -25,9 +26,9 @@ class MarqueCompteur
   {
     $query = "INSERT INTO " . $this->table_name . "  SET code=:code,libelle=:libelle,n_user_create=:n_user_create";
     $stmt = $this->connection->prepare($query);
-    $this->code = strip_tags($this->code);
-    $this->libelle = strip_tags($this->libelle);
-    $this->n_user_create = strip_tags($this->n_user_create);
+    $this->code = strip_tags((string)$this->code);
+    $this->libelle = strip_tags((string)$this->libelle);
+    $this->n_user_create = strip_tags((string)$this->n_user_create);
     $this->datesys = date("Y-m-d H:i:s");
 
     $stmt->bindParam(":code", $this->code);
@@ -47,10 +48,10 @@ class MarqueCompteur
   {
     $query = "UPDATE " . $this->table_name . "  SET libelle=:libelle,n_user_update=:n_user_update,date_update=:date_update WHERE code=:code";
     $stmt = $this->connection->prepare($query);
-    $this->code = strip_tags($this->code);
-    $this->libelle = strip_tags($this->libelle);
-    $this->n_user_update = strip_tags($this->n_user_update);
-    $this->date_update = strip_tags($this->date_update);
+    $this->code = strip_tags((string)$this->code);
+    $this->libelle = strip_tags((string)$this->libelle);
+    $this->n_user_update = strip_tags((string)$this->n_user_update);
+    $this->date_update = strip_tags((string)$this->date_update);
     $this->date_update = date("Y-m-d H:i:s");
 
     $stmt->bindParam(":code", $this->code);
@@ -71,7 +72,7 @@ class MarqueCompteur
   {
     $query = "DELETE FROM " . $this->table_name . " WHERE code=:code";
     $stmt = $this->connection->prepare($query);
-    $this->code = strip_tags($this->code);
+    $this->code = strip_tags((string)$this->code);
     $stmt->bindParam(":code", $this->code);
     if ($stmt->execute()) {
       $result["error"] = 0;
@@ -87,7 +88,7 @@ class MarqueCompteur
   {
     $query = "SELECT * FROM " . $this->table_name . " WHERE code = ? 	LIMIT 0,1"; //t_param_marque_compteur
     $stmt = $this->connection->prepare($query);
-    $this->code = strip_tags($this->code);
+    $this->code = strip_tags((string)$this->code);
     $stmt->bindParam(1, $this->code);
     $stmt->execute();
     $row = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -98,7 +99,7 @@ class MarqueCompteur
   {
     $query = "SELECT code,libelle FROM " . $this->table_name . " WHERE libelle = ? 	LIMIT 0,1"; //t_param_marque_compteur
     $stmt = $this->connection->prepare($query);
-    $this->code = strip_tags($id);
+    $this->code = strip_tags((string)$id);
     $stmt->bindParam(1, $LABEL);
     $stmt->execute();
     $row = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -107,13 +108,14 @@ class MarqueCompteur
 
   function GetDetailIN()
   {
-    $query = "SELECT * FROM " . $this->table_name . " WHERE code = ? 	LIMIT 0,1";
-    $stmt = $this->connection->prepare($query);
-    $this->code = strip_tags($this->code);
-    $stmt->bindParam(1, $this->code);
-    $stmt->execute();
-    $row = $stmt->fetch(PDO::FETCH_ASSOC);
-    $this->libelle = strip_tags($row["libelle"]);
+    static $libelles = [];
+    $this->code = strip_tags((string)$this->code);
+    if (!isset($libelles[$this->code])) {
+      $stmt = $this->connection->prepare("SELECT libelle FROM " . $this->table_name . " WHERE code = ? LIMIT 0,1");
+      $stmt->execute([$this->code]);
+      $libelles[$this->code] = strip_tags((string)$stmt->fetchColumn());
+    }
+    $this->libelle = $libelles[$this->code];
   }
 
 

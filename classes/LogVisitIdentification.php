@@ -311,7 +311,7 @@ e_ville.libelle as ville_lab FROM t_param_log_visite_pa INNER JOIN t_log_adresse
         $items = array();
         $value = json_decode($json);
         $query = "select  code,libelle as name,'' as description, activated,id_commune  FROM t_cvs where id_commune=:id_commune";
-        $value->commune_id = (strip_tags($value->commune_id));
+        $value->commune_id = (strip_tags((string)$value->commune_id));
         $stmt = $this->connection->prepare($query);
         $stmt->bindValue(":id_commune", $value->commune_id);
         $stmt->execute();

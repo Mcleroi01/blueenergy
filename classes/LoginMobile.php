@@ -20,7 +20,7 @@ class LoginMobile
         $query = "select t_utilisateurs.code_utilisateur,t_utilisateurs.nom_utilisateur,t_utilisateurs.mot_de_passe,t_utilisateurs.site_id,t_utilisateurs.signature_id,t_utilisateurs.id_group,t_utilisateurs.n_user_create,t_utilisateurs.must_reconnect,t_utilisateurs.online_login_mode,t_utilisateurs.activated as user_active,ts_group_user.activated as group_active FROM t_utilisateurs
 INNER JOIN ts_group_user ON t_utilisateurs.id_group = ts_group_user.id_group
 		where nom_utilisateur=:nom_utilisateur;";
-        $value->nom_utilisateur = htmlspecialchars(strip_tags($value->nom_utilisateur));
+        $value->nom_utilisateur = htmlspecialchars(strip_tags((string)$value->nom_utilisateur));
 
         $stmt = $this->connection->prepare($query);
         $stmt->bindValue(":nom_utilisateur", $value->nom_utilisateur);

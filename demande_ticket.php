@@ -1,6 +1,6 @@
 <?php
 // session_start();
-$mnu_title = "DEMANDE DE TICKET";
+$mnu_title = "Demandes de ticket";
 $page_title = "Historique des demandes de ticket";
 $home_page = "demande_ticket.php";
 $active = "demande_ticket";
@@ -114,7 +114,7 @@ if (isset($_GET['Du']) && isset($_GET['Au'])) {
         $stmt = $Abonne->search($search_term, $from_record_num, $records_per_page, $utilisateur, $where);
         $total_rows = $Abonne->countAll_BySearch($search_term, $utilisateur, $where);
     }
-    $search_value = isset($search_term) ? "value='{$search_term}'" : "";
+    $search_value = isset($search_term) ? "value='" . htmlspecialchars((string)$search_term, ENT_QUOTES) . "'" : "";
 }
 
 
@@ -757,7 +757,7 @@ if (isset($_GET['Du']) && isset($_GET['Au'])) {
         <div class="modal-dialog" role="document">
             <div class="modal-content" style="width: 355px;">
                 <div class="modal-header">
-                    <h4 id="item_titre" class="modal-title">CAPTURE PHOTO TICKET</h4>
+                    <h4 id="item_titre" class="modal-title">Photo du ticket</h4>
                 </div>
                 <div class="modal-body text-center">
                     <div id="my_camera" style="width: 320px; height: 240px;">

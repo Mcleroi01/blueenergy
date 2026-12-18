@@ -382,7 +382,7 @@ class ImportAssignationControle
     // ------------------------------------------------------------------
     public static function cleNom(string $s): string
     {
-        $s = trim(strip_tags($s));
+        $s = trim(strip_tags((string)$s));
         if (class_exists('Transliterator')) {
             $t = \Transliterator::create('Any-Latin; Latin-ASCII');
             if ($t) {

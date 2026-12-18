@@ -15,7 +15,7 @@ class CLS_Reporting
         $liste_site = array();
         $query = "SELECT t_param_site_production.code_site,t_param_site_production.intitule_site,t_param_site_production.annule,t_utilisateur_site_accessible.code_user
 FROM t_param_site_production INNER JOIN t_utilisateur_site_accessible ON t_param_site_production.code_site = t_utilisateur_site_accessible.code_site WHERE t_utilisateur_site_accessible.code_user=:code_user";
-        $code_user = (strip_tags($id_user));
+        $code_user = (strip_tags((string)$id_user));
         $stmt = $this->connection->prepare($query);
         $stmt->bindValue(":code_user", $id_user);
         $stmt->execute();
@@ -53,7 +53,7 @@ FROM t_param_site_production INNER JOIN t_utilisateur_site_accessible ON t_param
 
     function GetAll_Site_CVSList($site)
     {
-        $site = (strip_tags($site));
+        $site = (strip_tags((string)$site));
         $query = "SELECT t_param_cvs.code,t_param_cvs.libelle,t_param_cvs.annule,t_param_cvs.code_province,t_param_cvs.id_site,t_param_cvs.activated FROM t_param_cvs WHERE t_param_cvs.id_site=:site  ORDER BY t_param_cvs.libelle";
         $stmt = $this->connection->prepare($query);
         $stmt->bindParam(":site", $site);
@@ -66,7 +66,7 @@ FROM t_param_site_production INNER JOIN t_utilisateur_site_accessible ON t_param
     {
         $query = "SELECT t_log_installation.id_install,DATE_FORMAT(t_log_installation.date_fin_installation,'%d/%m/%Y') AS date_fin_installation_fr,t_main_data.id_,t_main_data.p_a,t_main_data.client_id,t_main_data.occupant_id,t_main_data.cvs_id,t_main_data.ref_site_identif,t_main_data.tarif_identif,t_main_data.adresse_id,t_main_data.est_installer,t_log_installation.marque_cpteur_post_paie,DATE_FORMAT(STR_TO_DATE(t_log_installation.date_retrait_cpteur_post_paie,'%Y-%m-%d'),'%d/%m/%Y') as date_retrait_cpteur_post_paie_fr,Concat(coalesce(identite_client.nom,''),' ',coalesce(identite_client.postnom,''),' ',coalesce(identite_client.prenom,'')) as nom_client_blue,t_log_installation.num_serie_cpteur_post_paie,t_log_installation.index_credit_restant_cpteur_post_paie,t_log_installation.num_serie_cpteur_replaced,t_log_installation.marque_compteur,t_log_installation.numero_compteur,t_log_installation.scelle_un_cpteur,t_log_installation.scelle_deux_coffret,t_log_installation.type_installation,DATE_FORMAT(STR_TO_DATE(t_log_installation.date_pose_scelle,'%Y-%m-%d'),'%d/%m/%Y') as date_pose_scelle_fr,t_log_installation.statut_installation,t_log_installation.date_pose_scelle,t_log_installation.marque_cpteur_replaced,t_log_installation.installateur,t_log_installation.id_equipe FROM t_log_installation
         INNER JOIN t_main_data ON t_log_installation.ref_identific = t_main_data.id_ 
-        INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id where (DATE_FORMAT(t_log_installation.date_fin_installation,'%Y-%m-%d')  between :du and :au) and t_log_installation.type_installation=1 and t_main_data.cvs_id = :id_cvs and t_main_data.annule = :annule and t_log_installation.statut_installation=1 and t_log_installation.is_draft_install=0 and coalesce(t_log_installation.num_serie_cpteur_replaced,'')!=''";
+        INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id where (t_log_installation.date_fin_installation >= :du and t_log_installation.date_fin_installation < CONCAT(:au,'~') and :au <> '') and t_log_installation.type_installation=1 and t_main_data.cvs_id = :id_cvs and t_main_data.annule = :annule and t_log_installation.statut_installation=1 and t_log_installation.is_draft_install=0 and coalesce(t_log_installation.num_serie_cpteur_replaced,'')!=''";
 
         $st = $this->connection->prepare($query);
         $st->bindValue(":id_cvs", $cvs);
@@ -82,7 +82,7 @@ FROM t_param_site_production INNER JOIN t_utilisateur_site_accessible ON t_param
     {
         $query = "SELECT t_log_installation.motif_en_cours as motif_en_cours,t_log_installation.id_install,DATE_FORMAT(t_log_installation.date_fin_installation,'%d/%m/%Y') AS date_fin_installation_fr,t_main_data.id_,t_main_data.p_a,t_main_data.client_id,t_main_data.occupant_id,t_main_data.cvs_id,t_main_data.ref_site_identif,t_main_data.tarif_identif,t_main_data.adresse_id,t_main_data.est_installer,t_log_installation.marque_cpteur_post_paie,DATE_FORMAT(STR_TO_DATE(t_log_installation.date_retrait_cpteur_post_paie,'%Y-%m-%d'),'%d/%m/%Y') as date_retrait_cpteur_post_paie_fr,Concat(coalesce(identite_client.nom,''),' ',coalesce(identite_client.postnom,''),' ',coalesce(identite_client.prenom,'')) as nom_client_blue,t_log_installation.num_serie_cpteur_post_paie,t_log_installation.index_credit_restant_cpteur_post_paie,t_log_installation.num_serie_cpteur_replaced,t_log_installation.marque_compteur,t_log_installation.numero_compteur,t_log_installation.scelle_un_cpteur,t_log_installation.scelle_deux_coffret,t_log_installation.type_installation,DATE_FORMAT(STR_TO_DATE(t_log_installation.date_pose_scelle,'%Y-%m-%d'),'%d/%m/%Y') as date_pose_scelle_fr,t_log_installation.statut_installation,t_log_installation.date_pose_scelle,t_log_installation.marque_cpteur_replaced,t_log_installation.installateur,t_log_installation.id_equipe FROM t_log_installation
         INNER JOIN t_main_data ON t_log_installation.ref_identific = t_main_data.id_ 
-        INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id where (DATE_FORMAT(t_log_installation.date_fin_installation,'%Y-%m-%d')  between :du and :au) and t_main_data.cvs_id = :id_cvs and t_main_data.annule = :annule and t_log_installation.statut_installation=1 and t_log_installation.is_draft_install=0 and t_log_installation.type_installation in ('0','1')";
+        INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id where (t_log_installation.date_fin_installation >= :du and t_log_installation.date_fin_installation < CONCAT(:au,'~') and :au <> '') and t_main_data.cvs_id = :id_cvs and t_main_data.annule = :annule and t_log_installation.statut_installation=1 and t_log_installation.is_draft_install=0 and t_log_installation.type_installation in ('0','1')";
 
         $st = $this->connection->prepare($query);
         $st->bindValue(":id_cvs", $cvs);
@@ -98,7 +98,7 @@ FROM t_param_site_production INNER JOIN t_utilisateur_site_accessible ON t_param
     {
         $query = "SELECT t_log_installation.motif_en_cours as motif_en_cours ,t_log_installation.id_install,DATE_FORMAT(t_log_installation.date_fin_installation,'%d/%m/%Y') AS date_fin_installation_fr,t_main_data.id_,t_main_data.p_a,t_main_data.client_id,t_main_data.occupant_id,t_main_data.cvs_id,t_main_data.ref_site_identif,t_main_data.tarif_identif,t_main_data.adresse_id,t_main_data.est_installer,t_log_installation.marque_cpteur_post_paie,DATE_FORMAT(STR_TO_DATE(t_log_installation.date_retrait_cpteur_post_paie,'%Y-%m-%d'),'%d/%m/%Y') as date_retrait_cpteur_post_paie_fr,Concat(coalesce(identite_client.nom,''),' ',coalesce(identite_client.postnom,''),' ',coalesce(identite_client.prenom,'')) as nom_client_blue,t_log_installation.num_serie_cpteur_post_paie,t_log_installation.index_credit_restant_cpteur_post_paie,t_log_installation.num_serie_cpteur_replaced,t_log_installation.marque_compteur,t_log_installation.numero_compteur,t_log_installation.scelle_un_cpteur,t_log_installation.scelle_deux_coffret,t_log_installation.type_installation,DATE_FORMAT(STR_TO_DATE(t_log_installation.date_pose_scelle,'%Y-%m-%d'),'%d/%m/%Y') as date_pose_scelle_fr,t_log_installation.statut_installation,t_log_installation.date_pose_scelle,t_log_installation.marque_cpteur_replaced,t_log_installation.installateur,t_log_installation.id_equipe FROM t_log_installation
         INNER JOIN t_main_data ON t_log_installation.ref_identific = t_main_data.id_ 
-        INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id where (DATE_FORMAT(t_log_installation.date_fin_installation,'%Y-%m-%d')  between :du and :au) and t_main_data.cvs_id = :id_cvs and t_main_data.annule = :annule and t_log_installation.statut_installation=0 and t_log_installation.is_draft_install=0 and t_log_installation.type_installation in ('0','1')";
+        INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id where (t_log_installation.date_fin_installation >= :du and t_log_installation.date_fin_installation < CONCAT(:au,'~') and :au <> '') and t_main_data.cvs_id = :id_cvs and t_main_data.annule = :annule and t_log_installation.statut_installation=0 and t_log_installation.is_draft_install=0 and t_log_installation.type_installation in ('0','1')";
 
         $st = $this->connection->prepare($query);
         $st->bindValue(":id_cvs", $cvs);
@@ -123,7 +123,7 @@ FROM t_param_site_production INNER JOIN t_utilisateur_site_accessible ON t_param
 
     public function getSite_CompteursControlUser($user, $site_id, $du, $au)
     {
-        $query = "SELECT DATE_FORMAT(t_log_controle.date_controle,'%d/%m/%Y') AS date_controle_fr,t_main_data.id_,t_main_data.p_a,t_main_data.client_id,t_main_data.occupant_id,t_main_data.cvs_id,t_main_data.ref_site_identif,t_main_data.tarif_identif,t_main_data.adresse_id,Concat(coalesce(identite_client.nom,''),' ',coalesce(identite_client.postnom,''),' ',coalesce(identite_client.prenom,'')) as nom_client_blue,t_main_data.est_installer,t_main_data.gps_longitude,t_main_data.gps_latitude,t_log_controle.ref_fiche_controle,t_log_controle.numero_serie_cpteur,t_log_controle.marque_compteur,t_log_controle.type_cpteur,t_log_controle.credit_restant,t_log_controle.cas_de_fraude,t_log_controle.client_reconnait_pas,t_log_controle.autocollant_trouver,t_log_controle.etat_fraude,t_log_controle.scelle_compteur_poser,t_log_controle.scelle_coffret_poser,t_log_controle.scelle_cpt_existant,t_log_controle.scelle_coffret_existant,t_log_controle.raison_fraude,t_log_controle.categorie_de_vente,t_log_controle.etat_du_compteur,t_log_controle.date_de_dernier_ticket_rentre,t_log_controle.qte_derniers_kwh_rentre,t_log_controle.tarif_controle,t_log_controle.autocollant_place_controleur,t_log_controle.type_fraude,t_log_controle.observation,t_log_controle.date_controle,t_log_controle.tarif_controle,t_log_controle.ref_last_install_found FROM t_main_data INNER JOIN t_log_controle ON t_main_data.id_ = t_log_controle.ref_fiche_identification INNER JOIN t_param_identite AS identite_client ON t_main_data.occupant_id = identite_client.id where (DATE_FORMAT(t_log_controle.date_controle,'%Y-%m-%d')  between :du and :au) and t_log_controle.controleur = :user and t_main_data.ref_site_identif = :site_id and t_main_data.annule = :annule and t_log_controle.annule = :annule";
+        $query = "SELECT DATE_FORMAT(t_log_controle.date_controle,'%d/%m/%Y') AS date_controle_fr,t_main_data.id_,t_main_data.p_a,t_main_data.client_id,t_main_data.occupant_id,t_main_data.cvs_id,t_main_data.ref_site_identif,t_main_data.tarif_identif,t_main_data.adresse_id,Concat(coalesce(identite_client.nom,''),' ',coalesce(identite_client.postnom,''),' ',coalesce(identite_client.prenom,'')) as nom_client_blue,t_main_data.est_installer,t_main_data.gps_longitude,t_main_data.gps_latitude,t_log_controle.ref_fiche_controle,t_log_controle.numero_serie_cpteur,t_log_controle.marque_compteur,t_log_controle.type_cpteur,t_log_controle.credit_restant,t_log_controle.cas_de_fraude,t_log_controle.client_reconnait_pas,t_log_controle.autocollant_trouver,t_log_controle.etat_fraude,t_log_controle.scelle_compteur_poser,t_log_controle.scelle_coffret_poser,t_log_controle.scelle_cpt_existant,t_log_controle.scelle_coffret_existant,t_log_controle.raison_fraude,t_log_controle.categorie_de_vente,t_log_controle.etat_du_compteur,t_log_controle.date_de_dernier_ticket_rentre,t_log_controle.qte_derniers_kwh_rentre,t_log_controle.tarif_controle,t_log_controle.autocollant_place_controleur,t_log_controle.type_fraude,t_log_controle.observation,t_log_controle.date_controle,t_log_controle.tarif_controle,t_log_controle.ref_last_install_found FROM t_main_data INNER JOIN t_log_controle ON t_main_data.id_ = t_log_controle.ref_fiche_identification INNER JOIN t_param_identite AS identite_client ON t_main_data.occupant_id = identite_client.id where (t_log_controle.date_controle >= IFNULL(DATE(:du),'1000-01-01') and t_log_controle.date_controle < DATE(:au) + INTERVAL 1 DAY) and t_log_controle.controleur = :user and t_main_data.ref_site_identif = :site_id and t_main_data.annule = :annule and t_log_controle.annule = :annule";
 
         $st = $this->connection->prepare($query);
         $st->bindValue(":user", $user);
@@ -138,7 +138,7 @@ FROM t_param_site_production INNER JOIN t_utilisateur_site_accessible ON t_param
 
     public function getSite_CompteursControlPeriodeCountUser($user, $site_id, $du, $au)
     {
-        $query = "SELECT  Count(*) AS nbre FROM t_main_data INNER JOIN t_log_controle ON t_main_data.id_ = t_log_controle.ref_fiche_identification INNER JOIN t_param_identite AS identite_client ON t_main_data.occupant_id = identite_client.id where (DATE_FORMAT(t_log_controle.date_controle,'%Y-%m-%d')  between :du and :au) and t_log_controle.controleur = :user  and t_main_data.ref_site_identif= :site_id and t_main_data.annule = :annule and t_log_controle.annule = :annule";
+        $query = "SELECT  Count(*) AS nbre FROM t_main_data INNER JOIN t_log_controle ON t_main_data.id_ = t_log_controle.ref_fiche_identification INNER JOIN t_param_identite AS identite_client ON t_main_data.occupant_id = identite_client.id where (t_log_controle.date_controle >= IFNULL(DATE(:du),'1000-01-01') and t_log_controle.date_controle < DATE(:au) + INTERVAL 1 DAY) and t_log_controle.controleur = :user  and t_main_data.ref_site_identif= :site_id and t_main_data.annule = :annule and t_log_controle.annule = :annule";
         $st = $this->connection->prepare($query);
         $st->bindValue(":user", $user);
         $st->bindValue(":site_id", $site_id);
@@ -152,7 +152,7 @@ FROM t_param_site_production INNER JOIN t_utilisateur_site_accessible ON t_param
 
     public function getSite_CompteursFraudePeriodeCountUser($user, $site_id, $du, $au)
     {
-        $query = "SELECT Count(*) AS nbre FROM t_main_data INNER JOIN t_log_controle ON t_main_data.id_ = t_log_controle.ref_fiche_identification  INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id where (DATE_FORMAT(t_log_controle.date_controle,'%Y-%m-%d')  between :du and :au) and t_log_controle.controleur = :user  and t_main_data.ref_site_identif= :site_id and t_main_data.annule = :annule and t_log_controle.annule = :annule and  t_log_controle.cas_de_fraude='Oui'";
+        $query = "SELECT Count(*) AS nbre FROM t_main_data INNER JOIN t_log_controle ON t_main_data.id_ = t_log_controle.ref_fiche_identification  INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id where (t_log_controle.date_controle >= IFNULL(DATE(:du),'1000-01-01') and t_log_controle.date_controle < DATE(:au) + INTERVAL 1 DAY) and t_log_controle.controleur = :user  and t_main_data.ref_site_identif= :site_id and t_main_data.annule = :annule and t_log_controle.annule = :annule and  t_log_controle.cas_de_fraude='Oui'";
         $st = $this->connection->prepare($query);
         $st->bindValue(":user", $user);
         $st->bindValue(":site_id", $site_id);
@@ -168,7 +168,7 @@ FROM t_param_site_production INNER JOIN t_utilisateur_site_accessible ON t_param
     {
         $query = "SELECT t_log_installation.id_install,DATE_FORMAT(t_log_installation.date_fin_installation,'%d/%m/%Y') AS date_fin_installation_fr,t_main_data.id_,t_main_data.p_a,t_main_data.client_id,t_main_data.occupant_id,t_main_data.cvs_id,t_main_data.ref_site_identif,t_main_data.tarif_identif,t_main_data.adresse_id,t_main_data.est_installer,t_log_installation.marque_cpteur_post_paie,DATE_FORMAT(STR_TO_DATE(t_log_installation.date_retrait_cpteur_post_paie,'%Y-%m-%d'),'%d/%m/%Y') as date_retrait_cpteur_post_paie_fr,Concat(coalesce(identite_client.nom,''),' ',coalesce(identite_client.postnom,''),' ',coalesce(identite_client.prenom,'')) as nom_client_blue,t_log_installation.num_serie_cpteur_post_paie,t_log_installation.index_credit_restant_cpteur_post_paie,t_log_installation.num_serie_cpteur_replaced,t_log_installation.marque_compteur,t_log_installation.numero_compteur,t_log_installation.scelle_un_cpteur,t_log_installation.scelle_deux_coffret,t_log_installation.type_installation,DATE_FORMAT(STR_TO_DATE(t_log_installation.date_pose_scelle,'%Y-%m-%d'),'%d/%m/%Y') as date_pose_scelle_fr,t_log_installation.statut_installation,t_log_installation.date_pose_scelle,t_log_installation.marque_cpteur_replaced,t_log_installation.installateur,t_log_installation.id_equipe FROM t_log_installation
         INNER JOIN t_main_data ON t_log_installation.ref_identific = t_main_data.id_ 
-        INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id where (DATE_FORMAT(t_log_installation.date_fin_installation,'%Y-%m-%d')  between :du and :au) and t_log_installation.installateur = :user and t_main_data.ref_site_identif= :site_id and t_main_data.annule = :annule and t_log_installation.statut_installation=1 and t_log_installation.is_draft_install=0 and t_log_installation.type_installation in ('0','1')";
+        INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id where (t_log_installation.date_fin_installation >= :du and t_log_installation.date_fin_installation < CONCAT(:au,'~') and :au <> '') and t_log_installation.installateur = :user and t_main_data.ref_site_identif= :site_id and t_main_data.annule = :annule and t_log_installation.statut_installation=1 and t_log_installation.is_draft_install=0 and t_log_installation.type_installation in ('0','1')";
 
         $st = $this->connection->prepare($query);
         $st->bindValue(":user", $user);
@@ -361,89 +361,36 @@ FROM t_param_site_production INNER JOIN t_utilisateur_site_accessible ON t_param
         return $result["nombre"];
     }
 
-    function getAssignationData($db, $cvs_code, $du, $au)
+    /**
+     * Assignations reçues et réalisées des CVS d'un site, par CVS, jour, type et agent.
+     * $du et $au (AAAA-MM-JJ, inclus) portent sur la date d'assignation.
+     * L'agent est le technicien ou, à défaut, le contrôleur désigné puis le chef d'opération :
+     * les contrôles de Lubumbashi n'ont pas de technicien.
+     */
+    public function getAssignations($site, $du, $au)
     {
-        $query = "
-            SELECT 
-                DATE_FORMAT(STR_TO_DATE(a.datesys, '%Y-%m-%d %H:%i:%s'), '%d/%m/%Y') AS date_assignation,
-                a.id_technicien,
-                u.nom_complet AS technicien,
-                cvs.libelle AS cvs,
-                COUNT(DISTINCT a.id_assign) AS assignations_recues,
-                COUNT(DISTINCT c.ref_fiche_controle) AS controles_realises,
-                COUNT(DISTINCT a.id_assign) - COUNT(DISTINCT c.ref_fiche_controle) AS en_attente,
-                ROUND((COUNT(DISTINCT c.ref_fiche_controle) / NULLIF(COUNT(DISTINCT a.id_assign), 0)) * 100, 1) AS taux_realisation,
-                COUNT(DISTINCT o.ref_control_obs) AS non_conformites
-            FROM 
-                t_param_assignation a
-                INNER JOIN t_utilisateurs u ON a.id_technicien = u.code_utilisateur
-                INNER JOIN t_param_cvs cvs ON cvs.code = :cvs_code
-                INNER JOIN t_main_data md ON a.id_fiche_identif = md.id_
-                LEFT JOIN t_log_controle c ON md.id_ = c.ref_fiche_identification 
-                    AND c.annule = 0
-                    AND c.statut_controle IN ('1', '2', 'R')
-                    AND DATE(c.date_controle) = DATE(a.date_execution)
-                LEFT JOIN t_log_controle_observations o ON c.ref_fiche_controle = o.ref_fiche_control 
-                    AND o.annule = 0
-            WHERE 
-                a.annule = 0 
-                AND a.statut_ = 1
-                AND a.type_assignation = 1
-                AND md.cvs_id = :cvs_code
-                AND STR_TO_DATE(a.datesys, '%Y-%m-%d %H:%i:%s') BETWEEN :du AND :au
-            GROUP BY 
-                DATE(STR_TO_DATE(a.datesys, '%Y-%m-%d %H:%i:%s')),
-                a.id_technicien,
-                u.nom_complet,
-                cvs.libelle
-            ORDER BY 
-                u.nom_complet,
-                DATE(STR_TO_DATE(a.datesys, '%Y-%m-%d %H:%i:%s')) DESC
-        ";
-
-        $stmt = $db->prepare($query);
-        $stmt->bindValue(":cvs_code", $cvs_code);
-        $stmt->bindValue(":du", $du);
-        $stmt->bindValue(":au", $au);
-        $stmt->execute();
-        
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
-    }
-
-    public function getSynthByTechnicienForCVS($cvs_code, $du, $au)
-    {
-        $query = "
-            SELECT 
-                u.nom_complet AS technicien,
-                COUNT(DISTINCT a.id_assign) AS assignations,
-                COUNT(DISTINCT c.id_controle) AS controles,
-                COUNT(DISTINCT a.id_assign) - COUNT(DISTINCT c.id_controle) AS en_attente,
-                ROUND((COUNT(DISTINCT c.id_controle) / NULLIF(COUNT(DISTINCT a.id_assign), 0)) * 100, 1) AS taux
-            FROM 
-                t_param_assignation a
-                INNER JOIN t_utilisateurs u ON a.id_technicien = u.code_utilisateur
-                INNER JOIN t_main_data md ON a.id_fiche_identif = md.id_
-                LEFT JOIN t_log_controle c ON a.id_assign = c.assignation_id 
-                    AND c.statut_controle IN ('REALISE', 'TERMINE')
-                    AND DATE(c.date_controle) = DATE(a.date_execution)
-            WHERE 
-                a.annule = 0 
-                AND a.statut_ = 1
-                AND a.type_assignation = 1
-                AND md.cvs_id = :cvs_code
-                AND DATE(a.datesys) BETWEEN :du AND :au
-            GROUP BY 
-                u.nom_complet
-            ORDER BY 
-                taux DESC
-        ";
-
+        $query = "SELECT md.cvs_id, DATE(a.datesys) AS jour, a.type_assignation,
+                COALESCE(tech.nom_complet, ctl.nom_complet, chef.nom_complet, 'Non attribué') AS agent,
+                COUNT(*) AS recues,
+                SUM(a.statut_ = 1) AS realisees,
+                SUM(IF(a.type_assignation = 1 AND a.statut_ = 1, COALESCE(obs.nb, 0), 0)) AS non_conformites
+            FROM t_param_assignation a
+            INNER JOIN t_main_data md ON md.id_ = a.id_fiche_identif
+            INNER JOIN t_param_cvs cvs ON cvs.code = md.cvs_id
+            LEFT JOIN t_utilisateurs tech ON tech.code_utilisateur = NULLIF(a.id_technicien, '')
+            LEFT JOIN t_utilisateurs ctl ON ctl.code_utilisateur = NULLIF(a.id_controleur_quality, '')
+            LEFT JOIN t_utilisateurs chef ON chef.code_utilisateur = NULLIF(a.id_chef_operation, '')
+            LEFT JOIN (
+                -- diagnostics relevés au contrôle, sauf 94 « RAS »
+                SELECT ref_fiche_control, COUNT(*) AS nb FROM t_log_controle_observations
+                WHERE ref_code_obs <> '94' GROUP BY ref_fiche_control
+            ) obs ON obs.ref_fiche_control = a.ref_execution
+            WHERE a.annule = 0 AND cvs.id_site = :site
+                AND a.datesys >= :du AND a.datesys < CONCAT(:au, '~')
+            GROUP BY md.cvs_id, jour, a.type_assignation, agent
+            ORDER BY jour DESC, agent, a.type_assignation";
         $stmt = $this->connection->prepare($query);
-        $stmt->bindValue(":cvs_code", $cvs_code);
-        $stmt->bindValue(":du", $du);
-        $stmt->bindValue(":au", $au);
-        $stmt->execute();
-        
+        $stmt->execute(array(':site' => $site, ':du' => $du, ':au' => $au));
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
@@ -699,8 +646,7 @@ FROM t_param_site_production INNER JOIN t_utilisateur_site_accessible ON t_param
         $query = "SELECT Count(*) AS nbre FROM t_log_installation
         INNER JOIN t_main_data ON t_log_installation.ref_identific = t_main_data.id_ 
         INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id 
-        where (DATE_FORMAT(t_log_installation.date_fin_installation,'%Y-%m-%d')  
-        between :du and :au) and t_main_data.cvs_id = :id_cvs and t_main_data.annule = :annule 
+        where (t_log_installation.date_fin_installation >= :du and t_log_installation.date_fin_installation < CONCAT(:au,'~') and :au <> '') and t_main_data.cvs_id = :id_cvs and t_main_data.annule = :annule 
         and t_log_installation.statut_installation=1 
         and t_log_installation.is_draft_install=0 
         and t_log_installation.type_installation=0";
@@ -719,8 +665,7 @@ FROM t_param_site_production INNER JOIN t_utilisateur_site_accessible ON t_param
         $query = "SELECT Count(*) AS nbre FROM t_log_installation
         INNER JOIN t_main_data ON t_log_installation.ref_identific = t_main_data.id_ 
         INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id 
-        where (DATE_FORMAT(t_log_installation.date_fin_installation,'%Y-%m-%d')  
-        between :du and :au) and t_main_data.cvs_id = :id_cvs and t_main_data.annule = :annule 
+        where (t_log_installation.date_fin_installation >= :du and t_log_installation.date_fin_installation < CONCAT(:au,'~') and :au <> '') and t_main_data.cvs_id = :id_cvs and t_main_data.annule = :annule 
         and t_log_installation.statut_installation=0 
         and t_log_installation.is_draft_install=0 
         and t_log_installation.type_installation=0";
@@ -738,7 +683,7 @@ FROM t_param_site_production INNER JOIN t_utilisateur_site_accessible ON t_param
     {
         $query = "SELECT Count(*) AS nbre FROM t_log_installation
         INNER JOIN t_main_data ON t_log_installation.ref_identific = t_main_data.id_ 
-        INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id where (DATE_FORMAT(t_log_installation.date_fin_installation,'%Y-%m-%d')  between :du and :au) and t_main_data.ref_site_identif= :site_id and t_main_data.annule = :annule and t_log_installation.statut_installation=1 and t_log_installation.is_draft_install=0 and t_log_installation.type_installation=0 and t_log_installation.installateur=:user";
+        INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id where (t_log_installation.date_fin_installation >= :du and t_log_installation.date_fin_installation < CONCAT(:au,'~') and :au <> '') and t_main_data.ref_site_identif= :site_id and t_main_data.annule = :annule and t_log_installation.statut_installation=1 and t_log_installation.is_draft_install=0 and t_log_installation.type_installation=0 and t_log_installation.installateur=:user";
         $st = $this->connection->prepare($query);
         $st->bindValue(":site_id", $site);
         $st->bindValue(":user", $user);
@@ -754,7 +699,7 @@ FROM t_param_site_production INNER JOIN t_utilisateur_site_accessible ON t_param
     {
         $query = "SELECT Count(*) AS nbre FROM t_log_installation
         INNER JOIN t_main_data ON t_log_installation.ref_identific = t_main_data.id_ 
-        INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id where (DATE_FORMAT(t_log_installation.date_fin_installation,'%Y-%m-%d')  between :du and :au) and t_main_data.ref_site_identif= :site_id and t_main_data.annule = :annule and t_log_installation.statut_installation=1 and t_log_installation.is_draft_install=0 and t_log_installation.type_installation=1 and t_log_installation.installateur=:user";
+        INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id where (t_log_installation.date_fin_installation >= :du and t_log_installation.date_fin_installation < CONCAT(:au,'~') and :au <> '') and t_main_data.ref_site_identif= :site_id and t_main_data.annule = :annule and t_log_installation.statut_installation=1 and t_log_installation.is_draft_install=0 and t_log_installation.type_installation=1 and t_log_installation.installateur=:user";
         $st = $this->connection->prepare($query);
         $st->bindValue(":site_id", $site);
         $st->bindValue(":user", $user);
@@ -854,7 +799,7 @@ else 0 end) end) as nbre_scelle FROM t_log_installation
     {
         $query = "SELECT Count(*) AS nbre FROM t_log_installation
         INNER JOIN t_main_data ON t_log_installation.ref_identific = t_main_data.id_ 
-        INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id where (DATE_FORMAT(t_log_installation.date_fin_installation,'%Y-%m-%d')  between :du and :au) and t_main_data.cvs_id = :id_cvs and t_main_data.annule = :annule and t_log_installation.statut_installation=1 and t_log_installation.is_draft_install=0 and t_log_installation.type_installation=1 and coalesce(t_log_installation.num_serie_cpteur_replaced,'')!=''";
+        INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id where (t_log_installation.date_fin_installation >= :du and t_log_installation.date_fin_installation < CONCAT(:au,'~') and :au <> '') and t_main_data.cvs_id = :id_cvs and t_main_data.annule = :annule and t_log_installation.statut_installation=1 and t_log_installation.is_draft_install=0 and t_log_installation.type_installation=1 and coalesce(t_log_installation.num_serie_cpteur_replaced,'')!=''";
         $st = $this->connection->prepare($query);
         $st->bindValue(":id_cvs", $cvs);
         $st->bindValue(":du", $du);
@@ -869,7 +814,7 @@ else 0 end) end) as nbre_scelle FROM t_log_installation
     {
         $query = "SELECT Count(*) AS nbre FROM t_log_installation
         INNER JOIN t_main_data ON t_log_installation.ref_identific = t_main_data.id_ 
-        INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id where (DATE_FORMAT(t_log_installation.date_fin_installation,'%Y-%m-%d')  between :du and :au) and t_main_data.cvs_id = :id_cvs and t_main_data.annule = :annule and t_log_installation.statut_installation=1 and t_log_installation.is_draft_install=0 and t_log_installation.type_installation=1";
+        INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id where (t_log_installation.date_fin_installation >= :du and t_log_installation.date_fin_installation < CONCAT(:au,'~') and :au <> '') and t_main_data.cvs_id = :id_cvs and t_main_data.annule = :annule and t_log_installation.statut_installation=1 and t_log_installation.is_draft_install=0 and t_log_installation.type_installation=1";
         $st = $this->connection->prepare($query);
         $st->bindValue(":id_cvs", $cvs);
         $st->bindValue(":du", $du);
@@ -884,7 +829,7 @@ else 0 end) end) as nbre_scelle FROM t_log_installation
     {
         $query = "SELECT Count(*) AS nbre FROM t_log_installation
         INNER JOIN t_main_data ON t_log_installation.ref_identific = t_main_data.id_ 
-        INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id where (DATE_FORMAT(t_log_installation.date_fin_installation,'%Y-%m-%d')  between :du and :au) and t_main_data.cvs_id = :id_cvs and t_main_data.annule = :annule and t_log_installation.statut_installation=0 and t_log_installation.is_draft_install=0 and t_log_installation.type_installation=1";
+        INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id where (t_log_installation.date_fin_installation >= :du and t_log_installation.date_fin_installation < CONCAT(:au,'~') and :au <> '') and t_main_data.cvs_id = :id_cvs and t_main_data.annule = :annule and t_log_installation.statut_installation=0 and t_log_installation.is_draft_install=0 and t_log_installation.type_installation=1";
         $st = $this->connection->prepare($query);
         $st->bindValue(":id_cvs", $cvs);
         $st->bindValue(":du", $du);
@@ -897,7 +842,7 @@ else 0 end) end) as nbre_scelle FROM t_log_installation
 
     public function getCVS_CompteursControlPeriodeCount($cvs, $du, $au)
     {
-        $query = "SELECT  Count(*) AS nbre FROM t_main_data INNER JOIN t_log_controle ON t_main_data.id_ = t_log_controle.ref_fiche_identification INNER JOIN t_param_identite AS identite_client ON t_main_data.occupant_id = identite_client.id where (DATE_FORMAT(t_log_controle.date_controle,'%Y-%m-%d')  between :du and :au) and t_main_data.cvs_id = :id_cvs and t_main_data.annule = :annule and t_log_controle.annule = :annule and t_log_controle.is_draft_control='0'";
+        $query = "SELECT  Count(*) AS nbre FROM t_main_data INNER JOIN t_log_controle ON t_main_data.id_ = t_log_controle.ref_fiche_identification INNER JOIN t_param_identite AS identite_client ON t_main_data.occupant_id = identite_client.id where (t_log_controle.date_controle >= IFNULL(DATE(:du),'1000-01-01') and t_log_controle.date_controle < DATE(:au) + INTERVAL 1 DAY) and t_main_data.cvs_id = :id_cvs and t_main_data.annule = :annule and t_log_controle.annule = :annule and t_log_controle.is_draft_control='0'";
         $st = $this->connection->prepare($query);
         $st->bindValue(":id_cvs", $cvs);
         $st->bindValue(":du", $du);
@@ -910,7 +855,7 @@ else 0 end) end) as nbre_scelle FROM t_log_installation
 
     public function getCVS_CompteursFraudePeriodeCount($cvs, $du, $au)
     {
-        $query = "SELECT Count(*) AS nbre FROM t_main_data INNER JOIN t_log_controle ON t_main_data.id_ = t_log_controle.ref_fiche_identification  INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id where (DATE_FORMAT(t_log_controle.date_controle,'%Y-%m-%d')  between :du and :au) and t_main_data.cvs_id = :id_cvs and t_main_data.annule = :annule and t_log_controle.annule = :annule and  t_log_controle.cas_de_fraude='Oui'";
+        $query = "SELECT Count(*) AS nbre FROM t_main_data INNER JOIN t_log_controle ON t_main_data.id_ = t_log_controle.ref_fiche_identification  INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id where (t_log_controle.date_controle >= IFNULL(DATE(:du),'1000-01-01') and t_log_controle.date_controle < DATE(:au) + INTERVAL 1 DAY) and t_main_data.cvs_id = :id_cvs and t_main_data.annule = :annule and t_log_controle.annule = :annule and  t_log_controle.cas_de_fraude='Oui'";
         $st = $this->connection->prepare($query);
         $st->bindValue(":id_cvs", $cvs);
         $st->bindValue(":du", $du);
@@ -956,7 +901,7 @@ INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identi
 
     public function getCVS_CompteursControl($cvs, $du, $au, $approbation_filter = '')
     {
-        $query = "SELECT t_log_controle.controleur,t_log_controle.diagnostics_general,t_log_controle.consommation_de_30jours_actuels,t_log_controle.valeur_du_dernier_ticket,DATE_FORMAT(t_log_controle.date_controle,'%d/%m/%Y') AS date_controle_fr,t_main_data.id_,t_main_data.p_a,t_main_data.client_id,t_main_data.occupant_id,t_main_data.cvs_id,t_main_data.ref_site_identif,t_main_data.tarif_identif,t_main_data.adresse_id,Concat(coalesce(identite_client.nom,''),' ',coalesce(identite_client.postnom,''),' ',coalesce(identite_client.prenom,'')) as nom_client_blue,t_main_data.est_installer,t_main_data.gps_longitude,t_main_data.gps_latitude,t_log_controle.ref_fiche_controle,t_log_controle.numero_serie_cpteur,t_log_controle.marque_compteur,t_log_controle.type_cpteur,t_log_controle.credit_restant,t_log_controle.cas_de_fraude,t_log_controle.client_reconnait_pas,t_log_controle.autocollant_trouver,t_log_controle.etat_fraude,t_log_controle.scelle_compteur_poser,t_log_controle.scelle_coffret_poser,t_log_controle.scelle_cpt_existant,t_log_controle.scelle_coffret_existant,t_log_controle.raison_fraude,t_log_controle.categorie_de_vente,t_log_controle.etat_du_compteur,t_log_controle.date_de_dernier_ticket_rentre,t_log_controle.qte_derniers_kwh_rentre,t_log_controle.tarif_controle,t_log_controle.autocollant_place_controleur,t_log_controle.type_fraude,t_log_controle.observation,t_log_controle.date_controle,t_log_controle.tarif_controle,t_log_controle.ref_last_install_found,t_log_controle.is_draft_control,t_log_controle.approbation_control FROM t_main_data INNER JOIN t_log_controle ON t_main_data.id_ = t_log_controle.ref_fiche_identification INNER JOIN t_param_identite AS identite_client ON t_main_data.occupant_id = identite_client.id where (DATE_FORMAT(t_log_controle.date_controle,'%Y-%m-%d')  between :du and :au) and t_main_data.cvs_id = :id_cvs and t_main_data.annule = :annule and t_log_controle.annule = :annule and t_log_controle.is_draft_control='0' " . $approbation_filter . " Order By t_log_controle.date_controle ASC";
+        $query = "SELECT t_log_controle.controleur,t_log_controle.diagnostics_general,t_log_controle.consommation_de_30jours_actuels,t_log_controle.valeur_du_dernier_ticket,DATE_FORMAT(t_log_controle.date_controle,'%d/%m/%Y') AS date_controle_fr,t_main_data.id_,t_main_data.p_a,t_main_data.client_id,t_main_data.occupant_id,t_main_data.cvs_id,t_main_data.ref_site_identif,t_main_data.tarif_identif,t_main_data.adresse_id,Concat(coalesce(identite_client.nom,''),' ',coalesce(identite_client.postnom,''),' ',coalesce(identite_client.prenom,'')) as nom_client_blue,t_main_data.est_installer,t_main_data.gps_longitude,t_main_data.gps_latitude,t_log_controle.ref_fiche_controle,t_log_controle.numero_serie_cpteur,t_log_controle.marque_compteur,t_log_controle.type_cpteur,t_log_controle.credit_restant,t_log_controle.cas_de_fraude,t_log_controle.client_reconnait_pas,t_log_controle.autocollant_trouver,t_log_controle.etat_fraude,t_log_controle.scelle_compteur_poser,t_log_controle.scelle_coffret_poser,t_log_controle.scelle_cpt_existant,t_log_controle.scelle_coffret_existant,t_log_controle.raison_fraude,t_log_controle.categorie_de_vente,t_log_controle.etat_du_compteur,t_log_controle.date_de_dernier_ticket_rentre,t_log_controle.qte_derniers_kwh_rentre,t_log_controle.tarif_controle,t_log_controle.autocollant_place_controleur,t_log_controle.type_fraude,t_log_controle.observation,t_log_controle.date_controle,t_log_controle.tarif_controle,t_log_controle.ref_last_install_found,t_log_controle.is_draft_control,t_log_controle.approbation_control FROM t_main_data INNER JOIN t_log_controle ON t_main_data.id_ = t_log_controle.ref_fiche_identification INNER JOIN t_param_identite AS identite_client ON t_main_data.occupant_id = identite_client.id where (t_log_controle.date_controle >= IFNULL(DATE(:du),'1000-01-01') and t_log_controle.date_controle < DATE(:au) + INTERVAL 1 DAY) and t_main_data.cvs_id = :id_cvs and t_main_data.annule = :annule and t_log_controle.annule = :annule and t_log_controle.is_draft_control='0' " . $approbation_filter . " Order By t_log_controle.date_controle ASC";
 
         $st = $this->connection->prepare($query);
         $st->bindValue(":id_cvs", $cvs);
@@ -981,7 +926,7 @@ INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identi
 
     public function getCVS_CompteursFraude($cvs, $du, $au)
     {
-        $query = "SELECT DATE_FORMAT(t_log_controle.date_controle,'%d/%m/%Y') AS date_controle_fr,t_main_data.id_,t_main_data.p_a,t_main_data.client_id,t_main_data.occupant_id,Concat(coalesce(identite_client.nom,''),' ',coalesce(identite_client.postnom,''),' ',coalesce(identite_client.prenom,'')) as nom_client_blue,t_main_data.cvs_id,t_main_data.ref_site_identif,t_main_data.tarif_identif,t_main_data.adresse_id,t_main_data.est_installer,t_main_data.gps_longitude,t_main_data.gps_latitude,t_log_controle.ref_fiche_controle,t_log_controle.numero_serie_cpteur,t_log_controle.marque_compteur,t_log_controle.type_cpteur,t_log_controle.credit_restant,t_log_controle.cas_de_fraude,t_log_controle.client_reconnait_pas,t_log_controle.autocollant_trouver,t_log_controle.etat_fraude,t_log_controle.scelle_compteur_poser,t_log_controle.scelle_coffret_poser,t_log_controle.scelle_cpt_existant,t_log_controle.scelle_coffret_existant,t_log_controle.raison_fraude,t_log_controle.categorie_de_vente,t_log_controle.etat_du_compteur,t_log_controle.date_de_dernier_ticket_rentre,t_log_controle.qte_derniers_kwh_rentre,t_log_controle.tarif_controle,t_log_controle.autocollant_place_controleur,t_log_controle.type_fraude,t_log_controle.observation,t_log_controle.date_controle,t_log_controle.tarif_controle,t_log_controle.ref_last_install_found FROM t_main_data INNER JOIN t_log_controle ON t_main_data.id_ = t_log_controle.ref_fiche_identification  INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id where (DATE_FORMAT(t_log_controle.date_controle,'%Y-%m-%d')  between :du and :au) and t_main_data.cvs_id = :id_cvs and t_main_data.annule = :annule and t_log_controle.annule = :annule and t_log_controle.cas_de_fraude='Oui'";
+        $query = "SELECT DATE_FORMAT(t_log_controle.date_controle,'%d/%m/%Y') AS date_controle_fr,t_main_data.id_,t_main_data.p_a,t_main_data.client_id,t_main_data.occupant_id,Concat(coalesce(identite_client.nom,''),' ',coalesce(identite_client.postnom,''),' ',coalesce(identite_client.prenom,'')) as nom_client_blue,t_main_data.cvs_id,t_main_data.ref_site_identif,t_main_data.tarif_identif,t_main_data.adresse_id,t_main_data.est_installer,t_main_data.gps_longitude,t_main_data.gps_latitude,t_log_controle.ref_fiche_controle,t_log_controle.numero_serie_cpteur,t_log_controle.marque_compteur,t_log_controle.type_cpteur,t_log_controle.credit_restant,t_log_controle.cas_de_fraude,t_log_controle.client_reconnait_pas,t_log_controle.autocollant_trouver,t_log_controle.etat_fraude,t_log_controle.scelle_compteur_poser,t_log_controle.scelle_coffret_poser,t_log_controle.scelle_cpt_existant,t_log_controle.scelle_coffret_existant,t_log_controle.raison_fraude,t_log_controle.categorie_de_vente,t_log_controle.etat_du_compteur,t_log_controle.date_de_dernier_ticket_rentre,t_log_controle.qte_derniers_kwh_rentre,t_log_controle.tarif_controle,t_log_controle.autocollant_place_controleur,t_log_controle.type_fraude,t_log_controle.observation,t_log_controle.date_controle,t_log_controle.tarif_controle,t_log_controle.ref_last_install_found FROM t_main_data INNER JOIN t_log_controle ON t_main_data.id_ = t_log_controle.ref_fiche_identification  INNER JOIN t_param_identite AS identite_client ON t_main_data.client_id = identite_client.id where (t_log_controle.date_controle >= IFNULL(DATE(:du),'1000-01-01') and t_log_controle.date_controle < DATE(:au) + INTERVAL 1 DAY) and t_main_data.cvs_id = :id_cvs and t_main_data.annule = :annule and t_log_controle.annule = :annule and t_log_controle.cas_de_fraude='Oui'";
 
         $st = $this->connection->prepare($query);
         $st->bindValue(":id_cvs", $cvs);

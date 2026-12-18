@@ -2,6 +2,8 @@
 
 class PARAM_Notification
 {
+    public $user_create;
+    public $user_update;
 
   public function __construct($db)
   {
@@ -46,24 +48,24 @@ class PARAM_Notification
   {
     $query = "INSERT INTO " . $this->table_name . "  SET ref_log=:ref_log,ref_identif=:ref_identif,num_compteur=:num_compteur,commentaire=:commentaire,statuts_notification=:statuts_notification,n_user_vu=:n_user_vu,n_user_create=:n_user_create,code_province=:code_province,id_site=:id_site,date_annule=:date_annule,activated=:activated,date_vu=:date_vu,type_notification=:type_notification,numero_ticket=:numero_ticket,date_creation_ticket=:date_creation_ticket,n_user_create_ticket=:n_user_create_ticket,tarif=:tarif,ref_transaction=:ref_transaction";
     $stmt = $this->connection->prepare($query);
-    $this->ref_log = strip_tags($this->ref_log);
-    $this->ref_identif = strip_tags($this->ref_identif);
-    $this->num_compteur = strip_tags($this->num_compteur);
-    $this->commentaire = strip_tags($this->commentaire);
-    $this->statuts_notification = strip_tags($this->statuts_notification);
-    $this->n_user_vu = strip_tags($this->n_user_vu);
-    $this->n_user_create = strip_tags($this->n_user_create);
-    $this->code_province = strip_tags($this->code_province);
-    $this->id_site = strip_tags($this->id_site);
-    $this->date_annule = strip_tags($this->date_annule);
-    $this->activated = strip_tags($this->activated);
-    $this->date_vu = strip_tags($this->date_vu);
-    $this->type_notification = strip_tags($this->type_notification);
-    $this->numero_ticket = strip_tags($this->numero_ticket);
-    $this->date_creation_ticket = strip_tags($this->date_creation_ticket);
-    $this->n_user_create_ticket = strip_tags($this->n_user_create_ticket);
-    $this->tarif = strip_tags($this->tarif);
-    $this->ref_transaction = strip_tags($this->ref_transaction);
+    $this->ref_log = strip_tags((string)$this->ref_log);
+    $this->ref_identif = strip_tags((string)$this->ref_identif);
+    $this->num_compteur = strip_tags((string)$this->num_compteur);
+    $this->commentaire = strip_tags((string)$this->commentaire);
+    $this->statuts_notification = strip_tags((string)$this->statuts_notification);
+    $this->n_user_vu = strip_tags((string)$this->n_user_vu);
+    $this->n_user_create = strip_tags((string)$this->n_user_create);
+    $this->code_province = strip_tags((string)$this->code_province);
+    $this->id_site = strip_tags((string)$this->id_site);
+    $this->date_annule = strip_tags((string)$this->date_annule);
+    $this->activated = strip_tags((string)$this->activated);
+    $this->date_vu = strip_tags((string)$this->date_vu);
+    $this->type_notification = strip_tags((string)$this->type_notification);
+    $this->numero_ticket = strip_tags((string)$this->numero_ticket);
+    $this->date_creation_ticket = strip_tags((string)$this->date_creation_ticket);
+    $this->n_user_create_ticket = strip_tags((string)$this->n_user_create_ticket);
+    $this->tarif = strip_tags((string)$this->tarif);
+    $this->ref_transaction = strip_tags((string)$this->ref_transaction);
     $this->datesys = date("Y-m-d H:i:s");
 
     $stmt->bindParam(":ref_log", $this->ref_log);
@@ -99,25 +101,25 @@ class PARAM_Notification
   {
     $query = "UPDATE " . $this->table_name . "  SET ref_identif=:ref_identif,num_compteur=:num_compteur,commentaire=:commentaire,statuts_notification=:statuts_notification,n_user_vu=:n_user_vu,n_user_update=:n_user_update,date_update=:date_update,code_province=:code_province,id_site=:id_site,date_annule=:date_annule,activated=:activated,date_vu=:date_vu,type_notification=:type_notification,numero_ticket=:numero_ticket,date_creation_ticket=:date_creation_ticket,n_user_create_ticket=:n_user_create_ticket,tarif=:tarif,ref_transaction=:ref_transaction WHERE ref_log=:ref_log";
     $stmt = $this->connection->prepare($query);
-    $this->ref_log = strip_tags($this->ref_log);
-    $this->ref_identif = strip_tags($this->ref_identif);
-    $this->num_compteur = strip_tags($this->num_compteur);
-    $this->commentaire = strip_tags($this->commentaire);
-    $this->statuts_notification = strip_tags($this->statuts_notification);
-    $this->n_user_vu = strip_tags($this->n_user_vu);
-    $this->n_user_update = strip_tags($this->n_user_update);
-    $this->date_update = strip_tags($this->date_update);
-    $this->code_province = strip_tags($this->code_province);
-    $this->id_site = strip_tags($this->id_site);
-    $this->date_annule = strip_tags($this->date_annule);
-    $this->activated = strip_tags($this->activated);
-    $this->date_vu = strip_tags($this->date_vu);
-    $this->type_notification = strip_tags($this->type_notification);
-    $this->numero_ticket = strip_tags($this->numero_ticket);
-    $this->date_creation_ticket = strip_tags($this->date_creation_ticket);
-    $this->n_user_create_ticket = strip_tags($this->n_user_create_ticket);
-    $this->tarif = strip_tags($this->tarif);
-    $this->ref_transaction = strip_tags($this->ref_transaction);
+    $this->ref_log = strip_tags((string)$this->ref_log);
+    $this->ref_identif = strip_tags((string)$this->ref_identif);
+    $this->num_compteur = strip_tags((string)$this->num_compteur);
+    $this->commentaire = strip_tags((string)$this->commentaire);
+    $this->statuts_notification = strip_tags((string)$this->statuts_notification);
+    $this->n_user_vu = strip_tags((string)$this->n_user_vu);
+    $this->n_user_update = strip_tags((string)$this->n_user_update);
+    $this->date_update = strip_tags((string)$this->date_update);
+    $this->code_province = strip_tags((string)$this->code_province);
+    $this->id_site = strip_tags((string)$this->id_site);
+    $this->date_annule = strip_tags((string)$this->date_annule);
+    $this->activated = strip_tags((string)$this->activated);
+    $this->date_vu = strip_tags((string)$this->date_vu);
+    $this->type_notification = strip_tags((string)$this->type_notification);
+    $this->numero_ticket = strip_tags((string)$this->numero_ticket);
+    $this->date_creation_ticket = strip_tags((string)$this->date_creation_ticket);
+    $this->n_user_create_ticket = strip_tags((string)$this->n_user_create_ticket);
+    $this->tarif = strip_tags((string)$this->tarif);
+    $this->ref_transaction = strip_tags((string)$this->ref_transaction);
     $this->date_update = date("Y-m-d H:i:s");
 
     $stmt->bindParam(":ref_log", $this->ref_log);
@@ -153,7 +155,7 @@ class PARAM_Notification
   {
     $query = "DELETE FROM " . $this->table_name . " WHERE ref_log=:ref_log";
     $stmt = $this->connection->prepare($query);
-    $this->ref_log = strip_tags($this->ref_log);
+    $this->ref_log = strip_tags((string)$this->ref_log);
     $stmt->bindParam(":ref_log", $this->ref_log);
     if ($stmt->execute()) {
       $result["error"] = 0;
@@ -170,7 +172,7 @@ class PARAM_Notification
     $date_creation_ticket = date("Y-m-d H:i:s");
     $query = "UPDATE  " . $this->table_name . " SET  numero_ticket=:numero_ticket,date_creation_ticket=:date_creation_ticket,n_user_create_ticket=:n_user_create_ticket WHERE ref_log=:ref_log";
     $stmt = $this->connection->prepare($query);
-    $this->ref_log = strip_tags($this->ref_log);
+    $this->ref_log = strip_tags((string)$this->ref_log);
     $stmt->bindParam(":ref_log", $ref_log);
     $stmt->bindParam(":numero_ticket", $num_ticket);
     $stmt->bindParam(":date_creation_ticket", $date_creation_ticket);
@@ -192,7 +194,7 @@ class PARAM_Notification
     $query = "INSERT INTO t_param_notification_photo SET ref_photo=:ref_photo,ref_log=:ref_log,category_pic=:category_pic,n_user_create=:n_user_create,label_photo=:label_photo,datesys=:datesys";
     $stmt = $this->connection->prepare($query);
 
-    //$valide=strip_tags($this->code_site);
+    //$valide=strip_tags((string)$this->code_site);
 
 
     $stmt->bindValue(":ref_photo", $ref_photo);
@@ -295,7 +297,7 @@ class PARAM_Notification
   {
     $query = "SELECT * FROM " . $this->table_name . " WHERE ref_log = ? 	LIMIT 0,1";
     $stmt = $this->connection->prepare($query);
-    $this->ref_log = strip_tags($this->ref_log);
+    $this->ref_log = strip_tags((string)$this->ref_log);
     $stmt->bindParam(1, $this->ref_log);
     $stmt->execute();
     $row = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -354,7 +356,7 @@ class PARAM_Notification
     //->site_id
     $user_filtre = $this->GetUserFilter($user_context);
     $user_filtre .= $filtre;
-    $query = "SELECT
+    $query = "SELECT STRAIGHT_JOIN
       t_param_notification_log.ref_log,
       t_param_notification_log.ref_identif,
       DATE_FORMAT(t_param_notification_log.datesys,'%d/%m/%Y %H:%i:%S') AS datesys_fr,
@@ -412,7 +414,7 @@ class PARAM_Notification
     $user_filtre .= $filtre;
     /* var_dump($user_filtre);
   exit;*/
-    $query = "SELECT
+    $query = "SELECT STRAIGHT_JOIN
 t_param_notification_log.ref_log,
 t_param_notification_log.ref_identif,
 DATE_FORMAT(t_param_notification_log.datesys,'%d/%m/%Y %H:%i:%S') AS datesys_fr,
@@ -443,6 +445,7 @@ t_param_notification_log.from_control_type,
 t_param_notification_log.tarif,
 t_param_notification_log.ref_transaction,
 t_main_data.id_,
+t_main_data.p_a,
 t_param_cvs.libelle FROM t_param_notification_log
 INNER JOIN t_main_data ON t_param_notification_log.ref_identif = t_main_data.id_ 
 INNER JOIN t_param_cvs ON t_param_cvs.`code` = t_main_data.cvs_id 
@@ -468,8 +471,7 @@ INNER JOIN t_param_adresse_entity AS e_avenue ON t_log_adresses.avenue = e_avenu
     $user_filtre = $this->GetUserFilter($user_context);
     $user_filtre .= $filtre;
 
-    $query = "SELECT ref_log FROM t_param_notification_log
-    
+    $query = "SELECT STRAIGHT_JOIN COUNT(*) FROM t_param_notification_log
 INNER JOIN t_main_data ON t_param_notification_log.ref_identif = t_main_data.id_ 
 INNER JOIN t_param_cvs ON t_param_cvs.`code` = t_main_data.cvs_id 
 INNER JOIN t_log_adresses ON t_main_data.adresse_id = t_log_adresses.id 
@@ -481,8 +483,7 @@ INNER JOIN t_param_adresse_entity AS e_avenue ON t_log_adresses.avenue = e_avenu
     $stmt = $this->connection->prepare($query);
     $stmt->bindParam(':id_site', $user_context->site_id);
     $stmt->execute();
-    $num = $stmt->rowCount();
-    return $num;
+    return (int)$stmt->fetchColumn();
   }
   public function countAll_BySearch($search_term, $user_context, $filtre=null)
   {
@@ -490,7 +491,7 @@ INNER JOIN t_param_adresse_entity AS e_avenue ON t_log_adresses.avenue = e_avenu
     $user_filtre = $this->GetUserFilter($user_context);
     $user_filtre .= $filtre;
 
-    $query = "SELECT COUNT(*) as total_rows FROM  t_param_notification_log
+    $query = "SELECT STRAIGHT_JOIN COUNT(*) as total_rows FROM  t_param_notification_log
 INNER JOIN t_main_data ON t_param_notification_log.ref_identif = t_main_data.id_ 
 INNER JOIN t_param_cvs ON t_param_cvs.`code` = t_main_data.cvs_id 
 INNER JOIN t_log_adresses ON t_main_data.adresse_id = t_log_adresses.id 

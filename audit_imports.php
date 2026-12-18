@@ -118,6 +118,7 @@ $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_WARNING);
 		.audit-motifs .badge { font-size: .8rem; padding: .5em .65em; font-weight: 500; }
 		.audit-filters { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
 		.audit-filters label { margin: 0; }
+		.audit-filters .form-control { width: auto; }
 		table.audit-table { width: 100%; margin-bottom: 0; }
 		.audit-table th, .audit-table td { vertical-align: middle; }
 		.audit-file { display: inline-block; max-width: 260px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; }

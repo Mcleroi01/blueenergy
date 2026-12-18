@@ -51,7 +51,7 @@ if ($search_term == "") {
     $stmt = $item->search($search_term, $from_record_num, $records_per_page);
     $total_rows = $item->countAll_BySearch($search_term);
 }
-$search_value = isset($search_term) ? "value='{$search_term}'" : "";
+$search_value = isset($search_term) ? "value='" . htmlspecialchars((string)$search_term, ENT_QUOTES) . "'" : "";
 ?>
 <!doctype html>
 <html lang="fr">
@@ -486,7 +486,7 @@ $search_value = isset($search_term) ? "value='{$search_term}'" : "";
             $("#btn_new_").click(function() {
                 ClearForm();
                 $("#dlg_main #view").val("create_cvs");
-                $("#titre").html("CREATION CVS");
+                $("#titre").html("Nouveau CVS");
                 $("#dlg_main").modal("show");
             });
             <?php //}  
@@ -590,7 +590,7 @@ $search_value = isset($search_term) ? "value='{$search_term}'" : "";
                 e.preventDefault();
                 ClearForm();
                 var jeton_actuel = jQuery(this).attr("data-id");
-                $("#titre").html("MODIFICATION INFORMATIONS CVS");
+                $("#titre").html("Modifier le CVS");
                 $.ajax({
                     url: "controller.php",
                     method: "GET",

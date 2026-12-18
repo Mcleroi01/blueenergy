@@ -1,6 +1,6 @@
 <?php
 // session_start();
-$mnu_title = "ASSIGNATION POUR INSTALLATION";
+$mnu_title = "Assignations pour installation";
 $page_title = "Historique des assignations pour installation";
 $home_page = "lst_assign_install.php";
 $active = "lst_assign_install";
@@ -212,7 +212,7 @@ if ($search_term == '' and $du == "" and $au == "") {
     $stmt = $Abonne->search($du, $au, $search_term, $from_record_num, $records_per_page, $utilisateur, $filtre);
     $total_rows = $Abonne->countAll_BySearch($du, $au, $search_term, $utilisateur, $filtre);
 }
-$search_value = isset($search_term) ? "value='{$search_term}'" : "";
+$search_value = isset($search_term) ? "value='" . htmlspecialchars((string)$search_term, ENT_QUOTES) . "'" : "";
 //}
 ?>
 <!doctype html>
@@ -430,12 +430,12 @@ $search_value = isset($search_term) ? "value='{$search_term}'" : "";
                                         <div class="card">
 
                                             <div class="card-body">
-                                                <div id="record_count" class="font-semi-bold" style="color:#5e6e82;font-size:16px">
+                                                <div id="record_count" class="font-semi-bold" style="color:var(--encre-2);font-size:16px">
 
                                                     <?php echo $total_rows . ' Elément(s)'; ?></div>
                                                 <form method="get" role='search' id="frm_search_advanced">
                                                     <div class="input-group mt-1">
-                                                        <input type="text" id="s" name="s" class="form-control" placeholder="Recherche (nom, adresse, compteur...)" value="<?php echo $search_term; ?>">
+                                                        <input type="text" id="s" name="s" class="form-control" placeholder="Recherche (nom, adresse, compteur...)" value="<?php echo htmlspecialchars((string)($search_term ?? ''), ENT_QUOTES); ?>">
                                                         <button type="submit" name="search" id="btn_search" class="btn btn-primary"><i class="fa fa-search"></i>
                                                         </button>
                                                     </div>
@@ -539,7 +539,7 @@ $search_value = isset($search_term) ? "value='{$search_term}'" : "";
                                                             </div>
                                                             <div class="col-sm-3">
                                                                 <div class="text-dark">
-                                                                    REFERENCE APPARTEMENT
+                                                                    Référence appartement
                                                                 </div>
                                                                 <div class="font-medium text-primary client-device"><?php echo $row_["reference_appartement"];     ?></div>
                                                             </div>
@@ -676,7 +676,7 @@ $search_value = isset($search_term) ? "value='{$search_term}'" : "";
 
                                                 <div class="col-xl-4 col-lg-4 col-md-12 col-sm-12 col-12">
                                                     <div class="form-group">
-                                                        <label>CHEF D'EQUIPE <span class="ml-1 text-danger">*</span></label>
+                                                        <label>Chef d'équipe <span class="ml-1 text-danger">*</span></label>
                                                         <div class="input-group" style="width: 100%;">
 
                                                             <select class='form-control select2' style='width: 100%;' name='chef_equipe_install' id='chef_equipe_install' required>
@@ -688,7 +688,7 @@ $search_value = isset($search_term) ? "value='{$search_term}'" : "";
                                                 </div>
                                                 <div class="col-xl-4 col-lg-4 col-md-12 col-sm-12 col-12">
                                                     <div class="form-group">
-                                                        <label>CONTROLEUR QUALITE <span class="ml-1 text-danger">*</span></label>
+                                                        <label>Contrôleur qualité <span class="ml-1 text-danger">*</span></label>
                                                         <div class="input-group" style="width: 100%;">
 
                                                             <select class='form-control select2' style='width: 100%;' name='controleur_quality' id='controleur_quality'>
@@ -767,7 +767,6 @@ $search_value = isset($search_term) ? "value='{$search_term}'" : "";
 
 
 
-        <script type="text/javascript" src="assets/js/webcam-easy.min.js"></script>
 
         <script src="assets/js/select2.min.js"></script>
         <script src="assets/js/parsley.js"></script>
@@ -893,7 +892,7 @@ $search_value = isset($search_term) ? "value='{$search_term}'" : "";
 
                                     $.each(result.items, function(i, item) {
                                         // Id = generateItemID(lignes);
-                                        $("#list-compteurs").append('<div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">  <div class="client-row card bg-white"><div class="card-body"><div class="custom-control custom-checkbox"><input class="custom-control-input" id="chk_' + item.data.id_ + '" name="tbl-checkbox[]" type="checkbox" value="' + item.data.id_ + '" data-parsley-multiple="tbl-checkbox"><label class="cursor-pointer font-italic d-block custom-control-label" for="chk_' + item.data.id_ + '"> </label></div><div class="row"><div class="col-sm-4"><div class="text-dark">Compteur</div><div class="font-medium text-primary compteur-number">Sans Compteur </div></div><div class="col-sm-4 text-left"><div class="text-dark">Client</div><div class="font-medium text-primary compteur-customer">' + item.data.nom_client_blue + '</div></div><div class="col-sm-4 text-right"><div class="text-dark">Téléphone</div><div class="font-medium text-primary compteur-phone">' + item.data.phone_client_blue + '</div></div></div><div class="row"><div class="col-sm-3"><div class="text-dark">Adresse</div><div class="font-medium text-primary compteur-adress">' + item.adresseTexte + '</div></div><div class="col-sm-3 text-left"><div class="text-dark">CVS</div><div class="font-medium text-primary compteur-cvs">' + item.data.libelle + '</div></div><div class="col-sm-3 text-left"><div class="text-dark">REFERENCE APPARTEMENT</div><div class="font-medium text-primary compteur-cvs">' + item.data.reference_appartement + '</div></div><div class="col-sm-3 text-right"><div class="text-dark">Statut</div><div><span class="badge badge-danger">Non installé</span></div></div><div class="col-sm-3"><div class="text-dark">Identificateur</div><div class="font-medium text-primary compteur-identificateur">' + item.data.nom_complet_identificateur + '</div></div></div></div></div></div>');
+                                        $("#list-compteurs").append('<div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">  <div class="client-row card bg-white"><div class="card-body"><div class="custom-control custom-checkbox"><input class="custom-control-input" id="chk_' + item.data.id_ + '" name="tbl-checkbox[]" type="checkbox" value="' + item.data.id_ + '" data-parsley-multiple="tbl-checkbox"><label class="cursor-pointer font-italic d-block custom-control-label" for="chk_' + item.data.id_ + '"> </label></div><div class="row"><div class="col-sm-4"><div class="text-dark">Compteur</div><div class="font-medium text-primary compteur-number">Sans Compteur </div></div><div class="col-sm-4 text-left"><div class="text-dark">Client</div><div class="font-medium text-primary compteur-customer">' + item.data.nom_client_blue + '</div></div><div class="col-sm-4 text-right"><div class="text-dark">Téléphone</div><div class="font-medium text-primary compteur-phone">' + item.data.phone_client_blue + '</div></div></div><div class="row"><div class="col-sm-3"><div class="text-dark">Adresse</div><div class="font-medium text-primary compteur-adress">' + item.adresseTexte + '</div></div><div class="col-sm-3 text-left"><div class="text-dark">CVS</div><div class="font-medium text-primary compteur-cvs">' + item.data.libelle + '</div></div><div class="col-sm-3 text-left"><div class="text-dark">Référence appartement</div><div class="font-medium text-primary compteur-cvs">' + item.data.reference_appartement + '</div></div><div class="col-sm-3 text-right"><div class="text-dark">Statut</div><div><span class="badge badge-danger">Non installé</span></div></div><div class="col-sm-3"><div class="text-dark">Identificateur</div><div class="font-medium text-primary compteur-identificateur">' + item.data.nom_complet_identificateur + '</div></div></div></div></div></div>');
 
                                     });
                                     if (result.items.length == 0) {
@@ -1060,7 +1059,7 @@ $search_value = isset($search_term) ? "value='{$search_term}'" : "";
                              var itemId = $(this).parents('tr.item-row-install').attr('item-id');
                              var label = $('tr.item-row-install[item-id="' + itemId + '"]').find('span.sn').html();
                              var qte = $('tr.item-row-install[item-id="' + itemId + '"]').find('span.qte').html();
-                             $('#item_titre_install').html('MODIFICATION MATERIEL');
+                             $('#item_titre_install').html("Modifier le matériel");
                              $('#ligne_form_install').modal('show');
                              $('#item-id').val(itemId);
                              $('#item_label_install').val(label).change();
@@ -1083,7 +1082,7 @@ $search_value = isset($search_term) ? "value='{$search_term}'" : "";
                             display: 'none'
                         });
                         $('#mainForm #view').val("create_install_assign");
-                        $('#titre').html('NOUVELLE ASSIGNATION POUR INSTALLATION');
+                        $('#titre').html("Nouvelle assignation pour installation");
                         $('#dlg_main').modal('show');
                         //var d = new Date($.now());
                         //alert(d.getDate()+"-"+(d.getMonth() + 1)+"-"+d.getFullYear()+" "+d.getHours()+":"+d.getMinutes()+":"+d.getSeconds());

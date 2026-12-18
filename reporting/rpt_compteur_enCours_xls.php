@@ -133,6 +133,7 @@ try {
 	$newsheet = $objPHPExcel->getActiveSheet();
 	$newsheet->setTitle("SYNTHESE");
 
+	$rowNumber = 5; // les sites se suivent sur la feuille SYNTHESE, à partir de la ligne 7
 	foreach ($liste_site as $site_item) {
 		$site_classe->code_site = $site_item;
 		$site_classe->GetDetailIN();
@@ -142,7 +143,7 @@ try {
 		$count_cvs = count($cvs_list);
 		$ctr_cvs = 0;
 		$start_l = false;
-		$rowNumber = 7; //start in row 1
+		$rowNumber += 2;
 
 		$newsheet = $objPHPExcel->getActiveSheet();
 
@@ -152,7 +153,7 @@ try {
 		$newsheet->setTitle("SYNTHESE");
 		$newsheet->mergeCells('B' . $rowNumber . ':H' . $rowNumber);
 		cellStyle($newsheet, 'B' . $rowNumber, 14);
-		$newsheet->setCellValue('B' . $rowNumber, 'TABLEAU RESUME  du ' . $du_ . ' au ' . $au_);
+		$newsheet->setCellValue('B' . $rowNumber, 'TABLEAU RESUME ' . $site_classe->intitule_site . ' du ' . $du_ . ' au ' . $au_);
 		cellBorder($newsheet, 'B' . $rowNumber . ':H' . $rowNumber);
 		cellAlign($newsheet, 'B' . $rowNumber, 'C');
 		cellColor($newsheet, 'B' . $rowNumber, 'b6b8b9');

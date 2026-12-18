@@ -1,6 +1,6 @@
 <?php
 // session_start();
-$mnu_title = "ASSIGNATION POUR CONTROLE";
+$mnu_title = "Assignations pour contrôle";
 $page_title = "Historique des assignations pour contrôle";
 $home_page = "lst_assign_control.php";
 $active = "lst_assign_control";
@@ -325,7 +325,7 @@ if ($search_term == '' and $du == "" and $au == "") {
         ]
     ];
 }
-$search_value = isset($search_term) ? "value='{$search_term}'" : "";
+$search_value = isset($search_term) ? "value='" . htmlspecialchars((string)$search_term, ENT_QUOTES) . "'" : "";
 //}
 ?>
 <!doctype html>
@@ -544,11 +544,11 @@ $search_value = isset($search_term) ? "value='{$search_term}'" : "";
 
                                             <div class="card-body">
 
-                                                <div id="record_count" class="font-semi-bold" style="color:#5e6e82;font-size:16px">
+                                                <div id="record_count" class="font-semi-bold" style="color:var(--encre-2);font-size:16px">
                                                     <?php echo $total_rows . ' Elément(s)'; ?></div>
                                                 <form method="get" role='search' id="frm_search_advanced">
                                                     <div class="input-group mt-1">
-                                                        <input type="text" id="srch-term-client" name="s" class="form-control" placeholder="Recherche (nom, adresse, compteur...)" value="<?php echo $search_value; ?>">
+                                                        <input type="text" id="srch-term-client" name="s" class="form-control" placeholder="Recherche (nom, adresse, compteur...)" value="<?php echo htmlspecialchars((string)($search_term ?? ''), ENT_QUOTES); ?>">
                                                         <div class="col-sm-3">
                                                             <div class="form-group text-left mb-0 mt-1">
                                                                 <select class='form-control select2' style='width: 100%;' id='filtre-search' name='filtre-search[]' multiple="multiple">
@@ -752,7 +752,7 @@ $search_value = isset($search_term) ? "value='{$search_term}'" : "";
                                                             </div>
                                                             <div class="col-sm-3">
                                                                 <div class="text-dark">
-                                                                    REFERENCE APPARTEMENT
+                                                                    Référence appartement
                                                                 </div>
                                                                 <div class="font-medium text-primary client-device"><?php
 
@@ -769,7 +769,7 @@ $search_value = isset($search_term) ? "value='{$search_term}'" : "";
                                                                     Chef équipe
 
                                                                 </div>
-                                                                <div class="font-medium text-primary client-phone"><?php echo  $ctl_rw['nom_complet'];      ?></div>
+                                                                <div class="font-medium text-primary client-phone"><?php echo  $ctl_rw['nom_complet'] ?? '';      ?></div>
                                                             </div>
 
                                                             <div class="col-sm-3">
@@ -837,7 +837,6 @@ $search_value = isset($search_term) ? "value='{$search_term}'" : "";
             echo '<div class="btn-group-fab" role="group" aria-label="FAB Menu">
 	  <div>
 		<button type="button" class="btn btn-main btn-primary has-tooltip" data-placement="left" title="Menu" id="btn_new_"> <i class="fa fa-plus"></i> </button>
-		<button type="button" class="btn btn-sub btn-primary has-tooltip" data-placement="left" title="Menu" id="btn_new_"> <i class="fa fa-plus"></i> </button>
 	  </div>
 	</div>';
         }
@@ -910,7 +909,7 @@ $search_value = isset($search_term) ? "value='{$search_term}'" : "";
                                                 </div>
                                                 <div class="col-xl-4 col-lg-4 col-md-12 col-sm-12 col-12">
                                                     <div class="form-group">
-                                                        <label>CHEF D'EQUIPE <span class="ml-1 text-danger">*</span></label>
+                                                        <label>Chef d'équipe <span class="ml-1 text-danger">*</span></label>
                                                         <div class="input-group" style="width: 100%;">
                                                             <select class='form-control select2' style='width: 100%;' name='chef_equipe_control' id='chef_equipe_control' required>
                                                                 <option selected='selected' disabled>Veuillez préciser</option>
@@ -923,7 +922,7 @@ $search_value = isset($search_term) ? "value='{$search_term}'" : "";
 
                                                 <div class="col-xl-4 col-lg-4 col-md-12 col-sm-12 col-12">
                                                     <div class="form-group">
-                                                        <label>CONTROLEUR QUALITE <span class="ml-1 text-danger"></span></label>
+                                                        <label>Contrôleur qualité <span class="ml-1 text-danger"></span></label>
                                                         <div class="input-group" style="width: 100%;">
 
                                                             <select class='form-control select2' style='width: 100%;' name='controleur_quality' id='controleur_quality'>
@@ -1219,7 +1218,7 @@ $search_value = isset($search_term) ? "value='{$search_term}'" : "";
                     });
                     //$('#cpteur_selecteur').prop("display","none");
                     $('#mainForm #view').val("create_control_assign");
-                    $('#titre').html('NOUVELLE ASSIGNATION POUR CONTROLE');
+                    $('#titre').html("Nouvelle assignation pour contrôle");
                     $('#dlg_main').show();
 
                 });
@@ -1529,7 +1528,7 @@ $search_value = isset($search_term) ? "value='{$search_term}'" : "";
                                 $.each(result.items, function(i, item) {
                                     // Id = generateItemID(lignes);
                                     //<div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12"> 
-                                    $("#list-compteurs").append(' <div class="client-row card bg-white"><div class="card-body"><div class="custom-control custom-checkbox"><input class="custom-control-input" id="chk_' + item.data.id_ + '" name="tbl-checkbox[]" type="checkbox" value="' + item.data.id_ + '" data-parsley-multiple="tbl-checkbox"><label class="cursor-pointer font-italic d-block custom-control-label" for="chk_' + item.data.id_ + '"> </label></div><div class="row"><div class="col-sm-3"><div class="text-dark">Compteur</div><div class="font-medium text-primary compteur-number">' + item.data.num_compteur_actuel + ' </div></div><div class="col-sm-3 text-left"><div class="text-dark">Date dernier contrôle</div><div class="font-medium text-primary compteur-customer">' + item.data.date_dernier_controle_fr + ' <span class="badge badge-danger">' + item.data.jour_passer_dernier_controle + ' jour(s)</span></div></div><div class="col-sm-3 text-left"><div class="text-dark">Client</div><div class="font-medium text-primary compteur-customer">' + item.data.nom_client_blue + '</div></div><div class="col-sm-3 text-right"><div class="text-dark">Téléphone</div><div class="font-medium text-primary compteur-phone">' + item.data.phone_client_blue + '</div></div><div class="col-sm-3"><div class="text-dark">Adresse</div><div class="font-medium text-primary compteur-adress">' + item.adresseTexte + '</div></div><div class="col-sm-3 text-left"><div class="text-dark">CVS</div><div class="font-medium text-primary compteur-cvs">' + item.data.libelle + '</div></div><div class="col-sm-3 text-left"><div class="text-dark">REFERENCE APPARTEMENT</div><div class="font-medium text-primary compteur-cvs">' + item.data.reference_appartement + '</div></div><div class="col-sm-3 text-right"><div class="text-dark">Statut</div><div><span class="badge badge-danger">' + '' + '</span></div></div></div></div></div>');
+                                    $("#list-compteurs").append(' <div class="client-row card bg-white"><div class="card-body"><div class="custom-control custom-checkbox"><input class="custom-control-input" id="chk_' + item.data.id_ + '" name="tbl-checkbox[]" type="checkbox" value="' + item.data.id_ + '" data-parsley-multiple="tbl-checkbox"><label class="cursor-pointer font-italic d-block custom-control-label" for="chk_' + item.data.id_ + '"> </label></div><div class="row"><div class="col-sm-3"><div class="text-dark">Compteur</div><div class="font-medium text-primary compteur-number">' + item.data.num_compteur_actuel + ' </div></div><div class="col-sm-3 text-left"><div class="text-dark">Date dernier contrôle</div><div class="font-medium text-primary compteur-customer">' + item.data.date_dernier_controle_fr + ' <span class="badge badge-danger">' + item.data.jour_passer_dernier_controle + ' jour(s)</span></div></div><div class="col-sm-3 text-left"><div class="text-dark">Client</div><div class="font-medium text-primary compteur-customer">' + item.data.nom_client_blue + '</div></div><div class="col-sm-3 text-right"><div class="text-dark">Téléphone</div><div class="font-medium text-primary compteur-phone">' + item.data.phone_client_blue + '</div></div><div class="col-sm-3"><div class="text-dark">Adresse</div><div class="font-medium text-primary compteur-adress">' + item.adresseTexte + '</div></div><div class="col-sm-3 text-left"><div class="text-dark">CVS</div><div class="font-medium text-primary compteur-cvs">' + item.data.libelle + '</div></div><div class="col-sm-3 text-left"><div class="text-dark">Référence appartement</div><div class="font-medium text-primary compteur-cvs">' + item.data.reference_appartement + '</div></div><div class="col-sm-3 text-right"><div class="text-dark">Statut</div><div><span class="badge badge-danger">' + '' + '</span></div></div></div></div></div>');
                                     // item.data.etat_compteur
                                 });
                                 if (result.items.length == 0) {

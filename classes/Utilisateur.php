@@ -122,7 +122,7 @@ class Utilisateur
 		$query = "SELECT code_utilisateur,nom_utilisateur,nom_complet,chef_equipe_id,id_organisme	FROM " . $this->table_name . "
 				WHERE (chef_equipe_id = :id_u)";
 		$stmt = $this->conn->prepare($query);
-		// $this->code_utilisateur=(strip_tags($this->code_utilisateur));
+		// $this->code_utilisateur=(strip_tags((string)$this->code_utilisateur));
 		$stmt->bindParam(':id_u', $user_context['code_utilisateur']);
 		$stmt->execute();
 		$rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -135,7 +135,7 @@ class Utilisateur
 				$query = "SELECT code_utilisateur,nom_utilisateur,nom_complet,chef_equipe_id,id_organisme	FROM " . $this->table_name . "
 			WHERE (chef_equipe_id = :id_u and  id_organisme = :id_organisme)";	 
 				$stmt = $this->conn->prepare( $query );
-				// $this->code_utilisateur=(strip_tags($this->code_utilisateur));
+				// $this->code_utilisateur=(strip_tags((string)$this->code_utilisateur));
 				$stmt->bindParam(':id_u',  $user_context['code_utilisateur']);
 				$stmt->bindParam(':id_organisme', $user_context['id_organisme']); 
 				$stmt->execute(); 
@@ -226,21 +226,21 @@ class Utilisateur
                     " . $this->table_name . "  SET  code_utilisateur=:code_utilisateur,nom_utilisateur=:nom_utilisateur,nom_complet=:nom_complet,mot_de_passe=:mot_de_passe,n_user_create=:n_user_create ,datesys=:datesys,id_group=:id_group,activated=:activated,site_id=:site_id,phone_user=:phone_user,email_user=:email_user,chef_equipe_id=:chef_equipe_id,id_organisme=:id_organisme,id_organisme_chief=:id_organisme_chief,access_au_module_deux=:access_au_module_deux,is_chief=:is_chief";
 
 		$stmt = $this->conn->prepare($query);
-		$this->code_utilisateur = (strip_tags($this->code_utilisateur));
-		$this->nom_utilisateur = (strip_tags($this->nom_utilisateur));
-		$this->nom_complet = (strip_tags($this->nom_complet));
+		$this->code_utilisateur = (strip_tags((string)$this->code_utilisateur));
+		$this->nom_utilisateur = (strip_tags((string)$this->nom_utilisateur));
+		$this->nom_complet = (strip_tags((string)$this->nom_complet));
 		$this->mot_de_passe = MotDePasse::pourStockage($this->conn, MotDePasse::PAR_DEFAUT);
-		$this->n_user_create = (strip_tags($this->n_user_create));
-		$this->id_group = (strip_tags($this->id_group));
-		$this->activated = (strip_tags($this->activated));
-		$this->site_id = (strip_tags($this->site_id));
-		$this->phone_user = (strip_tags($this->phone_user));
-		$this->email_user = (strip_tags($this->email_user));
-		$this->chef_equipe_id = (strip_tags($this->chef_equipe_id));
-		$this->id_organisme = (strip_tags($this->id_organisme));
-		$this->id_organisme_chief = (strip_tags($this->id_organisme_chief));
-		$this->is_chief = (strip_tags($this->is_chief));
-		$this->access_au_module_deux = (strip_tags($this->access_au_module_deux));
+		$this->n_user_create = (strip_tags((string)$this->n_user_create));
+		$this->id_group = (strip_tags((string)$this->id_group));
+		$this->activated = (strip_tags((string)$this->activated));
+		$this->site_id = (strip_tags((string)$this->site_id));
+		$this->phone_user = (strip_tags((string)$this->phone_user));
+		$this->email_user = (strip_tags((string)$this->email_user));
+		$this->chef_equipe_id = (strip_tags((string)$this->chef_equipe_id));
+		$this->id_organisme = (strip_tags((string)$this->id_organisme));
+		$this->id_organisme_chief = (strip_tags((string)$this->id_organisme_chief));
+		$this->is_chief = (strip_tags((string)$this->is_chief));
+		$this->access_au_module_deux = (strip_tags((string)$this->access_au_module_deux));
 		$this->is_sync = 0;
 		$this->datesys = date('Y-m-d H:i:s');
 
@@ -277,7 +277,7 @@ class Utilisateur
 			LIMIT 0,1";
 
 		$stmt = $this->conn->prepare($query);
-		$this->code_utilisateur = (strip_tags($this->code_utilisateur));
+		$this->code_utilisateur = (strip_tags((string)$this->code_utilisateur));
 		$stmt->bindParam(1, $this->code_utilisateur);
 		$stmt->execute();
 		$row = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -291,7 +291,7 @@ class Utilisateur
 			LIMIT 0,1";
 
 		$stmt = $this->conn->prepare($query);
-		$user_id = (strip_tags($user_id));
+		$user_id = (strip_tags((string)$user_id));
 		$stmt->bindParam(1, $user_id);
 
 		$cacher = new Cacher();
@@ -310,7 +310,7 @@ class Utilisateur
 			LIMIT 0,1";
 
 		$stmt = $this->conn->prepare($query);
-		$user_id = (strip_tags($user_id));
+		$user_id = (strip_tags((string)$user_id));
 		$stmt->bindParam(1, $user_id);
 
 		$cacher = new Cacher();
@@ -328,20 +328,20 @@ class Utilisateur
                 SET nom_utilisateur=:nom_utilisateur,nom_complet=:nom_complet,n_user_update=:n_user_update ,date_update=:date_update,id_group=:id_group,activated=:activated,site_id=:site_id,phone_user=:phone_user,email_user=:email_user,chef_equipe_id=:chef_equipe_id,id_organisme=:id_organisme,id_organisme_chief=:id_organisme_chief,access_au_module_deux=:access_au_module_deux,is_chief=:is_chief  WHERE code_utilisateur=:code_utilisateur";
 
 		$stmt = $this->conn->prepare($query);
-		$this->code_utilisateur = (strip_tags($this->code_utilisateur));
-		$this->nom_utilisateur = (strip_tags($this->nom_utilisateur));
-		$this->nom_complet = (strip_tags($this->nom_complet));
-		$this->n_user_update = (strip_tags($this->n_user_update));
-		$this->id_group = (strip_tags($this->id_group));
-		$this->activated = (strip_tags($this->activated));
-		$this->site_id = (strip_tags($this->site_id));
-		$this->phone_user = (strip_tags($this->phone_user));
-		$this->email_user = (strip_tags($this->email_user));
-		$this->chef_equipe_id = (strip_tags($this->chef_equipe_id));
-		$this->id_organisme = (strip_tags($this->id_organisme));
-		$this->id_organisme_chief = (strip_tags($this->id_organisme_chief));
-		$this->is_chief = (strip_tags($this->is_chief));
-		$this->access_au_module_deux = (strip_tags($this->access_au_module_deux));
+		$this->code_utilisateur = (strip_tags((string)$this->code_utilisateur));
+		$this->nom_utilisateur = (strip_tags((string)$this->nom_utilisateur));
+		$this->nom_complet = (strip_tags((string)$this->nom_complet));
+		$this->n_user_update = (strip_tags((string)$this->n_user_update));
+		$this->id_group = (strip_tags((string)$this->id_group));
+		$this->activated = (strip_tags((string)$this->activated));
+		$this->site_id = (strip_tags((string)$this->site_id));
+		$this->phone_user = (strip_tags((string)$this->phone_user));
+		$this->email_user = (strip_tags((string)$this->email_user));
+		$this->chef_equipe_id = (strip_tags((string)$this->chef_equipe_id));
+		$this->id_organisme = (strip_tags((string)$this->id_organisme));
+		$this->id_organisme_chief = (strip_tags((string)$this->id_organisme_chief));
+		$this->is_chief = (strip_tags((string)$this->is_chief));
+		$this->access_au_module_deux = (strip_tags((string)$this->access_au_module_deux));
 		$this->is_sync = 0;
 		$this->date_update = date('Y-m-d H:i:s');
 
@@ -375,7 +375,7 @@ class Utilisateur
 	{
 		$query = "DELETE FROM " . $this->table_name . " WHERE code_utilisateur=:code_utilisateur";
 		$stmt = $this->conn->prepare($query);
-		$this->code_utilisateur = (strip_tags($this->code_utilisateur));
+		$this->code_utilisateur = (strip_tags((string)$this->code_utilisateur));
 		$stmt->bindParam(":code_utilisateur", $this->code_utilisateur);
 		if ($stmt->execute()) {
 			return true;
@@ -389,7 +389,7 @@ class Utilisateur
 		$query = "UPDATE " . $this->table_name . " set mot_de_passe=:mot_de_passe WHERE code_utilisateur=:code_utilisateur";
 		$stmt = $this->conn->prepare($query);
 		$stmt->bindValue(":mot_de_passe", MotDePasse::pourStockage($this->conn, MotDePasse::PAR_DEFAUT));
-		$this->code_utilisateur = (strip_tags($this->code_utilisateur));
+		$this->code_utilisateur = (strip_tags((string)$this->code_utilisateur));
 		$stmt->bindParam(":code_utilisateur", $this->code_utilisateur);
 		if ($stmt->execute()) {
 			return true;
@@ -418,7 +418,7 @@ INNER JOIN t_utilisateurs ON t_utilisateurs.id_group = ts_group_user.id_group OR
 		$query = "SELECT code_utilisateur,nom_utilisateur,nom_complet	FROM " . $this->table_name . "
 			WHERE id_organisme = ? and is_chief =1";
 		$stmt = $this->conn->prepare($query);
-		$this->code_utilisateur = (strip_tags($this->code_utilisateur));
+		$this->code_utilisateur = (strip_tags((string)$this->code_utilisateur));
 		$stmt->bindParam(1, $id_org);
 		$stmt->execute();
 		return $stmt;
@@ -429,7 +429,7 @@ INNER JOIN t_utilisateurs ON t_utilisateurs.id_group = ts_group_user.id_group OR
 		$query = "SELECT t_utilisateurs.code_utilisateur,t_utilisateurs.nom_complet,t_utilisateurs.nom_utilisateur,t_utilisateurs.id_group,t_utilisateurs.activated,t_utilisateurs.is_chief,t_utilisateurs.id_organisme,t_utilisateurs.chef_equipe_id,t_utilisateurs.site_id,t_utilisateurs.phone_user,t_utilisateurs.email_user,ts_group_user.id_service FROM t_utilisateurs INNER JOIN ts_group_user ON t_utilisateurs.id_group = ts_group_user.id_group 
 		  WHERE id_organisme = ? and is_chief =1 and ts_group_user.id_service='1'";
 		$stmt = $this->conn->prepare($query);
-		$this->code_utilisateur = (strip_tags($this->code_utilisateur));
+		$this->code_utilisateur = (strip_tags((string)$this->code_utilisateur));
 		$stmt->bindParam(1, $id_org);
 		$stmt->execute();
 		return $stmt;
@@ -446,7 +446,7 @@ INNER JOIN t_utilisateurs ON t_utilisateurs.id_group = ts_group_user.id_group OR
 		  WHERE id_organisme = ? and is_chief =1 and (ts_group_user.id_service='2' OR  ts_group_user.id_service='4') " . $user_filtre;
 		//		  WHERE id_organisme = ? and is_chief =1 and ts_group_user.id_service='2'"; 
 		$stmt = $this->conn->prepare($query);
-		$this->code_utilisateur = (strip_tags($this->code_utilisateur));
+		$this->code_utilisateur = (strip_tags((string)$this->code_utilisateur));
 		$stmt->bindParam(1, $id_org);
 		$stmt->execute();
 		return $stmt;
@@ -456,7 +456,7 @@ INNER JOIN t_utilisateurs ON t_utilisateurs.id_group = ts_group_user.id_group OR
 		$query = "SELECT t_utilisateurs.code_utilisateur,t_utilisateurs.nom_complet,t_utilisateurs.nom_utilisateur,t_utilisateurs.id_group,t_utilisateurs.activated,t_utilisateurs.is_chief,t_utilisateurs.id_organisme,t_utilisateurs.chef_equipe_id,t_utilisateurs.site_id,t_utilisateurs.phone_user,t_utilisateurs.email_user,ts_group_user.id_service FROM t_utilisateurs INNER JOIN ts_group_user ON t_utilisateurs.id_group = ts_group_user.id_group 
 		  WHERE id_organisme = ? and is_chief =1 and ts_group_user.id_service='0'";
 		$stmt = $this->conn->prepare($query);
-		$this->code_utilisateur = (strip_tags($this->code_utilisateur));
+		$this->code_utilisateur = (strip_tags((string)$this->code_utilisateur));
 		$stmt->bindParam(1, $id_org);
 		$stmt->execute();
 		return $stmt;
@@ -466,7 +466,7 @@ INNER JOIN t_utilisateurs ON t_utilisateurs.id_group = ts_group_user.id_group OR
 		$query = "SELECT t_utilisateurs.code_utilisateur,t_utilisateurs.nom_complet,t_utilisateurs.nom_utilisateur,t_utilisateurs.id_group,t_utilisateurs.activated,t_utilisateurs.is_chief,t_utilisateurs.id_organisme,t_utilisateurs.chef_equipe_id,t_utilisateurs.site_id,t_utilisateurs.phone_user,t_utilisateurs.email_user,ts_group_user.id_service FROM t_utilisateurs INNER JOIN ts_group_user ON t_utilisateurs.id_group = ts_group_user.id_group 
 		  WHERE ts_group_user.id_service='4'";
 		$stmt = $this->conn->prepare($query);
-		// $this->code_utilisateur=(strip_tags($this->code_utilisateur));
+		// $this->code_utilisateur=(strip_tags((string)$this->code_utilisateur));
 		$stmt->execute();
 		return $stmt;
 	}
@@ -485,7 +485,7 @@ INNER JOIN t_utilisateurs ON t_utilisateurs.id_group = ts_group_user.id_group OR
 		  WHERE  ts_assignation_group.id_droit=:quality_law";
 			$stmt = $this->conn->prepare($query);
 			$stmt->bindParam(':quality_law', $quality_law);
-			// $this->code_utilisateur=(strip_tags($this->code_utilisateur));
+			// $this->code_utilisateur=(strip_tags((string)$this->code_utilisateur));
 			$stmt->execute();
 			return $stmt;
 		}
@@ -498,7 +498,7 @@ INNER JOIN t_utilisateurs ON t_utilisateurs.id_group = ts_group_user.id_group OR
 		$stmt = $this->conn->prepare($query);
 		$stmt->bindParam(':quality_law', $quality_law);
 		$stmt->bindParam(':site_id', $user_context->site_id);
-		// $this->code_utilisateur=(strip_tags($this->code_utilisateur));
+		// $this->code_utilisateur=(strip_tags((string)$this->code_utilisateur));
 		$stmt->execute();
 		return $stmt;
 	}
@@ -511,7 +511,7 @@ INNER JOIN t_utilisateurs ON t_utilisateurs.id_group = ts_group_user.id_group OR
 		$query = "SELECT t_utilisateurs.code_utilisateur,t_utilisateurs.nom_complet,t_utilisateurs.nom_utilisateur,t_utilisateurs.id_group,t_utilisateurs.activated,t_utilisateurs.is_chief,t_utilisateurs.id_organisme,t_utilisateurs.chef_equipe_id,t_utilisateurs.site_id,t_utilisateurs.phone_user,t_utilisateurs.email_user,ts_group_user.id_service FROM t_utilisateurs INNER JOIN ts_group_user ON t_utilisateurs.id_group = ts_group_user.id_group 
 		  WHERE ts_group_user.id_service='2'";
 		$stmt = $this->conn->prepare($query);
-		// $this->code_utilisateur=(strip_tags($this->code_utilisateur));
+		// $this->code_utilisateur=(strip_tags((string)$this->code_utilisateur));
 		$stmt->execute();
 		return $stmt;
 	}
@@ -521,7 +521,7 @@ INNER JOIN t_utilisateurs ON t_utilisateurs.id_group = ts_group_user.id_group OR
 		$query = "SELECT t_utilisateurs.code_utilisateur,t_utilisateurs.nom_complet,t_utilisateurs.nom_utilisateur,t_utilisateurs.id_group,t_utilisateurs.activated,t_utilisateurs.is_chief,t_utilisateurs.id_organisme,t_utilisateurs.chef_equipe_id,t_utilisateurs.site_id,t_utilisateurs.phone_user,t_utilisateurs.email_user,ts_group_user.id_service FROM t_utilisateurs INNER JOIN ts_group_user ON t_utilisateurs.id_group = ts_group_user.id_group 
 		  WHERE ts_group_user.id_service='1'";
 		$stmt = $this->conn->prepare($query);
-		// $this->code_utilisateur=(strip_tags($this->code_utilisateur));
+		// $this->code_utilisateur=(strip_tags((string)$this->code_utilisateur));
 		$stmt->execute();
 		return $stmt;
 	}
@@ -531,7 +531,7 @@ INNER JOIN t_utilisateurs ON t_utilisateurs.id_group = ts_group_user.id_group OR
 		$query = "SELECT t_utilisateurs.code_utilisateur,t_utilisateurs.nom_complet,t_utilisateurs.nom_utilisateur,t_utilisateurs.id_group,t_utilisateurs.activated,t_utilisateurs.is_chief,t_utilisateurs.id_organisme,t_utilisateurs.chef_equipe_id,t_utilisateurs.site_id,t_utilisateurs.phone_user,t_utilisateurs.email_user,ts_group_user.id_service FROM t_utilisateurs INNER JOIN ts_group_user ON t_utilisateurs.id_group = ts_group_user.id_group 
 		  WHERE ts_group_user.id_service='0'";
 		$stmt = $this->conn->prepare($query);
-		// $this->code_utilisateur=(strip_tags($this->code_utilisateur));
+		// $this->code_utilisateur=(strip_tags((string)$this->code_utilisateur));
 		$stmt->execute();
 		return $stmt;
 	}
@@ -575,7 +575,7 @@ INNER JOIN t_utilisateurs ON t_utilisateurs.id_group = ts_group_user.id_group OR
 			$query = "SELECT code_utilisateur,nom_utilisateur,nom_complet	FROM " . $this->table_name . "
 			WHERE (chef_equipe_id = :id_u and  id_organisme = :id_organisme)";
 			$stmt = $this->conn->prepare($query);
-			// $this->code_utilisateur=(strip_tags($this->code_utilisateur));
+			// $this->code_utilisateur=(strip_tags((string)$this->code_utilisateur));
 			$stmt->bindParam(':id_u', $id_u);
 			$stmt->bindParam(':id_organisme', $id_org);
 			$stmt->execute();
@@ -596,7 +596,7 @@ INNER JOIN t_utilisateurs ON t_utilisateurs.id_group = ts_group_user.id_group OR
 		$query = "SELECT code_utilisateur,nom_utilisateur,nom_complet	FROM " . $this->table_name . "
 			WHERE (chef_equipe_id = :id_chief)";
 		$stmt = $this->conn->prepare($query);
-		// $this->code_utilisateur=(strip_tags($this->code_utilisateur));
+		// $this->code_utilisateur=(strip_tags((string)$this->code_utilisateur));
 		$stmt->bindParam(':id_chief', $id_chief);
 		$stmt->execute();
 		return $stmt;
@@ -618,7 +618,7 @@ INNER JOIN t_utilisateurs ON t_utilisateurs.id_group = ts_group_user.id_group OR
 	{
 		$query = "SELECT t_utilisateurs.code_utilisateur, t_utilisateurs.nom_utilisateur, t_utilisateurs.id_group, t_utilisateurs.activated, t_utilisateurs.is_chief, t_utilisateurs.id_organisme, t_utilisateurs.chef_equipe_id, t_utilisateurs.site_id, t_utilisateurs.access_au_module_deux, t_utilisateurs.phone_user, t_utilisateurs.email_user, ts_group_user.id_service, t_utilisateurs.nom_complet FROM t_utilisateurs INNER JOIN ts_group_user ON t_utilisateurs.id_group = ts_group_user.id_group WHERE code_utilisateur = ? LIMIT 0, 1";
 		$stmt = $this->conn->prepare($query);
-		$this->code_utilisateur = strip_tags($this->code_utilisateur);
+		$this->code_utilisateur = strip_tags((string)$this->code_utilisateur);
 		$stmt->bindParam(1, $this->code_utilisateur);
 		$stmt->execute();
 		$row = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -646,7 +646,7 @@ INNER JOIN t_utilisateurs ON t_utilisateurs.id_group = ts_group_user.id_group OR
 		  WHERE code_utilisateur = ?
 			LIMIT 0,1";
 		$stmt = $this->conn->prepare($query);
-		$id = (strip_tags($id));
+		$id = (strip_tags((string)$id));
 		$stmt->bindParam(1, $id);
 
 		$cacher = new Cacher();
@@ -765,44 +765,36 @@ INNER JOIN t_utilisateurs ON t_utilisateurs.id_group = ts_group_user.id_group";
 		return $this->cacheDroitAudit[$code] = $ok;
 	}
 
+	/** Droits du groupe, lus une seule fois par requête HTTP : une page les teste des centaines de fois. */
+	private static $droitsDuGroupe = [];
+
 	function HasDroits($code_droit)
 	{
-
-		$query = "select id_droit,id_group_ FROM ts_assignation_group WHERE id_group_=:id_group_ AND id_droit=:id_droit";
-		$stmt = $this->conn->prepare($query);
-		$code_droit = (strip_tags($code_droit));
-		$this->id_group = (strip_tags($this->id_group));
-		$stmt->bindParam(":id_group_", $this->id_group);
-		$stmt->bindParam(":id_droit", $code_droit);
-		$stmt->execute();
-		if ($stmt->rowCount() > 0) {
-			return true;
-		} else {
-			return false;
+		$this->id_group = strip_tags((string)$this->id_group);
+		if (!isset(self::$droitsDuGroupe[$this->id_group])) {
+			$stmt = $this->conn->prepare("SELECT id_droit FROM ts_assignation_group WHERE id_group_ = ?");
+			if (!$stmt || !$stmt->execute([$this->id_group])) {
+				return false;
+			}
+			$droits = [];
+			foreach ($stmt->fetchAll(PDO::FETCH_COLUMN) as $droit) {
+				$droits[mb_strtolower(rtrim((string)$droit))] = true;
+			}
+			self::$droitsDuGroupe[$this->id_group] = $droits;
 		}
+		return isset(self::$droitsDuGroupe[$this->id_group][mb_strtolower(rtrim(strip_tags((string)$code_droit)))]);
 	}
 
 	function HasGlobalAccess()
 	{
-		$code_droit = '10_710';
-		$query = "select id_droit,id_group_ FROM ts_assignation_group WHERE id_group_=:id_group_ AND id_droit=:id_droit";
-		$stmt = $this->conn->prepare($query);
-		//  $code_droit=(strip_tags($code_droit));
-		$this->id_group = (strip_tags($this->id_group));
-		$stmt->bindParam(":id_group_", $this->id_group);
-		$stmt->bindParam(":id_droit", $code_droit);
-		$stmt->execute();
-		if ($stmt->rowCount() > 0) {
-			return true;
-		} else {
-			return false;
-		}
+		return $this->HasDroits('10_710');
 	}
+
 	function GetSettingValue($code)
 	{
 		$query = "SELECT id, value_setting FROM t_app_setting WHERE id = :id";
 		$stmt = $this->conn->prepare($query);
-		$code = strip_tags($code);
+		$code = strip_tags((string)$code);
 		$stmt->bindParam(":id", $code);
 		$stmt->execute();
 		$uRow = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -819,8 +811,8 @@ INNER JOIN t_utilisateurs ON t_utilisateurs.id_group = ts_group_user.id_group";
 	{
 		$query = "select id,default_value FROM t_app_setting WHERE id=:id";
 		$stmt = $this->conn->prepare($query);
-		$code = (strip_tags($code));
-		$this->id_group = (strip_tags($this->id_group));
+		$code = (strip_tags((string)$code));
+		$this->id_group = (strip_tags((string)$this->id_group));
 		$stmt->bindParam(":id", $code);
 		$stmt->execute();
 		$uRow = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -927,7 +919,7 @@ INNER JOIN t_utilisateurs ON t_utilisateurs.id_group = ts_group_user.id_group";
 		// try
 		// {
 		$stmt = $this->conn->prepare("SELECT code_utilisateur,nom_utilisateur,mot_de_passe,id_group,activated FROM " . $this->table_name . " WHERE nom_utilisateur=:nom_utilisateur");
-		$stmt->execute(array(":nom_utilisateur" => strip_tags($email)));
+		$stmt->execute(array(":nom_utilisateur" => strip_tags((string)$email)));
 		$userRow = $stmt->fetch(\PDO::FETCH_ASSOC);
 		// $userRow=$stmt->fetch();	
 		// var_dump($userRow);

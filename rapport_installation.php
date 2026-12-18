@@ -213,8 +213,8 @@ if (isset($_POST['ajax_action']) && $_POST['ajax_action'] == 'get_cvs_by_site') 
 														<div class="col-xl-2 col-lg-2 col-md-12 col-sm-12 col-12 ">
 															<label> </label>
 															<p class="text-right">
-																<button type="submit" class="btn btn-outline-primary" style="margin-top: 5px;">
-																	<i class="fas fa-file-excel mr-2"></i>Extraire Excel
+																<button type="submit" class="btn btn-success" style="margin-top: 5px;">
+																	<i class="fas fa-file-excel mr-2"></i>Extraire en Excel
 																</button>
 															</p>
 														</div>

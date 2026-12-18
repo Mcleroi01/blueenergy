@@ -49,10 +49,10 @@ class GroupUtilisateur
                 SET id_group=:id_group,intitule=:intitule,n_user_create=:n_user_create,datesys=:datesys,activated=:activated,access_any_where=:access_any_where,is_sync=:is_sync,id_service=:id_service";
 
 		$stmt = $this->conn->prepare($query);
-		$this->id_group = (strip_tags($this->id_group));
-		$this->intitule = (strip_tags($this->intitule));
-		$this->id_service = (strip_tags($this->id_service));
-		$this->n_user_create = (strip_tags($this->n_user_create));
+		$this->id_group = (strip_tags((string)$this->id_group));
+		$this->intitule = (strip_tags((string)$this->intitule));
+		$this->id_service = (strip_tags((string)$this->id_service));
+		$this->n_user_create = (strip_tags((string)$this->n_user_create));
 		$this->activated = 1;
 		$this->access_any_where = 0;
 		$this->is_sync = 0;
@@ -102,12 +102,12 @@ class GroupUtilisateur
                 SET  intitule=:intitule,date_update=:date_update,n_user_update=:n_user_update,activated=:activated,access_any_where=:access_any_where,is_sync=:is_sync,id_service=:id_service  WHERE id_group=:id_group";
 
 		$stmt = $this->conn->prepare($query);
-		$this->id_group = (strip_tags($this->id_group));
-		$this->intitule = (strip_tags($this->intitule));
-		$this->id_service = (strip_tags($this->id_service));
-		$this->n_user_update = (strip_tags($this->n_user_update));
-		$this->activated = 1; //(strip_tags($this->activated));   
-		$this->access_any_where = 0; //(strip_tags($this->access_any_where));      
+		$this->id_group = (strip_tags((string)$this->id_group));
+		$this->intitule = (strip_tags((string)$this->intitule));
+		$this->id_service = (strip_tags((string)$this->id_service));
+		$this->n_user_update = (strip_tags((string)$this->n_user_update));
+		$this->activated = 1; //(strip_tags((string)$this->activated));   
+		$this->access_any_where = 0; //(strip_tags((string)$this->access_any_where));      
 		$this->is_sync = 0;
 		$this->date_update = date('Y-m-d H:i:s');
 
@@ -135,7 +135,7 @@ class GroupUtilisateur
 		//write query
 		$query = "DELETE FROM " . $this->table_name . " WHERE id_group=:id_group";
 		$stmt = $this->conn->prepare($query);
-		$this->id_group = (strip_tags($this->id_group));
+		$this->id_group = (strip_tags((string)$this->id_group));
 		$stmt->bindParam(":id_group", $this->id_group);
 		if ($stmt->execute()) {
 			return true;
@@ -207,7 +207,7 @@ class GroupUtilisateur
 		$query = "SELECT id_assign,id_group_,id_droit FROM ts_assignation_group
 			WHERE id_group_ = ?";
 		$stmt = $this->conn->prepare($query);
-		$group = (strip_tags($group));
+		$group = (strip_tags((string)$group));
 		$stmt->bindParam(1, $group);
 		$stmt->execute();
 		$row_granted = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -215,7 +215,7 @@ class GroupUtilisateur
 
 		$query = "SELECT ts_modules.libelle,ts_modules.code FROM ts_modules ORDER BY ts_modules.libelle ASC";
 		$stmt_module = $this->conn->prepare($query);
-		$group = (strip_tags($group));
+		$group = (strip_tags((string)$group));
 		// $stmt_module->bindParam(1, $group);
 		$stmt_module->execute();
 		$row_modules = $stmt_module->fetchAll(PDO::FETCH_ASSOC);
@@ -293,7 +293,7 @@ class GroupUtilisateur
 		 $query = "SELECT id_assign,id_group_,id_droit FROM ts_assignation_group
 			WHERE id_group_ = ?";	 
 		$stmt = $this->conn->prepare( $query );
-		 $group=(strip_tags($group));
+		 $group=(strip_tags((string)$group));
 		$stmt->bindParam(1,$group);
 		$stmt->execute(); 
 		$row_granted = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -332,7 +332,7 @@ class GroupUtilisateur
 			LIMIT 0,1";
 
 		$stmt = $this->conn->prepare($query);
-		$this->id_group = (strip_tags($this->id_group));
+		$this->id_group = (strip_tags((string)$this->id_group));
 		$stmt->bindParam(1, $this->id_group);
 		$stmt->execute();
 		$row = $stmt->fetch(PDO::FETCH_ASSOC);

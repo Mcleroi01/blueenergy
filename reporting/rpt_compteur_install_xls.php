@@ -118,29 +118,22 @@ try {
 	$query_installateurs_suppl = "SELECT t_utilisateurs.code_utilisateur,t_utilisateurs.nom_complet,t_log_installation_users.ref_inst_ FROM t_log_installation_users INNER JOIN t_utilisateurs ON t_log_installation_users.ref_user = t_utilisateurs.code_utilisateur where t_log_installation_users.ref_inst_=:ref_inst_";
 	$stmt_supp = $db->prepare($query_installateurs_suppl);
 	
-	// REQUÊTE POUR RÉCUPÉRER LES MATÉRIELS UTILISÉS PAR INSTALLATION
-	// Utilisation de '\n' comme séparateur pour avoir chaque matériel sur une ligne
-	$query_materiels = "SELECT 
-							i.id_install,
-							GROUP_CONCAT(CONCAT('- ', lm.designation, ' (', im.qte_identification, 'x)') SEPARATOR '\n') AS materiels_utilises
-						FROM 
-							t_log_installation i
-						LEFT JOIN 
-							t_log_installation_materiels im ON im.ref_identification = i.id_install
-						LEFT JOIN 
-							t_param_liste_materiels lm ON im.ref_article = lm.ref_produit
-						WHERE 
-							im.id_mat IS NOT NULL
-							AND i.id_install IS NOT NULL
-						GROUP BY 
-							i.id_install";
-	$stmt_materiels = $db->prepare($query_materiels);
-	$stmt_materiels->execute();
-	$materiels_data = array();
-	while ($row = $stmt_materiels->fetch(PDO::FETCH_ASSOC)) {
-		$materiels_data[$row['id_install']] = $row['materiels_utilises'];
+	// Matériels utilisés, un par ligne, lus seulement pour les installations du rapport
+	function materielsParInstallation($db, $installations)
+	{
+		$materiels = array();
+		foreach (array_chunk($installations, 500) as $paquet) {
+			$stmt = $db->prepare("SELECT im.ref_identification, GROUP_CONCAT(CONCAT('- ', lm.designation, ' (', im.qte_identification, 'x)') ORDER BY lm.designation SEPARATOR '\n') AS materiels_utilises
+				FROM t_log_installation_materiels im
+				LEFT JOIN t_param_liste_materiels lm ON im.ref_article = lm.ref_produit
+				WHERE im.ref_identification IN (" . implode(',', array_fill(0, count($paquet), '?')) . ")
+				GROUP BY im.ref_identification");
+			$stmt->execute($paquet);
+			$materiels += $stmt->fetchAll(PDO::FETCH_KEY_PAIR);
+		}
+		return $materiels;
 	}
-	
+
 	$objPHPExcel = new Spreadsheet();
 	$objPHPExcel->setActiveSheetIndex(0);
 	$newsheet = $objPHPExcel->getActiveSheet();
@@ -172,6 +165,7 @@ Kinshasa R. D. C";
 		->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
 	$style->getAlignment()->setWrapText(true);
 
+	$rowNumber = 5; // les sites se suivent sur la feuille SYNTHESE, à partir de la ligne 7
 	foreach ($liste_site as $site_item) {
 		$site_classe->code_site = $site_item;
 		$site_classe->GetDetailIN();
@@ -190,7 +184,7 @@ Kinshasa R. D. C";
 		$count_cvs = count($cvs_list);
 		$ctr_cvs = 0;
 		$start_l = false;
-		$rowNumber = 7;
+		$rowNumber += 2;
 
 		$newsheet = $objPHPExcel->getActiveSheet();
 
@@ -198,7 +192,7 @@ Kinshasa R. D. C";
 		$newsheet->setTitle("SYNTHESE");
 		$newsheet->mergeCells('B' . $rowNumber . ':H' . $rowNumber);
 		cellStyle($newsheet, 'B' . $rowNumber, 14);
-		$newsheet->setCellValue('B' . $rowNumber, 'TABLEAU RESUME  du ' . $du_ . ' au ' . $au_);
+		$newsheet->setCellValue('B' . $rowNumber, 'TABLEAU RESUME ' . $site_classe->intitule_site . ' du ' . $du_ . ' au ' . $au_);
 		cellBorder($newsheet, 'B' . $rowNumber . ':H' . $rowNumber);
 		cellAlign($newsheet, 'B' . $rowNumber, 'C');
 		cellColor($newsheet, 'B' . $rowNumber, 'b6b8b9');
@@ -575,6 +569,7 @@ Kinshasa R. D. C";
 				$rowNumber++;
 				
 				$ctr_context = 1;
+				$materiels_data = materielsParInstallation($db, array_column($data_, 'id_install'));
 				foreach ($data_ as $row_) {
 
 					$col = 'A';
@@ -589,50 +584,39 @@ Kinshasa R. D. C";
 					$quartier_ = $adresseItem->GetLabel($E_item['quartier_id']);
 
 					$newsheet->setCellValue($col . $rowNumber, $ctr_context);
-					cellBorder($newsheet, $col . $rowNumber);
 					$col++;
 
 					$newsheet->setCellValue($col . $rowNumber, $quartier_);
-					cellBorder($newsheet, $col . $rowNumber);
 					$col++;
 
 					$newsheet->setCellValue($col . $rowNumber, $cvs->libelle);
-					cellBorder($newsheet, $col . $rowNumber);
 					$col++;
 
 					$newsheet->setCellValue($col . $rowNumber, $avenue . ' ' . $numero);
-					cellBorder($newsheet, $col . $rowNumber);
 					$col++;
 
 					$newsheet->setCellValue($col . $rowNumber, $row_["nom_client_blue"]);
-					cellBorder($newsheet, $col . $rowNumber);
 					$col++;
 
 					$newsheet->setCellValue($col . $rowNumber, $row_["p_a"]);
-					cellBorder($newsheet, $col . $rowNumber);
 					$col++;
 
 					$newsheet->setCellValue($col . $rowNumber, $row_["tarif_identif"]);
-					cellBorder($newsheet, $col . $rowNumber);
 					$col++;
 
 					$newsheet->setCellValue($col . $rowNumber, $marquecompteur->libelle);
-					cellBorder($newsheet, $col . $rowNumber);
 					$col++;
 
 					$newsheet->setCellValue($col . $rowNumber, $row_["numero_compteur"]);
-					cellBorder($newsheet, $col . $rowNumber);
 					$col++;
 
 					$newsheet->setCellValue($col . $rowNumber, $row_["date_fin_installation_fr"]);
-					cellBorder($newsheet, $col . $rowNumber);
 					$col++;
 					
 					$organisme->ref_organisme = $row_["id_equipe"];
 					$organisme->GetDetailIN();
 
 					$newsheet->setCellValue($col . $rowNumber,  $organisme->denomination);
-					cellBorder($newsheet, $col . $rowNumber);
 					$col++;
 
 					$installateurs_name = $utilisateur->GetUserDetailName($row_['installateur']);
@@ -649,41 +633,32 @@ Kinshasa R. D. C";
 					}
 
 					$newsheet->setCellValue($col . $rowNumber, $clean);
-					cellBorder($newsheet, $col . $rowNumber);
 					$col++;
 
 					$newsheet->setCellValue($col . $rowNumber, $row_["scelle_un_cpteur"]);
-					cellBorder($newsheet, $col . $rowNumber);
 					$col++;
 
 					$newsheet->setCellValue($col . $rowNumber, $row_["scelle_deux_coffret"]);
-					cellBorder($newsheet, $col . $rowNumber);
 					$col++;
 
 					$newsheet->setCellValue($col . $rowNumber, $row_["date_pose_scelle_fr"]);
-					cellBorder($newsheet, $col . $rowNumber);
 					$col++;
 
 					$newsheet->setCellValue($col . $rowNumber, $row_["marque_cpteur_post_paie"]);
-					cellBorder($newsheet, $col . $rowNumber);
 					$col++;
 
 					$newsheet->setCellValue($col . $rowNumber, $row_["num_serie_cpteur_post_paie"]);
-					cellBorder($newsheet, $col . $rowNumber);
 					$col++;
 
 					$newsheet->setCellValue($col . $rowNumber, $row_["index_credit_restant_cpteur_post_paie"]);
-					cellBorder($newsheet, $col . $rowNumber);
 					$col++;
 
 					if (strlen(trim($row_["num_serie_cpteur_post_paie"])) > 0) {
 						$newsheet->setCellValue($col . $rowNumber, $row_["date_retrait_cpteur_post_paie_fr"]);
 					}
-					cellBorder($newsheet, $col . $rowNumber);
 					$col++;
 
 					$newsheet->setCellValue($col . $rowNumber, $row_["num_serie_cpteur_replaced"]);
-					cellBorder($newsheet, $col . $rowNumber);
 					$col++;
 
 					// NOUVEAU: Récupération et ajout des matériels utilisés avec retour à la ligne
@@ -697,20 +672,15 @@ Kinshasa R. D. C";
 					$newsheet->getStyle($col . $rowNumber)->getAlignment()->setWrapText(true);
 					// Ajuster la hauteur de la ligne automatiquement
 					$newsheet->getRowDimension($rowNumber)->setRowHeight(-1);
-					cellBorder($newsheet, $col . $rowNumber);
 					$col++;
 
 					if ($rowNumber % 2 == 0) {
 						$rowRange = 'A' . $rowNumber . ':V' . $rowNumber;
-						$newsheet->getStyle($rowRange)->getFill()
-							->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID)
-							->getStartColor()->setARGB('FFD6E2F0');
-						$newsheet->getStyle($rowRange)->getBorders()->getTop()
-							->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_DOUBLE)
-							->getColor()->setARGB('FFFFA500');
-						$newsheet->getStyle($rowRange)->getBorders()->getBottom()
-							->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_DOUBLE)
-							->getColor()->setARGB('FFFFA500');
+						$filet = ['borderStyle' => Border::BORDER_DOUBLE, 'color' => ['argb' => 'FFFFA500']];
+						$newsheet->getStyle($rowRange)->applyFromArray([
+							'fill' => ['fillType' => Fill::FILL_SOLID, 'startColor' => ['argb' => 'FFD6E2F0']],
+							'borders' => ['top' => $filet, 'bottom' => $filet],
+						]);
 					}
 
 					$ctr_context++;

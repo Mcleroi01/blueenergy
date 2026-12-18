@@ -104,13 +104,14 @@ $ctr_cvs = 0;
 $objPHPExcel = new Spreadsheet();
 
 
+$rowNumber = 5; // les sites se suivent sur la feuille SYNTHESE, à partir de la ligne 7
 foreach ($liste_site as $site_item) {
 	$site_classe->code_site = $site_item;
 	$site_classe->GetDetailIN();
 	//$USER_SITENAME = $site_classe->intitule_site;
 
 	$user_list = $cls_report->getChiefTechnician($chef_item);
-	$rowNumber = 7; //start in row 1
+	$rowNumber += 2;
 
 
 
@@ -123,7 +124,7 @@ foreach ($liste_site as $site_item) {
 	$newsheet->setTitle("SYNTHESE");
 	$newsheet->mergeCells('B' . $rowNumber . ':H' . $rowNumber);
 	cellStyle($newsheet, 'B' . $rowNumber, 14);
-	$newsheet->setCellValue('B' . $rowNumber, 'TABLEAU SYNTHESE  du ' . $du_ . ' au ' . $au_);
+	$newsheet->setCellValue('B' . $rowNumber, 'TABLEAU SYNTHESE ' . $site_classe->intitule_site . ' du ' . $du_ . ' au ' . $au_);
 	cellBorder($newsheet, 'B' . $rowNumber . ':H' . $rowNumber);
 	cellAlign($newsheet, 'B' . $rowNumber, 'C');
 	cellColor($newsheet, 'B' . $rowNumber, 'b6b8b9');
@@ -296,6 +297,7 @@ foreach ($liste_site as $site_item) {
 			$rowNumber++;
 
 			$ctr_context = 1;
+			$fraudes_par_fiche = $cls_report->GetFraudesObservationsControles(array_column($data_, 'ref_fiche_controle'))['fraudes'];
 			foreach ($data_ as $row_) {
 				$col = 'A'; // start at column A
 
@@ -307,101 +309,81 @@ foreach ($liste_site as $site_item) {
 				$quartier_ = $adresseItem->GetLabel($E_item['quartier_id']);
 
 				$newsheet->setCellValue($col . $rowNumber, $ctr_context);
-				cellBorder($newsheet, $col . $rowNumber);
 				$col++;
 
 				$newsheet->setCellValue($col . $rowNumber, $quartier_);
-				cellBorder($newsheet, $col . $rowNumber);
 				$col++;
 
 				$newsheet->setCellValue($col . $rowNumber, $cvs->libelle);
-				cellBorder($newsheet, $col . $rowNumber);
 				$col++;
 
 
 				$newsheet->setCellValue($col . $rowNumber, $avenue . ' ' . $numero);
-				cellBorder($newsheet, $col . $rowNumber);
 				$col++;
 
 				$newsheet->setCellValue($col . $rowNumber, $row_["nom_client_blue"]);
-				cellBorder($newsheet, $col . $rowNumber);
 				$col++;
 
 				$newsheet->setCellValue($col . $rowNumber, $row_["p_a"]);
-				cellBorder($newsheet, $col . $rowNumber);
 				$col++;
 
 				$newsheet->setCellValue($col . $rowNumber, $row_["tarif_identif"]);
-				cellBorder($newsheet, $col . $rowNumber);
 				$col++;
 
 
 
 				//RECUPERATION INFOS FOUND INSTALL DURING CONTROLES
 				$row_install = $Installation->GetDetail_Light($row_["ref_last_install_found"]);
-				$marquecompteur->code = $row_install["marque_compteur"];
+				$marquecompteur->code = $row_install["marque_compteur"] ?? '';
 				$marquecompteur->GetDetailIN();
 
 
 
 				$newsheet->setCellValue($col . $rowNumber, $marquecompteur->libelle);
-				cellBorder($newsheet, $col . $rowNumber);
 				$col++;
 
-				$newsheet->setCellValue($col . $rowNumber, $row_install["numero_compteur"]);
-				cellBorder($newsheet, $col . $rowNumber);
+				$newsheet->setCellValue($col . $rowNumber, $row_install["numero_compteur"] ?? '');
 				$col++;
 
-				$newsheet->setCellValue($col . $rowNumber, $row_install["date_fin_installation_fr"]);
-				cellBorder($newsheet, $col . $rowNumber);
+				$newsheet->setCellValue($col . $rowNumber, $row_install["date_fin_installation_fr"] ?? '');
 				$col++;
 
-				$newsheet->setCellValue($col . $rowNumber, $row_install["scelle_un_cpteur"]);
-				cellBorder($newsheet, $col . $rowNumber);
+				$newsheet->setCellValue($col . $rowNumber, $row_install["scelle_un_cpteur"] ?? '');
 				$col++;
 
-				$newsheet->setCellValue($col . $rowNumber, $row_install["scelle_deux_coffret"]);
-				cellBorder($newsheet, $col . $rowNumber);
+				$newsheet->setCellValue($col . $rowNumber, $row_install["scelle_deux_coffret"] ?? '');
 				$col++;
 
-				$newsheet->setCellValue($col . $rowNumber, $row_install["date_pose_scelle_fr"]);
-				cellBorder($newsheet, $col . $rowNumber);
+				$newsheet->setCellValue($col . $rowNumber, $row_install["date_pose_scelle_fr"] ?? '');
 				$col++;
 
 				$newsheet->setCellValue($col . $rowNumber, $row_["scelle_compteur_poser"]);
-				cellBorder($newsheet, $col . $rowNumber);
 				$col++;
 
 
 				$newsheet->setCellValue($col . $rowNumber, $row_["scelle_coffret_poser"]);
-				cellBorder($newsheet, $col . $rowNumber);
 				$col++;
 
 				$newsheet->setCellValue($col . $rowNumber, $row_["scelle_cpt_existant"]);
-				cellBorder($newsheet, $col . $rowNumber);
 				$col++;
 
 				$newsheet->setCellValue($col . $rowNumber, $row_["scelle_coffret_existant"]);
-				cellBorder($newsheet, $col . $rowNumber);
 				$col++;
 
 				$newsheet->setCellValue($col . $rowNumber, $row_["numero_serie_cpteur"]);
-				cellBorder($newsheet, $col . $rowNumber);
 				$col++;
 
 				$newsheet->setCellValue($col . $rowNumber, $row_["cas_de_fraude"]);
-				cellBorder($newsheet, $col . $rowNumber);
 				$col++;
 
 
 
-				$item_ctl->ref_fiche_controle = $row_["ref_fiche_controle"];
-				$data = $item_ctl->GetDetail($utilisateur->id_service_group);
+				$fraudes = $fraudes_par_fiche[$row_["ref_fiche_controle"]] ?? array();
 				$type_fraudes = "";
-				if (!empty($data['fraudes'])) {
+				if (!empty($fraudes)) {
 					$lst_fraudes_selected = "";
-					foreach ($data['fraudes'] as $value_) {
-						$typeFraude->code = $value_['ref_code_fraude'];
+					foreach ($fraudes as $value_) {
+						$typeFraude->code = $value_;
 						$typeFraude->GetDetailIN();
 						// $lst_fraudes_selected .=$value_['ref_code_fraude'] . "-";
 						$lst_fraudes_selected .= $typeFraude->code_label . "-";
@@ -416,36 +398,28 @@ foreach ($liste_site as $site_item) {
 
 				// $newsheet->setCellValue($col.$rowNumber,$typeFraude->libelle);
 				$newsheet->setCellValue($col . $rowNumber, $type_fraudes);
-				cellBorder($newsheet, $col . $rowNumber);
 				$col++;
 
 				$newsheet->setCellValue($col . $rowNumber, $row_["etat_du_compteur"]);
-				cellBorder($newsheet, $col . $rowNumber);
 				$col++;
 
 				$newsheet->setCellValue($col . $rowNumber, $row_["date_de_dernier_ticket_rentre"]);
-				cellBorder($newsheet, $col . $rowNumber);
 				$col++;
 
 
 				$newsheet->setCellValue($col . $rowNumber, $row_["qte_derniers_kwh_rentre"]);
-				cellBorder($newsheet, $col . $rowNumber);
 				$col++;
 
 				$newsheet->setCellValue($col . $rowNumber, $row_["credit_restant"]);
-				cellBorder($newsheet, $col . $rowNumber);
 				$col++;
 
 				$newsheet->setCellValue($col . $rowNumber, $row_["tarif_controle"]);
-				cellBorder($newsheet, $col . $rowNumber);
 				$col++;
 
 				$newsheet->setCellValue($col . $rowNumber, $row_["autocollant_place_controleur"]);
-				cellBorder($newsheet, $col . $rowNumber);
 				$col++;
 
 				$newsheet->setCellValue($col . $rowNumber, $row_["observation"]);
-				cellBorder($newsheet, $col . $rowNumber);
 				$col++;
 				$rowNumber++;
 

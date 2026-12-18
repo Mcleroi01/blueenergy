@@ -46,7 +46,7 @@ if ($search_term == '') {
 	$stmt = $groupe->search($search_term, $from_record_num, $records_per_page);
 	$total_rows = $groupe->countAll_BySearch($search_term);
 }
-$search_value = isset($search_term) ? "value='{$search_term}'" : "";
+$search_value = isset($search_term) ? "value='" . htmlspecialchars((string)$search_term, ENT_QUOTES) . "'" : "";
 ?>
 <!doctype html>
 <html lang="fr">
@@ -367,7 +367,7 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 	</div>
 	<div class="modal fade" id="dlg_droits" tabindex="-1" role="dialog" aria-labelledby="edit" aria-hidden="true">
 		<div class="modal-dialog  modal-lg">
-			<div class="modal-content" style="background-color: #efeff6;">
+			<div class="modal-content" style="background-color: var(--surface-2);">
 				<div class="modal-header">
 					<h2 id="title_law" class="h4 mb-1">Privilèges</h2>
 					<p class="small text-muted font-italic ml-auto">Veuillez cocher les privilèges du groupe.</p>
@@ -460,7 +460,7 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 			<?php if ($utilisateur->HasDroits("10_240")) {  ?> $('#btn_new_').click(function() {
 					ClearForm();
 					$('#view_mode_').val("create_group_user");
-					$('#titre').html('CREATION NOUVEAU GROUPE UTILISATEUR');
+					$('#titre').html("Nouveau groupe utilisateur");
 					$('#dlg_main').modal('show');
 
 				});
@@ -533,7 +533,7 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 					e.preventDefault();
 					ClearForm();
 					var jeton_actuel = jQuery(this).attr("data-id");
-					//$('#Heading').html('CREATION NOUVEAU GROUPE UTILISATEUR');
+					//$('#Heading').html("Nouveau groupe utilisateur");
 					$.ajax({
 						url: "controller.php",
 						method: "GET",
@@ -547,7 +547,7 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 							$("#ref_id").val(result.data.id_group);
 							$("#intitule").val(result.data.intitule);
 							$("#id_service").val(result.data.id_service).change();
-							$('#titre').html('MODIFICATION INFORMATIONS GROUPE');
+							$('#titre').html("Modifier le groupe");
 							$('#dlg_main').modal('show');
 						},
 						error: function(resultat, statut, erreur) {
@@ -580,7 +580,7 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 							/*$("#view_mode_").val("edit_group_user");
 							$("#ref_id").val(result.data.id_group);
 							$("#intitule").val(result.data.intitule);				 
-							$('#Heading').html('MODIFICATION INFORMATIONS GROUPE');
+							$('#Heading').html("Modifier le groupe");
 							$('#dlg_main').modal('show');*/
 
 							$('#search_results').html('');

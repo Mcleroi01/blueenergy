@@ -42,7 +42,7 @@ if ($search_term == '') {
     $stmt = $utilisateur->search($search_term, $from_record_num, $records_per_page);
     $total_rows = $utilisateur->countAll_BySearch($search_term);
 }
-$search_value = isset($search_term) ? "value='{$search_term}'" : "";
+$search_value = isset($search_term) ? "value='" . htmlspecialchars((string)$search_term, ENT_QUOTES) . "'" : "";
 ?>
 <!doctype html>
 <html lang="fr">
@@ -270,11 +270,11 @@ $search_value = isset($search_term) ? "value='{$search_term}'" : "";
                                                 echo '</td>';
 
                                                 echo '<td>' . $row_["nom_utilisateur"] . '</td>
-													<td>' . $row_["nom_complet"] . '</td>';
+													<td>' . Ui::personne($row_["nom_complet"]) . '</td>';
 
                                                 $etat->code = $row_["activated"];
                                                 $etat->GetDetail();
-                                                echo '<td>' . ($etat->libelle) . '</td>';
+                                                echo '<td>' . Ui::badge($etat->libelle, $row_["activated"] == '1' ? 'success' : 'secondary') . '</td>';
 
                                                 //	$groupe->id_group=$row_["id_group"];
                                                 //$r=$groupe->GetDetail();	
@@ -369,13 +369,13 @@ $search_value = isset($search_term) ? "value='{$search_term}'" : "";
                             </div>
                         </div>
                         <div class="form-group">
-                            <label>Adresse mail:</label>
+                            <label>Adresse e-mail</label>
                             <div class="input-group" style="width: 100%;">
                                 <input type="text" class="form-control pull-right" id="email_user">
                             </div>
                         </div>
                         <div class="form-group">
-                            <label>Phone</label>
+                            <label>Téléphone</label>
                             <div class="input-group" style="width: 100%;">
                                 <input type="text" class="form-control pull-right" id="phone_user">
                             </div>
@@ -624,7 +624,7 @@ $search_value = isset($search_term) ? "value='{$search_term}'" : "";
             ?> $('#btn_new_').click(function() {
                     ClearForm();
                     $('#view_mode_').val("create_user");
-                    $('#titre').html('CREATION UTILISATEUR');
+                    $('#titre').html("Nouvel utilisateur");
                     $('#dlg_main').modal('show');
                 });
             <?php } ?>
@@ -754,7 +754,7 @@ $search_value = isset($search_term) ? "value='{$search_term}'" : "";
 
                     ClearForm();
                     var jeton_actuel = jQuery(this).attr("data-id");
-                    $('#titre').html('MODIFICATION INFORMATIONS UTILISATEUR');
+                    $('#titre').html("Modifier l'utilisateur");
                     $.ajax({
                         url: "controller.php",
                         method: "GET",

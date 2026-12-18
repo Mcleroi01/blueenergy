@@ -92,6 +92,7 @@ function cellColor($newsheet, $cells, $color)
 }
 
 
+$site = (array)$site;
 if (in_array($MULTI_ACCESS_SITE_CODE, $site)) {
 	$liste_site =  $cls_report->GetAll_AccessibleUSerSite($utilisateur->code_utilisateur);
 } else {
@@ -99,6 +100,7 @@ if (in_array($MULTI_ACCESS_SITE_CODE, $site)) {
 }
 
 $objPHPExcel = new Spreadsheet;
+$rowNumber = 7; // les sites se suivent sur la feuille SYNTHESE
 
 
 foreach ($liste_site as $site_item) {
@@ -110,7 +112,6 @@ foreach ($liste_site as $site_item) {
 	$count_cvs = count($cvs_list);
 	$ctr_cvs = 0;
 	$start_l = false;
-	$rowNumber = 7; //start in row 1
 
 
 
@@ -123,7 +124,7 @@ foreach ($liste_site as $site_item) {
 	$newsheet->setTitle("SYNTHESE");
 	$newsheet->mergeCells('B' . $rowNumber . ':H' . $rowNumber);
 	cellStyle($newsheet, 'B' . $rowNumber, 14);
-	$newsheet->setCellValue('B' . $rowNumber, 'TABLEAU RESUME  du ' . $du_ . ' au ' . $au_);
+	$newsheet->setCellValue('B' . $rowNumber, 'TABLEAU RESUME ' . $site_classe->intitule_site . ' du ' . $du_ . ' au ' . $au_);
 	cellBorder($newsheet, 'B' . $rowNumber . ':H' . $rowNumber);
 	cellAlign($newsheet, 'B' . $rowNumber, 'C');
 	cellColor($newsheet, 'B' . $rowNumber, 'b6b8b9');
@@ -163,8 +164,10 @@ foreach ($liste_site as $site_item) {
 
 	$col = 'B';
 	foreach ($cvs_list as $cvs_item) {
-		$nbre_install = $cls_report->getCVS_CompteursInstallALLEnPlaceCount($cvs_item["code"]);
-		$nbre_sceller = $cls_report->getCVS_CompteursScelleALLPeriodeCount($cvs_item["code"]);
+		// Compteurs et scellés en place à ce jour, sans condition de période
+		$en_place = $cls_report->getCVS_CompteursInstallAndScelleCount($cvs_item["code"]);
+		$nbre_install = (int)$en_place['nbre_install'];
+		$nbre_sceller = (int)$en_place['nbre_scelle'];
 
 		$Total_sceller += $nbre_sceller;
 		$Total_install += $nbre_install;
@@ -194,7 +197,7 @@ foreach ($liste_site as $site_item) {
 	$newsheet->setCellValue($col . $rowNumber_replace, $Total_sceller . ' ');
 	cellBorder($newsheet, $col . $rowNumber_replace);
 
-	$rowNumber = $rowNumber + 3;
+	$rowNumber = $rowNumber + 5;
 
 	//////////////////END SCELLES POSES /////////////////////////
 
@@ -244,7 +247,7 @@ foreach ($liste_site as $site_item) {
 			$rowNumber++;
 
 			// Rename worksheet
-			$newsheet->setTitle($cvs_item["libelle"]);
+			$newsheet->setTitle(mb_substr(trim(str_replace(['*', ':', '/', '\\', '?', '[', ']'], ' ', (string)$cvs_item["libelle"])) ?: 'CVS', 0, 28));
 
 			//ENTETES PRINCIPALES
 
@@ -315,60 +318,47 @@ cellBorder($newsheet,'B1:G1', 'C');*/
 				$quartier_ = $adresseItem->GetLabel($E_item['quartier_id']);
 
 				$newsheet->setCellValue($col . $rowNumber, $ctr_context);
-				cellBorder($newsheet, $col . $rowNumber);
 				$col++;
 
 				$newsheet->setCellValue($col . $rowNumber, $quartier_);
-				cellBorder($newsheet, $col . $rowNumber);
 				$col++;
 
 
 				$newsheet->setCellValue($col . $rowNumber, $cvs->libelle);
-				cellBorder($newsheet, $col . $rowNumber);
 				$col++;
 
 
 				$newsheet->setCellValue($col . $rowNumber, $avenue . ' ' . $numero);
-				cellBorder($newsheet, $col . $rowNumber);
 				$col++;
 
 
 				$newsheet->setCellValue($col . $rowNumber, $row_["nom_client_blue"]);
-				cellBorder($newsheet, $col . $rowNumber);
 				$col++;
 
 
 				$newsheet->setCellValue($col . $rowNumber, $row_["p_a"]);
-				cellBorder($newsheet, $col . $rowNumber);
 				$col++;
 
 				$newsheet->setCellValue($col . $rowNumber, $row_["tarif_identif"]);
-				cellBorder($newsheet, $col . $rowNumber);
 				$col++;
 
 
 				$newsheet->setCellValue($col . $rowNumber, $marquecompteur->libelle);
-				cellBorder($newsheet, $col . $rowNumber);
 				$col++;
 
 				$newsheet->setCellValue($col . $rowNumber, $row_["numero_compteur"]);
-				cellBorder($newsheet, $col . $rowNumber);
 				$col++;
 
 				$newsheet->setCellValue($col . $rowNumber, $row_["date_fin_installation_fr"]);
-				cellBorder($newsheet, $col . $rowNumber);
 				$col++;
 
 				$newsheet->setCellValue($col . $rowNumber, $row_["scelle_un_cpteur"]);
-				cellBorder($newsheet, $col . $rowNumber);
 				$col++;
 
 				$newsheet->setCellValue($col . $rowNumber, $row_["scelle_deux_coffret"]);
-				cellBorder($newsheet, $col . $rowNumber);
 				$col++;
 
 				$newsheet->setCellValue($col . $rowNumber, $row_["date_pose_scelle_fr"]);
-				cellBorder($newsheet, $col . $rowNumber);
 				$col++;
 
 				$ctr_context++;

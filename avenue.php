@@ -164,6 +164,7 @@ $category_id = '10'; //Avenue
         ?>
         <div class="dashboard-wrapper">
             <div class="container-fluid  dashboard-content">
+<?php echo Ui::entete($mnu_title); ?>
 
 
                 <div class="row">
@@ -193,7 +194,7 @@ $category_id = '10'; //Avenue
                                                     </select>
                                                 </div>
                                                 <div class="form-group">
-                                                    <label>VILLE/TERRITOIRE</label>
+                                                    <label>Ville/territoire</label>
                                                     <select class='form-control select2' style='width: 100%;' name='ville_id' id='ville_id' required>
                                                         <option selected='selected' value=''> </option>
                                                         <?php
@@ -206,12 +207,12 @@ $category_id = '10'; //Avenue
                                                     </select>
                                                 </div>
                                                 <div class="form-group">
-                                                    <label>COMMUNE/SECTEUR</label>
+                                                    <label>Commune/secteur</label>
                                                     <select class='form-control select2' style='width: 100%;' name='commune_id' id='commune_id' required>
                                                     </select>
                                                 </div>
                                                 <div class="form-group">
-                                                    <label>QUARTIER</label>
+                                                    <label>Quartier</label>
                                                     <select class='form-control select2' style='width: 100%;' name='quartier' id='quartier' required>
                                                     </select>
                                                 </div>
@@ -301,7 +302,7 @@ $category_id = '10'; //Avenue
 
 
                         <div class="form-group">
-                            <label>AVENUE</label>
+                            <label>Avenue</label>
                             <div class="input-group" style="width: 100%;">
                                 <input type="text" class="form-control pull-right" name="libelle" id="libelle">
                             </div>
@@ -351,7 +352,7 @@ $category_id = '10'; //Avenue
                         <input name="_id" id="_id" type="hidden">
                         <input name="view" type="hidden" value="import_adresse_entity">
                         <div class="form-group">
-                            <label>Fichier XLS:</label>
+                            <label>Fichier xls:</label>
                             <div class="input-group" style="width: 100%;">
                                 <input type="file" class="form-control pull-right" name="frm" id="frm_file">
                             </div>
@@ -629,7 +630,7 @@ $category_id = '10'; //Avenue
                 }
                 $('#parent_id').val(parent_id);
                 $("#dlg_frm #view").val("create_quartier");
-                $("#dlg_title").html("CREATION AVENUE");
+                $("#dlg_title").html("Nouvelle avenue");
                 $("#dlg_main").modal("show");
             });
             <?php //} 
@@ -643,7 +644,7 @@ $category_id = '10'; //Avenue
                 var parent_id = $(this).parents('tr.item-row').attr('parent-id');
                 var label = $('tr.item-row[data-id="' + itemId + '"]').find('span.sn').html();
                 $("#dlg_main #view").val("edit_quartier");
-                $('#dlg_title').html('MODIFICATION AVENUE');
+                $('#dlg_title').html("Modifier l'avenue");
                 $('#code').val(itemId);
                 $('#libelle').val(label);
                 $('#parent_id').val(parent_id);

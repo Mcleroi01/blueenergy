@@ -1,7 +1,7 @@
 <?php
 
 // session_start();
-$mnu_title = "Type Usage";
+$mnu_title = "Types d'usage";
 $page_title = "Liste des Types Usages";
 $home_page = "index.php";
 $active = "type_usage";
@@ -169,6 +169,7 @@ $category_id = '10'; //Avenue
 		?>
 		<div class="dashboard-wrapper">
 			<div class="container-fluid  dashboard-content">
+<?php echo Ui::entete($mnu_title); ?>
 
 
 				<div class="row">
@@ -438,7 +439,7 @@ $category_id = '10'; //Avenue
 				var itemId = $(this).parents('tr.item-row').attr('data-id');
 				var label = $('tr.item-row[data-id="' + itemId + '"]').find('span.sn').html();
 				$("#dlg_main #view").val("<?php echo $edit_view; ?>");
-				$('#dlg_title').html('Modification <?php echo $mnu_title; ?>');
+				$('#dlg_title').html("Modification <?php echo $mnu_title; ?>");
 				$('#code').val(itemId);
 				$('#libelle').val(label);
 				$('#dlg_main').modal('show');

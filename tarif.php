@@ -40,7 +40,7 @@ if ($search_term == "") {
 	$stmt = $item->search($search_term, $from_record_num, $records_per_page);
 	$total_rows = $item->countAll_BySearch($search_term);
 }
-$search_value = isset($search_term) ? "value='{$search_term}'" : "";
+$search_value = isset($search_term) ? "value='" . htmlspecialchars((string)$search_term, ENT_QUOTES) . "'" : "";
 ?>
 <!doctype html>
 <html lang="fr">
@@ -347,7 +347,7 @@ $search_value = isset($search_term) ? "value='{$search_term}'" : "";
 			<?php if ($utilisateur->HasDroits("10_460")) {  ?> $("#btn_new_").click(function() {
 					ClearForm();
 					$("#dlg_main #view").val("create_tarif");
-					$("#titre").html("CREATION TARIF");
+					$("#titre").html("Nouveau tarif");
 					$("#dlg_main").modal("show");
 				});
 			<?php } ?>
@@ -428,7 +428,7 @@ $search_value = isset($search_term) ? "value='{$search_term}'" : "";
 				$(".edit").click(function() {
 					ClearForm();
 					var jeton_actuel = jQuery(this).attr("data-id");
-					$("#titre").html("MODIFICATION INFORMATIONS TARIF");
+					$("#titre").html("Modifier le tarif");
 					$.ajax({
 						url: "controller.php",
 						method: "GET",

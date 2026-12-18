@@ -1,7 +1,7 @@
 <?php
 
 // session_start();
-$mnu_title = "Type Client";
+$mnu_title = "Types de client";
 $page_title = "Liste des Types Clients";
 $home_page = "index.php";
 $active = "type_client";
@@ -165,6 +165,7 @@ $category_id = '10'; //Avenue
 		?>
 		<div class="dashboard-wrapper">
 			<div class="container-fluid  dashboard-content">
+<?php echo Ui::entete($mnu_title); ?>
 
 
 				<div class="row">

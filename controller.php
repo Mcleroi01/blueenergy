@@ -466,7 +466,7 @@ switch ($view) {
 			$result = $badge_html . '<div class="row"  >  
                         <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
                             <div class="card">
-                                <h5 class="card-header">INFORMATIONS GENERALES</h5>
+                                <h5 class="card-header">Informations générales</h5>
 								 <div class="row">
 										
 							   <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">
@@ -474,18 +474,18 @@ switch ($view) {
 										<div class="card-body">
 										  
 											<div class="form-group"> 
-												<label>N° COMPTEUR</label>
+												<label>N° compteur</label>
 												<div class="font-medium text-primary control-date">' . $data['data']['num_compteur_actuel'] .  '</div>              
 											</div>  
 											 
 													
 											 
 											<div class="form-group"> 
-												<label>NOM DU PROPRIETAIRE (Identité sur la facture SNEL)</label>
+												<label>Nom du propriétaire (Identité sur la facture SNEL)</label>
 												<div class="font-medium text-primary control-date">' . $data['client']['noms'] .  '</div>                 
 											</div>
 											<div class="form-group"> 
-												<label>NOM DU LOCATAIRE (ou Ménage à connecté)</label>
+												<label>Nom du locataire (ou Ménage à connecté)</label>
 												<div class="font-medium text-primary control-date">' . $data['occupant']['noms'] .  '</div>                 
 											</div>
 										</div>
@@ -496,16 +496,16 @@ switch ($view) {
 									<div class="card">
 										<div class="card-body">  
 										  <div class="form-group">
-												<label>DATE INSTALLATION</label>
+												<label>Date installation</label>
 												<div class="font-medium text-primary control-date">' . $date_installation_date .  '</div>                 
 											</div> 
 											<div class="form-group"> 
-												<label>ADRESSE</label>
+												<label>Adresse</label>
 												<div class="font-medium text-primary control-date">' . $data['adresseTexte'] .  '</div>               
 											</div> 
 											
 											<div class="form-group">
-												<label>ACCESSIBILITE CLIENT</label>';
+												<label>Accessibilité client</label>';
 
 			$accessib->code = $data['data']['refus_access'];
 			$accessib->GetDetailIN();
@@ -552,7 +552,7 @@ switch ($view) {
 									<div class="card">
 										<div class="card-body">  
 											<div class="form-group"> 
-												<label>TARIF</label>
+												<label>Tarif</label>
 												<div class="font-medium text-primary control-date">' . $tarif->libelle .  '</div>                
 											</div> 
 										</div>
@@ -566,7 +566,7 @@ switch ($view) {
                         
                         <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
                             <div class="card">
-                                <h5 class="card-header">INFORMATIONS SUR LE COMPTEUR</h5>
+                                <h5 class="card-header">Compteur</h5>
 								 <div class="row">
                                 
                        <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">
@@ -576,7 +576,7 @@ switch ($view) {
 			$yes_no->code = $data['data']['presence_inverseur'];
 			$yes_no->GetDetailIN();
 
-			$result .= '<label>PRESENCE COMPTEUR</label>
+			$result .= '<label>Présence compteur</label>
                                     <div class="font-medium text-primary control-date">' . $yes_no->libelle .  '</div>                
                                 </div>';
 
@@ -584,11 +584,11 @@ switch ($view) {
 			$presence->GetDetailIN();
 
 			$result .= '<div class="form-group">
-                                    <label>CLAVIER DEPORTE</label>			
+                                    <label>Clavier déporté</label>			
                                     <div class="font-medium text-primary control-date">' . $presence->libelle .  '</div>
                                 </div>
 								<div class="form-group">
-                                    <label>NUMERO DE SERIE</label>
+                                    <label>Numéro de série</label>
                                     <div class="font-medium text-primary control-date">' . $data['data']['numero_serie_cpteur'] .  '</div>                
                                 </div>
 								<div class="form-group">';
@@ -596,7 +596,7 @@ switch ($view) {
 
 			$marquecompteur->code = $data['data']['marque_compteur'];
 			$marquecompteur->GetDetailIN();
-			$result .= '<label>MARQUE DU COMPTEUR</label>
+			$result .= '<label>Marque du compteur</label>
                                     <div class="font-medium text-primary control-date">' . $marquecompteur->libelle .  '</div>               
                                 </div>
 								<div class="form-group">';
@@ -605,7 +605,7 @@ switch ($view) {
 			$type_compteur->GetDetailIN();
 
 
-			$result .= '<label>TYPE COMPTEUR</label>			
+			$result .= '<label>Type compteur</label>			
                                     <div class="font-medium text-primary control-date">' . $type_compteur->libelle .  '</div>
                                 </div>
 								
@@ -662,7 +662,7 @@ switch ($view) {
 										<div class="card-body">
 										
 										<div class="form-group">
-											<label>DERNIER SCELLE COFFRET</label>
+											<label>Dernier scellé coffret</label>
 											<div class="font-medium text-primary control-date">' . $data['data']['dernier_sceller_coffret'] .  '</div>          
 										</div>
 										</div>
@@ -672,7 +672,7 @@ switch ($view) {
 									<div class="card">
 										<div class="card-body">
 										<div class="form-group">
-											<label>DERNIER SCELLE COMPTEUR</label>
+											<label>Dernier scellé compteur</label>
 											 <div class="font-medium text-primary control-date">' . $data['data']['dernier_sceller_compteur'] .  '</div>                
 										</div>
 										</div>
@@ -683,7 +683,7 @@ switch ($view) {
 
 			$result .= ' <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">
                             <div class="card">
-                                <h5 class="card-header">SCELLES TROUVES</h5>
+                                <h5 class="card-header">Scellés trouvés</h5>
 								<div class="card-body">
 								
 								<div class="form-group">
@@ -693,11 +693,11 @@ switch ($view) {
 								</div>
 								
 								<div class="form-group">
-                                    <label>SCELLE COFFRET</label>
+                                    <label>Scellé coffret</label>
                                     <div class="font-medium text-primary control-date">' . $data['data']['scelle_coffret_existant'] .  '</div>                
                                 </div>
 								<div class="form-group">
-                                    <label>SCELLE COMPTEUR</label>
+                                    <label>Scellé compteur</label>
                                     <div class="font-medium text-primary control-date">' . $data['data']['scelle_cpt_existant'] .  '</div>                
                                 </div>
 								</div>
@@ -705,14 +705,14 @@ switch ($view) {
                         </div>
                         <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">
                             <div class="card">
-                                <h5 class="card-header">SCELLES POSES PAR LE CONTROLEUR</h5>
+                                <h5 class="card-header">Scellés posés par le contrôleur</h5>
 								<div class="card-body">
 								<div class="form-group">
-                                    <label>SCELLE COFFRET</label>
+                                    <label>Scellé coffret</label>
                                     <div class="font-medium text-primary">' . $data['data']['scelle_coffret_poser'] .  '</div>               
                                 </div>
 								<div class="form-group">
-                                    <label>SCELLE COMPTEUR</label>
+                                    <label>Scellé compteur</label>
                                     <div class="font-medium text-primary control-date">' . $data['data']['scelle_compteur_poser'] .  '</div>                
                                 </div>
 								</div>
@@ -725,7 +725,7 @@ switch ($view) {
 						 
                         <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
                             <div class="card">
-                                <h5 class="card-header">EXAMEN DU RACCORDEMENT </h5>
+                                <h5 class="card-header">Examen du raccordement</h5>
 								 <div class="row">                                
 								   <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">
 										<div class="card">
@@ -735,12 +735,12 @@ switch ($view) {
 
 
 			$result .= '<div class="form-group">
-													<label>TYPE RACCORDEMENT</label>
+													<label>Type raccordement</label>
 													<div class="font-medium text-primary control-date">' . $raccordement->libelle .  '</div>                
 												</div>
 											
 								<div class="form-group">
-									<label>NOMBRE D\'ARRIVEES</label>
+									<label>Nombre d\'arrivées</label>
 										<div class="font-medium text-primary control-date">' . $data['data']['nbre_arrived'] .  '</div>              
 												</div>';
 
@@ -750,7 +750,7 @@ switch ($view) {
 
 
 			$result .= '<div class="form-group">
-					<label>SECTION CABLE ARRIVEE</label>
+					<label>Section câble arrivée</label>
 					<div class="font-medium text-primary control-date">' . $section_cable->libelle .  '</div>                
 				</div></div>
 										</div>
@@ -763,12 +763,12 @@ switch ($view) {
 											<div class="card-body">
 											
 												<div class="form-group">
-													<label>PAR WIFI/CPL</label>
+													<label>Par WIFI/CPL</label>
 													<div class="font-medium text-primary control-date">' . $p_wifi->libelle .  '</div>               
 												</div>		
 
 							<div class="form-group">
-                                    <label>POSSIBILITES DE FRAUDE (EXPLIQUER)</label>
+                                    <label>Possibilités de fraude (expliquer)</label>
                                     <div class="font-medium text-primary control-date">' . $data['data']['possibility_fraud_expliquer'] .  '</div>                
                                 </div>
 											</div>
@@ -779,7 +779,7 @@ switch ($view) {
                         </div>
                         <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
                             <div class="card">
-                                <h5 class="card-header">EXAMEN APPROFONDI DU COMPTEUR A PREPAIEMENT</h5>
+                                <h5 class="card-header">Examen approfondi du compteur à prépaiement</h5>
 								 <div class="row">
                                 
                        <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">
@@ -790,11 +790,11 @@ switch ($view) {
 			$etat_interrupteur->code = $data['data']['etat_interrupteur'];
 			$etat_interrupteur->GetDetailIN();
 
-			$result .= '<label>INTERRUPTEUR</label>
+			$result .= '<label>Interrupteur</label>
                                     <div class="font-medium text-primary ">' . $etat_interrupteur->libelle .  '</div>                
                                 </div>
 								<div class="form-group">
-                                    <label>CREDIT RESTANT</label>
+                                    <label>Crédit restant</label>
                                     <div class="font-medium text-primary control-date">' . $data['data']['credit_restant'] .  '</div>                
                                 </div>';
 			$indicateur_led->code = $data['data']['indicateur_led'];
@@ -804,19 +804,19 @@ switch ($view) {
 
 
 			$result .= '<div class="form-group">
-                                    <label>INDICATEUR LED</label>
+                                    <label>Indicateur LED</label>
                                     <div class="font-medium text-primary control-date">' . $indicateur_led->libelle .  '</div>                
                                 </div>
 								<div class="form-group">
-                                    <label>CONSOMMATION JOURNALIERE</label>
+                                    <label>Consommation journalière</label>
                                     <div class="font-medium text-primary control-date">' . $data['data']['consommation_journaliere'] .  '</div>                
                                 </div>
 								<div class="form-group">
-                                    <label>CONSOMMATION DE 30 JOURS ACTUELS</label>
+                                    <label>Consommation de 30 jours actuels</label>
                                     <div class="font-medium text-primary control-date">' . $data['data']['consommation_de_30jours_actuels'] .  '</div>                
                                 </div>
 								<div class="form-group">
-                                    <label>CONSOMMATION DE 30 JOURS PRECEDENTS</label>
+                                    <label>Consommation de 30 jours précédents</label>
                                     <div class="font-medium text-primary control-date">' . $data['data']['consommation_de_30jours_precedents'] .  '</div>                
                                 </div>
 								
@@ -845,7 +845,7 @@ switch ($view) {
 									</div> 
 									<div class="form-group">';
 
-				$result .= '<label>TYPE DE FRAUDE</label>';
+				$result .= '<label>Type de fraude</label>';
 				// $typeFraude->code=$data['data']['type_fraude'];
 				$fiche_list_fraudes = $data['fraudes'];
 				$lst_fraudes_selected = "";
@@ -896,26 +896,26 @@ switch ($view) {
 
 
 			$result .= '<div class="form-group">
-                                    <label>AUTOCOLLANT PLACE</label>
+                                    <label>Autocollant placé</label>
                                     <div class="font-medium text-primary control-date">' . $data['adresseTexte'] .  '</div>               
                                 </div>
 								<div class="form-group">';
 			$yes_no->code = $data['data']['autocollant_place_controleur'];
 			$yes_no->GetDetailIN();
 
-			$result .= '<label>AUTOCOLLANT TROUVE</label>
+			$result .= '<label>Autocollant trouvé</label>
                                     <div class="font-medium text-primary control-date">' . $yes_no->libelle .  '</div>               
                                 </div>
 								<div class="form-group">
-                                    <label>DATE DERNIER TICKET</label>
+                                    <label>Date dernier ticket</label>
                                     <div class="font-medium text-primary control-date">' . $data['data']['date_de_dernier_ticket_rentre_fr'] .  '</div>               
                                 </div>
 								<div class="form-group">
-                                    <label>VALEUR DU DERNIER TICKET</label>
+                                    <label>Valeur du dernier ticket</label>
                                     <div class="font-medium text-primary control-date">' . $data['data']['valeur_du_dernier_ticket'] .  '</div>               
                                 </div>
 								<div class="form-group">
-                                    <label>INDEX DE TARIF DU COMPTEUR</label>
+                                    <label>Index de tarif du compteur</label>
                                     <div class="font-medium text-primary control-date">' . $data['data']['index_de_tarif_du_compteur'] .  '</div>               
                                 </div>
 								
@@ -928,7 +928,7 @@ switch ($view) {
                                
                        <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
                              <div class="form-group">
-                                    <label>OBSERVATIONS</label>';
+                                    <label>Observations</label>';
 
 
 			$fiche_list_observations = $data['codes_observations'];
@@ -962,13 +962,13 @@ switch ($view) {
                         </div>
                        <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
                              <div class="form-group">
-                                    <label>DIAGNOSTIC GENERAL (AVIS EQUIPE TECHNIQUE)</label>
+                                    <label>Diagnostic général (avis équipe technique)</label>
                                     <div class="font-medium text-primary control-date">' . $data['data']['diagnostics_general'] .  '</div>                
                                 </div>
                         </div>
                        <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
                              <div class="form-group">
-                                    <label>AVIS DU CLIENT</label>
+                                    <label>Avis du client</label>
                                     <div class="font-medium text-primary control-date">' . $data['data']['avis_client'] .  '</div>                
                                 </div>
                         </div>
@@ -994,7 +994,7 @@ switch ($view) {
 			$organisme->ref_organisme = $data['data']['id_organisme_control'];
 			$organisme->GetDetailIN();
 
-			$result .= '<label>SOCIETE EN CHARGE DU CONTROLE</label>
+			$result .= '<label>Société en charge du contrôle</label>
 											<div class="font-medium text-primary">' .  $organisme->denomination .  '</div>                
 											</div>                
 											</div>                
@@ -1005,7 +1005,7 @@ switch ($view) {
 			$result .= '  <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12"><div class="card">
 								<div class="card-body">
 								<div class="form-group">
-											<label>CHEF D\'EQUIPE CONTROLE<span class="ml-1 text-danger">*</span></label>
+											<label>Chef d\'équipe contrôle<span class="ml-1 text-danger">*</span></label>
 											<div class="font-medium text-primary control-date">' . $chef_equipe .  '</div>               
 											</div>                
 											</div>                
@@ -1015,7 +1015,7 @@ switch ($view) {
 									<div class="card">
 								<div class="card-body">	
 										<div class="form-group">
-											<label>CONTROLEUR <span class="ml-1 text-danger">*</span></label>
+											<label>Contrôleur <span class="ml-1 text-danger">*</span></label>
 											<div class="font-medium text-primary control-date">' . $controleur .  '</div>               
 											</div>                
 											</div>                
@@ -1076,27 +1076,27 @@ switch ($view) {
 					
 					<div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
                             <div class="card">
-                                <h5 class="card-header">INFORMATIONS DU CLIENT</h5>
+                                <h5 class="card-header">Client</h5>
 								 <div class="row">
 										
 							   <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">
 									<div class="card">
 										<div class="card-body">
 											<div class="form-group"> 
-												<label>NOM DU PROPRIETAIRE (Identité sur la facture SNEL)</label>
+												<label>Nom du propriétaire (Identité sur la facture SNEL)</label>
 												 <div class="input-group" style="width: 100%;"> 
 											<div class="font-medium text-primary ">' . $data['data']['nom_client_blue'] .  '</div>
 										</div>                
 											</div>
 											<div class="form-group"> 
-												<label>NOM DU LOCATAIRE (ou Ménage à connecté)</label>
+												<label>Nom du locataire (ou Ménage à connecté)</label>
 												<div class="input-group"  style="width: 100%;" > 
 													<div class="font-medium text-primary ">' . $data['data']['nom_occupant'] .  '</div>
 												</div>                
 											</div>
 											
                                 <div class="form-group">
-                                    <label>TARIF INSTALLATION</label>			
+                                    <label>Tarif installation</label>			
                                     <div class="input-group" style="width: 100%;"> 
 											<div class="font-medium text-primary ">' . $tarif->libelle .  '</div>
 										</div> 
@@ -1109,13 +1109,13 @@ switch ($view) {
 									<div class="card">
 										<div class="card-body">  
 										  <div class="form-group">
-												<label>DATE IDENTIFICATION</label>
+												<label>Date identification</label>
 												<div class="input-group" style="width: 100%;"> 
 											<div class="font-medium text-primary ">' . $data['data']['date_identification_fr'] .  '</div>
 										</div>                
 											</div> 
 											<div class="form-group"> 
-												<label>ADRESSE</label>
+												<label>Adresse</label>
 												<div class="input-group" style="width: 100%;"> 
 											<div class="font-medium text-primary ">' . $data['adresseTexte'] .  '</div>
 										</div>                
@@ -1124,7 +1124,7 @@ switch ($view) {
 			$accessib->GetDetailIN();
 
 			$result .= '<div class="form-group">
-												<label>ACCESSIBILITE CLIENT</label>			
+												<label>Accessibilité client</label>			
 												<div class="input-group" style="width: 100%;"> 
 											<div class="font-medium text-primary ">' . $accessib->libelle .  '</div>
 										</div> 
@@ -1177,7 +1177,7 @@ switch ($view) {
 									<div class="card">
 										<div class="card-body">  
 											<div class="form-group"> 
-												<label>TARIF</label>
+												<label>Tarif</label>
 												<div class="input-group" style="width: 100%;"> 
 											<div class="font-medium text-primary ">' . $tarif->libelle .  '</div>
 										</div>                
@@ -1217,26 +1217,26 @@ switch ($view) {
                            </div>
                         <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
                             <div class="card">
-                                <h5 class="card-header">INFORMATIONS SUR  LE RACCORDEMENT </h5>
+                                <h5 class="card-header">Raccordement</h5>
 								 <div class="row">
                                 
 								   <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">
 										<div class="card">
 											<div class="card-body">
 												<div class="form-group">
-													<label>CABINE</label>
+													<label>Cabine</label>
 													<div class="input-group" style="width: 100%;"> 
 											<div class="font-medium text-primary "> - </div>
 										</div>                 
 												</div>
 												<div class="form-group">
-													<label>N° DEPART</label>
+													<label>N° départ</label>
 													<div class="input-group" style="width: 100%;"> 
 											<div class="font-medium text-primary ">' . $data['data']['num_depart'] .  '</div>
 										</div>                
 												</div>
 												<div class="form-group">
-													<label>N° POTEAU</label>
+													<label>N° poteau</label>
 													<div class="input-group" style="width: 100%;"> 
 											<div class="font-medium text-primary ">' . $data['data']['num_poteau'] .  '</div>
 										</div>';
@@ -1248,7 +1248,7 @@ switch ($view) {
 			$section_cable->GetDetailIN();
 			$result .= '</div>
 												<div class="form-group">
-													<label>TYPE RACCORDEMENT</label>
+													<label>Type raccordement</label>
 													<div class="input-group" style="width: 100%;"> 
 											<div class="font-medium text-primary ">' . $raccordement->libelle .  '</div>
 										</div>                
@@ -1260,14 +1260,14 @@ switch ($view) {
 										<div class="card">
 											<div class="card-body">
 								<div class="form-group">
-									<label>NOMBRE D\'ALIMENTATION</label>
+									<label>Nombre d\'alimentation</label>
 										<div class="input-group" style="width: 100%;"> 
 											<div class="font-medium text-primary ">' . $data['data']['nbre_alimentation'] .  '</div>
 										</div>                
 												</div>
 								
 												<div class="form-group">
-													<label>SECTION CABLE D\'ALIMENTATION</label>
+													<label>Section câble d\'alimentation</label>
 												<div class="input-group" style="width: 100%;"> 
 											<div class="font-medium text-primary ">' . $section_cable->libelle .  '</div>
 										</div>               
@@ -1276,7 +1276,7 @@ switch ($view) {
 			$section_cable->code = $data['data']['section_cable_alimentation_deux'];
 			$section_cable->GetDetailIN();
 			$result .= '<div class="form-group">
-													<label>SECTION CABLE D\'ALIMENTATION 2</label>
+													<label>Section câble d\'alimentation 2</label>
 												<div class="input-group" style="width: 100%;"> 
 											<div class="font-medium text-primary ">' . $section_cable->libelle .  '</div>
 										</div>               
@@ -1286,7 +1286,7 @@ switch ($view) {
 			$section_cable->GetDetailIN();
 
 			$result .= '<div class="form-group">
-													<label>SECTION CABLE DE SORTIE</label>
+													<label>Section câble de sortie</label>
 													<div class="input-group" style="width: 100%;"> 
 											<div class="font-medium text-primary ">' . $section_cable->libelle .  '</div>
 										</div>                 
@@ -1296,7 +1296,7 @@ switch ($view) {
 			$yes_no->GetDetailIN();
 
 			$result .= '<div class="form-group">
-													<label>PRESENCE INVERSEUR</label>
+													<label>Présence inverseur</label>
 													<div class="input-group" style="width: 100%;"> 
 											<div class="font-medium text-primary ">' . $yes_no->libelle .  '</div>
 										</div> 
@@ -1312,7 +1312,7 @@ switch ($view) {
 			if ($data['data']['type_installation'] == '0') {
 				$result .= '<div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12" id="block_post_paie">
                             <div class="card">
-                                <h5 class="card-header">INFORMATIONS COMPTEUR POST-PAIE</h5>
+                                <h5 class="card-header">Compteur post-paie</h5>
 								 <div class="row">';
 
 				$yes_no->code = $data['data']['post_paie_trouver'];
@@ -1322,19 +1322,19 @@ switch ($view) {
                             <div class="card">
 								<div class="card-body">
 								<div class="form-group">
-                                    <label>COMPTEUR POST-PAIE EXISTE</label>
+                                    <label>Compteur post-paie existe</label>
                                     <div class="input-group" style="width: 100%;"> 
 											<div class="font-medium text-primary ">' . $yes_no->libelle .  '</div>
 										</div>                
                                 </div>
 								<div class="form-group">
-                                    <label>MARQUE COMPTEUR POST-PAIE</label>
+                                    <label>Marque compteur post-paie</label>
 									<div class="input-group" style="width: 100%;"> 
 											<div class="font-medium text-primary ">' . $data['data']['marque_cpteur_post_paie'] .  '</div>
 										</div> 									
                                 </div>
 								<div class="form-group">
-                                    <label>NUMERO DE SERIE</label><div class="input-group" style="width: 100%;"> 
+                                    <label>Numéro de série</label><div class="input-group" style="width: 100%;"> 
 											<div class="font-medium text-primary ">' . $data['data']['num_serie_cpteur_post_paie'] .  '</div>
 										</div> 									
                                 </div>
@@ -1346,7 +1346,7 @@ switch ($view) {
 								<div class="card-body">
 
 								<div class="form-group">
-                                    <label>INDEX OU CREDIT RESTANT</label>
+                                    <label>Index ou crédit restant</label>
 									<div class="input-group" style="width: 100%;"> 
 											<div class="font-medium text-primary ">' . $data['data']['index_credit_restant_cpteur_post_paie'] .  '</div>
 										</div> 									
@@ -1362,7 +1362,7 @@ switch ($view) {
 			} else {
 				$result  .= '<div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12"  id="block_remplacement">
                             <div class="card">
-                                <h5 class="card-header">INFORMATIONS DU COMPTEUR DEFECTUEUX</h5>
+                                <h5 class="card-header">Compteur défectueux</h5>
 								 <div class="row">';
 				$marquecompteur->code = $data['data']['marque_cpteur_replaced'];
 				$marquecompteur->GetDetailIN();
@@ -1371,13 +1371,13 @@ switch ($view) {
                             <div class="card">
 								<div class="card-body">
 								<div class="form-group">
-                                    <label>MARQUE</label>
+                                    <label>Marque</label>
 									<div class="input-group" style="width: 100%;"> 
 											<div class="font-medium text-primary ">' . $marquecompteur->libelle .  '</div>
 										</div>                
                                 </div>
 								<div class="form-group">
-                                    <label>NUMERO DE SERIE</label>
+                                    <label>Numéro de série</label>
                                     <div class="input-group" style="width: 100%;"> 
 											<div class="font-medium text-primary ">' . $data['data']['num_serie_cpteur_replaced'] .  '</div>
 										</div> 
@@ -1393,7 +1393,7 @@ switch ($view) {
 								<div class="card-body">
 
 								<div class="form-group">
-                                    <label>INDEX OU CREDIT RESTANT</label>
+                                    <label>Index ou crédit restant</label>
                                     <div class="input-group" style="width: 100%;"> 
 											<div class="font-medium text-primary ">' . $data['data']['index_credit_restant_cpteur_replaced'] .  '</div>
 										</div>                 
@@ -1401,7 +1401,7 @@ switch ($view) {
 				$pTypeDefaut->code = $data['data']['type_defaut'];
 				$pTypeDefaut->GetDetailIN();
 				$result .= '<div class="form-group">
-                                    <label>TYPE DEFAUT</label>
+                                    <label>Type défaut</label>
                                     <div class="input-group" style="width: 100%;"> 
 											<div class="font-medium text-primary ">' . $pTypeDefaut->libelle .  '</div>
 										</div>      
@@ -1415,7 +1415,7 @@ switch ($view) {
 			}
 			$result .= '<div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
                             <div class="card">
-                                <h5 class="card-header">NOUVEAU COMPTEUR</h5>
+                                <h5 class="card-header">Nouveau compteur</h5>
 								 <div class="row">';
 
 
@@ -1426,19 +1426,19 @@ switch ($view) {
                           <div class="card">
 							<div class="card-body">
 								<div class="form-group">
-                                    <label>MARQUE NOUVEAU COMPTEUR</label>
+                                    <label>Marque nouveau compteur</label>
                                     <div class="input-group" style="width: 100%;"> 
 											<div class="font-medium text-primary ">' . $marquecompteur->libelle .  '</div>
 										</div>                
                                 </div>
 								<div class="form-group">
-                                    <label>NUMERO DE SERIE</label>
+                                    <label>Numéro de série</label>
                                     <div class="input-group" style="width: 100%;"> 
 											<div class="font-medium text-primary ">' . $data['data']['numero_compteur'] .  '</div>
 										</div>               
                                 </div>
 								<div class="form-group">
-                                    <label>INDEX PAR DEFAUT</label>
+                                    <label>Index par défaut</label>
                                     <div class="input-group" style="width: 100%;"> 
 											<div class="font-medium text-primary ">' . $data['data']['index_par_defaut'] .  '</div>
 										</div>               
@@ -1446,7 +1446,7 @@ switch ($view) {
 			$type_compteur->code = $data['data']['type_new_cpteur'];
 			$type_compteur->GetDetailIN();
 			$result .= '<div class="form-group">
-                                    <label>TYPE COMPTEUR</label>			
+                                    <label>Type compteur</label>			
                                     <div class="input-group" style="width: 100%;"> 
 											<div class="font-medium text-primary ">' . $type_compteur->libelle .  '</div>
 										</div> 
@@ -1459,14 +1459,14 @@ switch ($view) {
                         </div> 
 						
 								<div class="form-group">
-                                    <label>AMPERAGE DISJONCTEUR</label>
+                                    <label>Ampérage disjoncteur</label>
 									<div class="input-group" style="width: 100%;"> 
 											<div class="font-medium text-primary ">' . $data['data']['client_disjonct_amperage'] .  '</div>
 										</div> 									
                                 </div>
 								
 								<div class="form-group">
-                                    <label>AUTOCOLLANT POSE</label>
+                                    <label>Autocollant posé</label>
 									<div class="input-group" style="width: 100%;"> 
 											<div class="font-medium text-primary ">' . $data['data']['is_autocollant_posed'] .  '</div>
 										</div> 
@@ -1521,7 +1521,7 @@ switch ($view) {
                             <div class="card">
 								<div class="card-body">   
 											<div class="form-group"> 
-												<label>SCELLE COMPTEUR</label>
+												<label>Scellé compteur</label>
 												<div class="input-group" style="width: 100%;"> 
 											<div class="font-medium text-primary ">' . $data['data']['scelle_un_cpteur'] .  '</div>
 										</div>                
@@ -1534,7 +1534,7 @@ switch ($view) {
                             <div class="card"> 
 										<div class="card-body">  
 											<div class="form-group"> 
-												<label>SCELLE COFFRET</label>
+												<label>Scellé coffret</label>
 												<div class="input-group" style="width: 100%;"> 
 											<div class="font-medium text-primary ">' . $data['data']['scelle_deux_coffret'] .  '</div>
 										</div>                 
@@ -1570,7 +1570,7 @@ switch ($view) {
                         </div>
                         <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
                             <div class="card">
-                                <h5 class="card-header">COMMENTAIRE DE L\'INSTALLATEUR</h5>
+                                <h5 class="card-header">Commentaire de l\'installateur</h5>
 								 <div class="row">
                                 
                        <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">
@@ -1579,7 +1579,7 @@ switch ($view) {
 					<div class="form-group">';
 			$type_usage->code = $data['data']['usage_electricity'];
 			$type_usage->GetDetailIN();
-			$result .= '<label>TYPE DE CLIENT</label>			
+			$result .= '<label>Type de client</label>			
 							<div class="input-group" style="width: 100%;"> 
 											<div class="font-medium text-primary ">' . $type_usage->libelle .  '</div>
 										</div> 
@@ -1598,7 +1598,7 @@ switch ($view) {
 
 			$organisme->ref_organisme = $data['data']['id_equipe'];
 			$organisme->GetDetailIN();
-			$result .= '<label>ETAT POC</label>			
+			$result .= '<label>État POC</label>			
 														<div class="input-group" style="width: 100%;"> 
 											<div class="font-medium text-primary ">' . $etat_poc->libelle .  '</div>
 										</div> 
@@ -1610,7 +1610,7 @@ switch ($view) {
                             <div class="card">
 								<div class="card-body">
 					<div class="form-group">
-							<label>SOCIETE EN CHARGE DE L\'INSTALLATION</label>			
+							<label>Société en charge de l\'installation</label>			
 													<div class="input-group" style="width: 100%;"> 
 											<div class="font-medium text-primary ">' . $organisme->denomination .  '</div>
 										</div> 
@@ -1624,7 +1624,7 @@ switch ($view) {
 						
                        <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
                              <div class="form-group">
-                                    <label>COMMETAIRE INSTALLATEUR</label>
+                                    <label>Commentaire installateur</label>
                                     <div class="input-group" style="width: 100%;"> 
 										<div class="font-medium text-primary ">' . $data['data']['commentaire_installateur'] .  '</div>
 									</div>                
@@ -1636,7 +1636,7 @@ switch ($view) {
 								<div class="form-group">';
 			$installateur = $utilisateur->GetUserDetailName($data['data']['installateur']);
 			$chef_equipe = $utilisateur->GetUserDetailName($data['data']['chef_equipe']);
-			$result .= '<label>CHEF D\'EQUIPE INSTALLATION*</label>
+			$result .= '<label>Chef d\'équipe installation*</label>
 											<div class="input-group"  style="width: 100%;" > 
 					<div class="input-group" style="width: 100%;"> 
 											<div class="font-medium text-primary ">' . $chef_equipe .  '</div>
@@ -1650,7 +1650,7 @@ switch ($view) {
 									<div class="card">
 								<div class="card-body">	
 										<div class="form-group">
-											<label>INSTALLATEUR *</label>
+											<label>Installateur *</label>
 											<div class="input-group" style="width: 100%;"> 
 											<div class="font-medium text-primary ">' . $installateur .  '</div>
 										</div> 
@@ -1671,7 +1671,7 @@ switch ($view) {
 									<div class="card">
 								<div class="card-body">	
 										<div class="form-group">
-											<label>INSTALLATEURS SUPPLEMENTAIRES *</label>
+											<label>Installateurs supplémentaires *</label>
 											<div class="input-group" style="width: 100%;"> 
 											<div class="font-medium text-primary ">';
 
@@ -1693,7 +1693,7 @@ switch ($view) {
 
 					$desaffect_container = '
 						<div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12 mb-4 "> 
-							<label>DESAFFECTER UN COMPTEUR</label> 
+							<label>Désaffecter un compteur</label> 
 							<form class="form-inline" id="desaffection-form">
 								<div class="form-group " style="width: 80%;">
 									<select required class="form-control w-100" id="raisonsDesaffectation" name="raisonsDesaffectation">
@@ -1859,7 +1859,7 @@ switch ($view) {
 									<div class="row">									   
     <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">					               			
 									<div class="form-group">
-										<label>N° COMPTEUR </label>
+										<label>N° compteur </label>
 										<div class="input-group" style="width: 100%;"> 
 											<div class="font-medium text-primary fiche-compteur">' . $data['data']['num_compteur_actuel'] .  '</div>
 										</div>                
@@ -1867,7 +1867,7 @@ switch ($view) {
 									</div>
     <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">  					               	 
 									<div class="form-group">
-										<label>DATE IDENTIFICATION</label>
+										<label>Date identification</label>
 										<div class="input-group" style="width: 100%;"> 
 											<div class="font-medium text-primary ">' . $data['data']['date_identification_fr'] .  '</div>
 										</div>                
@@ -1885,15 +1885,15 @@ switch ($view) {
                             <div class="card">
 							<div class="card-body">
                                 <div class="form-group">
-                                    <label>VILLE</label>			
+                                    <label>Ville</label>			
                                     <div class="font-medium text-primary control-date">' . $e_adresse->GetLabel($data['adresse']['ville_id']) .  '</div>
                                 </div>
                                 <div class="form-group">
-                                    <label>COMMUNE</label>			
+                                    <label>Commune</label>			
                                    <div class="font-medium text-primary control-date">' . $e_adresse->GetLabel($data['adresse']['commune_id']) .  '</div>
                                 </div>
                                 <div class="form-group">
-                                    <label>QUARTIER</label>			
+                                    <label>Quartier</label>			
                                     <div class="font-medium text-primary control-date">' . $e_adresse->GetLabel($data['adresse']['quartier_id']) .  '</div>
                                 </div>
                                 <div class="form-group">
@@ -1901,7 +1901,7 @@ switch ($view) {
                                     <div class="font-medium text-primary control-date">' . $cvs->libelle .  '</div>
                                 </div> 								
                                 <div class="form-group">
-                                    <label>AVENUE</label>
+                                    <label>Avenue</label>
                                    <div class="font-medium text-primary control-date">' . $e_adresse->GetLabel($data['adresse']['avenue']) .  '</div>            
                                 </div>
                                 </div>
@@ -1913,12 +1913,12 @@ switch ($view) {
                             <div class="card-body">
 								
                                 <div class="form-group">
-                                    <label>NUMERO</label>
+                                    <label>Numéro</label>
                                    <div class="font-medium text-primary control-date">' . $data['adresse']['numero'] .  '</div>              
                                 </div>
 								
                                 <div class="form-group">
-                                    <label>TYPE RACCORDEMENT</label>			
+                                    <label>Type raccordement</label>			
                                    <div class="font-medium text-primary control-date">' . $raccordement->libelle .  '</div>
                                 </div>
 								<div class="form-group">
@@ -1930,7 +1930,7 @@ switch ($view) {
 			$accessib->GetDetailIN();
 
 			$result .= '<div class="form-group">
-                                    <label>ACCESSIBILITE CLIENT</label>			
+                                    <label>Accessibilité client</label>			
                                  <div class="font-medium text-primary control-date">' . $accessib->libelle .  '</div>
                                 </div>	
                                 </div>
@@ -1965,15 +1965,15 @@ switch ($view) {
 			$tarif->code = $data['data']['tarif_identif'];
 			$tarif->GetDetailIN();
 
-			$result .= '<label>TYPE DE CLIENT</label>			
+			$result .= '<label>Type de client</label>			
                                     <div class="font-medium text-primary control-date">' . $type_client->libelle .  '</div>
                                 </div>								
                                 <div class="form-group">
-                                    <label>TARIF</label>			
+                                    <label>Tarif</label>			
                                    <div class="font-medium text-primary control-date">' . $tarif->libelle .  '</div>
                                 </div>
 								<div class="form-group">
-                                    <label>NOMS CLIENT (PROPRIETAIRE)</label>
+                                    <label>Noms client (propriétaire)</label>
                                   <div class="font-medium text-primary control-date">' . $data['client']['noms'] .  '</div>        
                                 </div>';
 
@@ -1983,12 +1983,12 @@ switch ($view) {
 
 
 			$result .= '<div class="form-group">
-                                    <label>STATUT CLIENT</label>			
+                                    <label>Statut client</label>			
                                     <div class="font-medium text-primary control-date">' . $statut_personne->libelle .  '</div>
                                 </div>
                                
                                 <div class="form-group">
-                                    <label>PHONE CLIENT</label>
+                                    <label>Téléphone client</label>
                                    <div class="font-medium text-primary control-date">' . $data['client']['phone_number'] .  '</div>              
                                 </div>
                                 </div>								
@@ -1998,15 +1998,15 @@ switch ($view) {
                             <div class="card">
                             <div class="card-body">							
 								<div class="form-group">
-                                    <label>NOM OCCUPANT TROUVE *</label>
+                                    <label>Nom occupant trouvé *</label>
                                    <div class="font-medium text-primary control-date">' . $data['occupant']['noms'] .  '</div>         
                                 </div>	
 								<div class="form-group">
-                                    <label>N° PIECE D\'IDENTITE</label>
+                                    <label>N° pièce d\'identité</label>
                                    <div class="font-medium text-primary control-date">' . $data['occupant']['num_piece_identity'] .  '</div>           
                                 </div>
                                 <div class="form-group">
-                                    <label>PHONE OCCUPANT</label>
+                                    <label>Téléphone occupant</label>
                                     <div class="font-medium text-primary control-date">' . $data['occupant']['phone_number'] .  '</div>             
                                 </div>';
 
@@ -2019,11 +2019,11 @@ switch ($view) {
 			$yes_no->GetDetailIN();
 
 			$result .= '<div class="form-group">
-                                    <label>STATUT OCCUPANT</label>			
+                                    <label>Statut occupant</label>			
                                   <div class="font-medium text-primary control-date">' . $statut_personne->libelle .  '</div>
                                 </div>
 								<div class="form-group">
-                                    <label>CONSOMMATEUR GERE</label>			
+                                    <label>Consommateur géré</label>			
                                  <div class="font-medium text-primary control-date">' .  $yes_no->libelle .  '</div>
                                 </div>	
                                 </div>
@@ -2042,16 +2042,16 @@ switch ($view) {
                             <div class="card">
 								<div class="card-body">
 								<div class="form-group">
-                                    <label>CABINE</label>
+                                    <label>Cabine</label>
                                    <div class="font-medium text-primary control-date">' . $data['data']['cabine_id'] .  '</div>          
                                 </div>
 
 							<div class="form-group">
-                                    <label>NUMERO DEPART</label>
+                                    <label>Numéro départ</label>
                                    <div class="font-medium text-primary control-date">' . $data['data']['numero_depart'] .  '</div>         
                             </div>	 
                             <div class="form-group">
-                                    <label>NUMERO POTEAU</label>
+                                    <label>Numéro poteau</label>
                                  <div class="font-medium text-primary control-date">' . $data['data']['numero_poteau_identif'] .  '</div> 
                             </div>
                         </div>
@@ -2068,22 +2068,22 @@ switch ($view) {
 			$type_compteur->code = $data['data']['type_compteur'];
 			$type_compteur->GetDetailIN();
 
-			$result .= '<label>SECTION CABLE</label>
+			$result .= '<label>Section câble</label>
 								<div class="font-medium text-primary control-date">' . $section_cable->libelle .  '</div>								
 							</div>
 								<div class="form-group">
-                                    <label>NBRE BRANCH.</label>
+                                    <label>Nbre branch.</label>
                                     <div class="font-medium text-primary control-date">' . $data['data']['nbre_branchement'] .  '</div>           
                                 </div>
                                 <div class="form-group">
-                                    <label>TYPE RACCORDEMENT PROPOSE</label>			
+                                    <label>Type raccordement proposé</label>			
                                     <div class="font-medium text-primary control-date">' . $type_compteur->libelle .  '</div>
                                 </div>';
 			$yes_no->code = $data['data']['presence_inversor'];
 			$yes_no->GetDetailIN();
 
 			$result .= '<div class="form-group">
-													<label>PRESENCE INVERSEUR</label>			
+													<label>Présence inverseur</label>			
 													<div class="font-medium text-primary control-date">' . $yes_no->libelle .  '</div>
 												</div>
 								
@@ -2149,7 +2149,7 @@ switch ($view) {
                             <div class="card">
 								<div class="card-body"> 
                                 <div class="form-group">
-                                    <label>NOMBRE D\'APPARTEMENT </label>
+                                    <label>Nombre d\'appartement </label>
                                    <div class="font-medium text-primary control-date">' . $data['data']['nbre_appartement'] .  '</div>            
                                 </div>
 
@@ -2165,11 +2165,11 @@ switch ($view) {
 			$type_usage->GetDetailIN();
 
 			$result .= '<div class="form-group">
-                                    <label>TYPE D\'ACTIVITES *</label>			
+                                    <label>Type d\'activités *</label>			
                                    <div class="font-medium text-primary control-date">' . $type_usage->libelle  . '</div>
                                 </div>
                                 <div class="form-group">
-                                    <label>CONFORMITE D\'INSTALLATION</label>			
+                                    <label>Conformité d\'installation</label>			
                                   <div class="font-medium text-primary control-date">' . $conformity_inst['libelle'] .  '</div>
                                 </div> 
 								</div>
@@ -2186,11 +2186,11 @@ switch ($view) {
                             <div class="card">
 								<div class="card-body">
                                 <div class="form-group">
-                                    <label>AVIS TECHNIQUE BLUE ENERGY</label>
+                                    <label>Avis technique Blue Energy</label>
                                    <div class="font-medium text-primary control-date">' . $data['data']['avis_technique_blue'] .  '</div>             
                                 </div>
                                 <div class="form-group">
-                                    <label>AVIS OCCUPANT</label>
+                                    <label>Avis occupant</label>
                                   <div class="font-medium text-primary control-date">' . $data['data']['avis_occupant'] .  '</div>            
                                 </div>
                                 <div class="row"> 
@@ -2198,7 +2198,7 @@ switch ($view) {
                             <div class="card">
 								<div class="card-body">
 					<div class="form-group">
-							<label>SOCIETE EN CHARGE DE L\'IDENTIFICATION</label>			
+							<label>Société en charge de l\'identification</label>			
 							<div class="font-medium text-primary control-date">' .  $organisme->denomination .  '</div>
 													</div>
 								</div>
@@ -2206,13 +2206,13 @@ switch ($view) {
                         </div>
 								 <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">
 										<div class="form-group">
-											<label>CHEF D\'EQUIPE *</label>
+											<label>Chef d\'équipe *</label>
 											<div class="font-medium text-primary control-date">' . $chef_equipe .  '</div>               
 										</div>
                                 </div>
 								 <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">
 										<div class="form-group">
-											<label>IDENTIFICATEUR *</label>
+											<label>Identificateur *</label>
 										<div class="font-medium text-primary control-date">' .  $identificateur .  '</div>                
 										</div>
                                 </div>
@@ -2445,7 +2445,7 @@ exit();*/
 		$cacher = new Cacher();
 
 		$cacher->setPrefix("identification");
-		$cacheMetaData = [$search_item, $search_term, $du, $au, $from_record_num, $records_per_page, $utilisateur->site_id, $filtre];
+		$cacheMetaData = [$search_item, $search_term, $du, $au, $from_record_num, $records_per_page, $utilisateur->code_utilisateur, $utilisateur->site_id, $filtre];
 
 		if ($view_mode == "date_only") {
 			$cacheKey = ["search-advanced-date-only", ...$cacheMetaData];
@@ -2498,8 +2498,7 @@ exit();*/
 				$stmt = $item->search($search_item, $from_record_num, $records_per_page, $utilisateur, $filtre);
 				$total_rows = $item->countAll_BySearch($search_item, $utilisateur, $filtre);
 				$stmt = $stmt->fetchAll(PDO::FETCH_ASSOC);
-				// dd($stmt, count($stmt));
-				return [$stmt, count($stmt)];
+				return [$stmt, $total_rows];
 			});
 		} else {
 			$cacheKey = ["read-all", ...$cacheMetaData];
@@ -2647,13 +2646,13 @@ exit();*/
 					</div>
 					<div class="col-sm-2">
 						<div class="text-dark">
-							NBRE APPT.
+							Nbre appartements
 						</div>
 						<div class="font-medium text-primary control-cvs">' . $row_["nbre_appartement"] . '</div>
 					</div>
 					<div class="col-sm-2">
 						<div class="text-dark">
-							REF. APPARTEMENT
+							Réf. appartement
 						</div>
 						<div class="font-medium text-primary control-cvs">' . $row_["reference_appartement"] . '</div>
 					</div>
@@ -3037,7 +3036,7 @@ exit();*/
 		$cacher = new Cacher();
 
 		$cacher->setPrefix("installation");
-		$cacheMetaData = [$search_item, $search_term, $du, $au, $from_record_num, $records_per_page, $utilisateur->site_id, $filtre];
+		$cacheMetaData = [$search_item, $search_term, $du, $au, $from_record_num, $records_per_page, $utilisateur->code_utilisateur, $utilisateur->site_id, $filtre];
 
 		if ($view_mode == "date_only") {
 			$cacheKey = ["search-advanced-date-only", ...$cacheMetaData];
@@ -3136,8 +3135,8 @@ exit();*/
 
 			// 2) Motifs en cours (table paramétrique)
 			$batch_motifs = [];
-			$batch_motifs_q = $db->query("SELECT code, libelle FROM t_param_motif_en_cours");
-			if ($batch_motifs_q !== false) {
+			$batch_motifs_q = (new Param_MotifEnCours($db))->read();
+			if ($batch_motifs_q) {
 				while ($mr = $batch_motifs_q->fetch(PDO::FETCH_ASSOC)) {
 					$batch_motifs[$mr['code']] = $mr['libelle'];
 				}
@@ -3156,7 +3155,7 @@ exit();*/
 			}
 
 			// 4) Adresses complètes (1 seule requête au lieu de 4N)
-			$all_adr_ids = array_unique(array_filter(array_column($stmt, 'adresse_id')));
+			$all_adr_ids = array_values(array_unique(array_filter(array_column($stmt, 'adresse_id')))); // execute() exige des index continus
 			$batch_adresses = [];
 			if (!empty($all_adr_ids)) {
 				$ph = implode(',', array_fill(0, count($all_adr_ids), '?'));
@@ -3233,7 +3232,7 @@ exit();*/
 				$row_statut_libelle = $batch_statuts[$row_["statut_installation"]] ?? '';
 
 				// Lookup motifs depuis le batch (0 query au lieu de N×GetDetail)
-				$codes = explode(',', $row_["motif_en_cours"]);
+				$codes = explode(',', (string)$row_["motif_en_cours"]);
 				$libelles = [];
 				foreach ($codes as $code) {
 					$code = trim($code);
@@ -3309,7 +3308,7 @@ exit();*/
 									<div class="card">
 								<div class="card-body">	
 										<div class="form-group">
-											<label>INSTALLATEURS SUPPLEMENTAIRES *</label>
+											<label>Installateurs supplémentaires *</label>
 											<div class="input-group" style="width: 100%;"> 
 											<div class="font-medium text-primary ">';
 
@@ -3351,7 +3350,7 @@ exit();*/
 						<div class="text-dark">
 							Adresse
 						</div>
-						<div class="font-medium text-primary client-device">' . ($batch_adresses[$row_["adresse_id"]] ? $batch_adresses[$row_["adresse_id"]]['ville_libelle'] . ', N° ' . ($batch_adresses[$row_["adresse_id"]]['numero'] ?? '') . ' Av/' . $batch_adresses[$row_["adresse_id"]]['avenue_libelle'] . ' Q/' . $batch_adresses[$row_["adresse_id"]]['quartier_libelle'] . ' C/' . $batch_adresses[$row_["adresse_id"]]['commune_libelle'] : 'Adresse non trouvée') . '</div>
+						<div class="font-medium text-primary client-device">' . (isset($batch_adresses[$row_["adresse_id"]]) ? $batch_adresses[$row_["adresse_id"]]['ville_libelle'] . ', N° ' . ($batch_adresses[$row_["adresse_id"]]['numero'] ?? '') . ' Av/' . $batch_adresses[$row_["adresse_id"]]['avenue_libelle'] . ' Q/' . $batch_adresses[$row_["adresse_id"]]['quartier_libelle'] . ' C/' . $batch_adresses[$row_["adresse_id"]]['commune_libelle'] : 'Adresse non trouvée') . '</div>
 					</div>';
 				if ($utilisateur->HasDroits("10_800")) {
 					$result .= '<a  href="#" class="btn btn-outline-light float-right ml-1 view-fiche" data-name="' . $row_["nom_client_blue"] . '" data-id="' . $row_["id_install"] . '">Voir Fiche</a>';
@@ -3588,7 +3587,7 @@ exit();*/
 			if (!empty($all_chef_ids)) {
 				$ph = implode(',', array_fill(0, count(array_unique($all_chef_ids)), '?'));
 				$bc = $db->prepare("SELECT code_utilisateur, nom_complet FROM t_utilisateurs WHERE code_utilisateur IN ($ph)");
-				$bc->execute(array_unique($all_chef_ids));
+				$bc->execute(array_values(array_unique($all_chef_ids)));
 				while ($cr = $bc->fetch(PDO::FETCH_ASSOC)) {
 					$batch_chefs[$cr['code_utilisateur']] = $cr['nom_complet'];
 				}
@@ -3599,7 +3598,7 @@ exit();*/
 			if (!empty($all_adr_ids)) {
 				$ph = implode(',', array_fill(0, count(array_unique($all_adr_ids)), '?'));
 				$ba = $db->prepare("SELECT adr.id, adr.numero, v.libelle AS ville_libelle, av.libelle AS avenue_libelle, q.libelle AS quartier_libelle, c.libelle AS commune_libelle FROM t_log_adresses adr LEFT JOIN t_param_adresse_entity v ON adr.ville_id = v.code LEFT JOIN t_param_adresse_entity q ON adr.quartier_id = q.code LEFT JOIN t_param_adresse_entity c ON adr.commune_id = c.code LEFT JOIN t_param_adresse_entity av ON adr.avenue = av.code WHERE adr.id IN ($ph)");
-				$ba->execute(array_unique($all_adr_ids));
+				$ba->execute(array_values(array_unique($all_adr_ids)));
 				while ($ar = $ba->fetch(PDO::FETCH_ASSOC)) {
 					$batch_adresses[$ar['id']] = $ar;
 				}
@@ -3852,7 +3851,7 @@ exit();*/
 			$cacher = new Cacher();
 
 			$cacher->setPrefix("control");
-			$cacheMetaData = [$search_item, $search_term, $du, $au, $from_record_num, $records_per_page, $utilisateur->site_id, $filtre];
+			$cacheMetaData = [$search_item, $search_term, $du, $au, $from_record_num, $records_per_page, $utilisateur->code_utilisateur, $utilisateur->site_id, $filtre];
 
 			if ($view_mode == "date_only") {
 				$cacheKey = ["search-advanced-date-only", ...$cacheMetaData];
@@ -3951,7 +3950,7 @@ exit();*/
 			if (!empty($all_ctrl_chef_ids)) {
 				$ph = implode(',', array_fill(0, count(array_unique($all_ctrl_chef_ids)), '?'));
 				$bc = $db->prepare("SELECT code_utilisateur, nom_complet FROM t_utilisateurs WHERE code_utilisateur IN ($ph)");
-				$bc->execute(array_unique($all_ctrl_chef_ids));
+				$bc->execute(array_values(array_unique($all_ctrl_chef_ids)));
 				while ($cr = $bc->fetch(PDO::FETCH_ASSOC)) {
 					$batch_ctrl_chefs[$cr['code_utilisateur']] = $cr['nom_complet'];
 				}
@@ -3962,7 +3961,7 @@ exit();*/
 			if (!empty($all_ctrl_adr_ids)) {
 				$ph = implode(',', array_fill(0, count(array_unique($all_ctrl_adr_ids)), '?'));
 				$ba = $db->prepare("SELECT adr.id, adr.numero, v.libelle AS ville_libelle, av.libelle AS avenue_libelle, q.libelle AS quartier_libelle, c.libelle AS commune_libelle FROM t_log_adresses adr LEFT JOIN t_param_adresse_entity v ON adr.ville_id = v.code LEFT JOIN t_param_adresse_entity q ON adr.quartier_id = q.code LEFT JOIN t_param_adresse_entity c ON adr.commune_id = c.code LEFT JOIN t_param_adresse_entity av ON adr.avenue = av.code WHERE adr.id IN ($ph)");
-				$ba->execute(array_unique($all_ctrl_adr_ids));
+				$ba->execute(array_values(array_unique($all_ctrl_adr_ids)));
 				while ($ar = $ba->fetch(PDO::FETCH_ASSOC)) {
 					$batch_ctrl_adresses[$ar['id']] = $ar;
 				}
@@ -5003,7 +5002,7 @@ exit();*/
 
 
 			//$item->code_identificateur =$utilisateur->code_utilisateur;  
-			$item->n_user_create = strip_tags($utilisateur->code_utilisateur);
+			$item->n_user_create = strip_tags((string)$utilisateur->code_utilisateur);
 			$item->site_id = $utilisateur->site_id;
 			//var_dump($item->site_id);
 			//exit;
@@ -6800,7 +6799,7 @@ DroitsNotGranted();
 			}
 
 			//$item->code_identificateur =$utilisateur->code_utilisateur;  
-			$item->n_user_create = strip_tags($utilisateur->code_utilisateur);
+			$item->n_user_create = strip_tags((string)$utilisateur->code_utilisateur);
 			$item->ref_site_controle = $utilisateur->site_id;
 
 
@@ -6952,7 +6951,7 @@ DroitsNotGranted();
 			$item->is_draft_control = isset($_POST["doc_save_mode"]) ? $_POST["doc_save_mode"] : "";
 
 			//$item->code_identificateur =$utilisateur->code_utilisateur;  
-			$item->n_user_update = strip_tags($utilisateur->code_utilisateur);
+			$item->n_user_update = strip_tags((string)$utilisateur->code_utilisateur);
 			//$item->ref_site_controle = $utilisateur->site_id;  
 			//var_dump($item->site_id);
 			//exit;

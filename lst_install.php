@@ -2,7 +2,7 @@
 // session_start();
 $mnu_title = "Installations";
 $page_title = "Liste des installations";
-$home_page = "dashboard.php";
+$home_page = "accueil.php";
 $active = "lst_install";
 $parambase = "";
 header('Content-type: text/html;charset=utf-8');
@@ -270,7 +270,7 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 								<div class="row">
 									<div class="col-sm-6">
 										<div class="h5 font-weight-bold text-primary"> Journal des installations</div>
-										<div id="record_count" class="font-semi-bold" style="color:#5e6e82;font-size:16px">
+										<div id="record_count" class="font-semi-bold" style="color:var(--encre-2);font-size:16px">
 											- </div>
 									</div>
 
@@ -486,7 +486,7 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 						<!--   <div class="row">
                         <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
                              <div class="form-group">
-									<label>DATE INSTALLATION</label>
+									<label>Date installation</label>
 									<div class="input-group"  style="width: 100%;" > 
 									  <input type="text" class="form-control pull-right" name="date_fin_installation" id="date_fin_installation" readonly>
 									</div>                
@@ -497,7 +497,7 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 
 						<div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
 							<div class="card">
-								<h5 class="card-header">INFORMATIONS DU CLIENT</h5>
+								<h5 class="card-header">Client</h5>
 								<div class="row">
 
 									<div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">
@@ -506,20 +506,20 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 												<input type="hidden" class="form-control pull-right" name="ref_identific" id="ref_identific" readOnly>
 
 												<div class="form-group">
-													<label>NOM DU PROPRIETAIRE (Identité sur la facture SNEL)</label>
+													<label>Nom du propriétaire (Identité sur la facture SNEL)</label>
 													<div class="input-group" style="width: 100%;">
 														<input type="text" class="form-control pull-right" name="nom_responsable_inst2" id="nom_responsable_inst2" disabled>
 													</div>
 												</div>
 												<div class="form-group">
-													<label>NOM DU LOCATAIRE (ou Ménage à connecté)</label>
+													<label>Nom du locataire (ou Ménage à connecté)</label>
 													<div class="input-group" style="width: 100%;">
 														<input type="text" class="form-control pull-right" name="nomclientblue_" id="nomclientblue_" disabled>
 													</div>
 												</div>
 
 												<div class="form-group">
-													<label>TARIF INSTALLATION</label>
+													<label>Tarif installation</label>
 													<select class='form-control select2' style='width: 100%;' name='code_tarif' id='code_tarif' required>
 														<option selected='selected' disabled>Veuillez préciser le tarif</option>
 														<?php
@@ -538,13 +538,13 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 										<div class="card">
 											<div class="card-body">
 												<div class="form-group">
-													<label>DATE IDENTIFICATION</label>
+													<label>Date identification</label>
 													<div class="input-group" style="width: 100%;">
 														<input type="text" class="form-control pull-right" name="date_identification_inst2" id="date_identification_inst2" disabled>
 													</div>
 												</div>
 												<div class="form-group">
-													<label>ADRESSE</label>
+													<label>Adresse</label>
 													<div class="input-group" style="width: 100%;">
 														<textarea class="form-control pull-right" name="adresse_inst2" id="adresse_inst2" disabled></textarea>
 													</div>
@@ -552,7 +552,7 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 
 
 												<div class="form-group">
-													<label>ACCESSIBILITE CLIENT</label>
+													<label>Accessibilité client</label>
 													<select class='form-control select2' style='width: 100%;' name='accessibility_client' id='accessibility_client' required>
 														<option selected='selected' disabled>Veuillez préciser</option>
 														<?php
@@ -614,7 +614,7 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 										<div class="card">
 											<div class="card-body">
 												<div class="form-group">
-													<label>TARIF</label>
+													<label>Tarif</label>
 													<div class="input-group" style="width: 100%;">
 														<input type="text" class="form-control pull-right" name="tarif_identif2" id="tarif_identif2" disabled>
 													</div>
@@ -647,32 +647,32 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 						<!-- ============================================================== -->
 						<div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
 							<div class="card">
-								<h5 class="card-header">INFORMATIONS SUR LE RACCORDEMENT </h5>
+								<h5 class="card-header">Raccordement</h5>
 								<div class="row">
 
 									<div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">
 										<div class="card">
 											<div class="card-body">
 												<div class="form-group">
-													<label>CABINE</label>
+													<label>Cabine</label>
 													<div class="input-group" style="width: 100%;">
 														<input type="number" class="form-control pull-right allow-numeric" name="cabine" id="cabine">
 													</div>
 												</div>
 												<div class="form-group">
-													<label>N° DEPART</label>
+													<label>N° départ</label>
 													<div class="input-group" style="width: 100%;">
 														<input type="text" class="form-control pull-right" name="num_depart" id="num_depart">
 													</div>
 												</div>
 												<div class="form-group">
-													<label>N° POTEAU</label>
+													<label>N° poteau</label>
 													<div class="input-group" style="width: 100%;">
 														<input type="text" class="form-control pull-right" name="num_poteau" id="num_poteau">
 													</div>
 												</div>
 												<div class="form-group">
-													<label>TYPE RACCORDEMENT</label>
+													<label>Type raccordement</label>
 													<div class="input-group" style="width: 100%;">
 														<select class='form-control select2' style='width: 100%;' name='type_raccordement' id='type_raccordement' required>
 															<option selected='selected' disabled>Veuillez préciser</option>
@@ -693,7 +693,7 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 										<div class="card">
 											<div class="card-body">
 												<!--	<div class="form-group">
-                                    <label>TYPE COMPTEUR</label>			
+                                    <label>Type compteur</label>			
                                     <select class='form-control select2' style='width: 100%;' name='type_cpteur_raccord'  id='type_cpteur_raccord'  required>
                                         <option selected='selected' disabled>Veuillez préciser</option>
                                         <?php
@@ -704,14 +704,14 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 										?></select>
                                 </div> -->
 												<div class="form-group">
-													<label>NOMBRE D'ALIMENTATION</label>
+													<label>Nombre d'alimentation</label>
 													<div class="input-group" style="width: 100%;">
 														<input type="text" class="form-control pull-right" name="nbre_alimentation" id="nbre_alimentation" required>
 													</div>
 												</div>
 
 												<div class="form-group">
-													<label>SECTION CABLE D'ALIMENTATION</label>
+													<label>Section câble d'alimentation</label>
 													<div class="input-group" style="width: 100%;">
 
 														<select class='form-control select2' style='width: 100%;' name='section_cable_alimentation' id='section_cable_alimentation' required>
@@ -727,7 +727,7 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 												</div>
 
 												<div id="div_section_cable_alimentation_deux" class="form-group">
-													<label>SECTION CABLE D'ALIMENTATION 2</label>
+													<label>Section câble d'alimentation 2</label>
 													<div class="input-group" style="width: 100%;">
 
 														<select class='form-control select2' style='width: 100%;' name='section_cable_alimentation_deux' id='section_cable_alimentation_deux' required>
@@ -743,7 +743,7 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 												</div>
 
 												<div class="form-group">
-													<label>SECTION CABLE DE SORTIE</label>
+													<label>Section câble de sortie</label>
 													<div class="input-group" style="width: 100%;">
 														<select class='form-control select2' style='width: 100%;' name='section_cable_sortie' id='section_cable_sortie' required>
 															<option selected='selected' disabled>Veuillez préciser</option>
@@ -758,7 +758,7 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 												</div>
 
 												<div class="form-group">
-													<label>PRESENCE INVERSEUR</label>
+													<label>Présence inverseur</label>
 													<select class='form-control select2' style='width: 100%;' name='presence_inverseur' id='presence_inverseur'>
 														<option selected='selected' disabled>Veuillez préciser</option>
 														<?php
@@ -791,14 +791,14 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 						<!-- ============================================================== -->
 						<div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12" id="block_post_paie">
 							<div class="card">
-								<h5 class="card-header">INFORMATIONS COMPTEUR POST-PAIE</h5>
+								<h5 class="card-header">Compteur post-paie</h5>
 								<div class="row">
 
 									<div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">
 										<div class="card">
 											<div class="card-body">
 												<div class="form-group">
-													<label>COMPTEUR POST-PAIE EXISTE</label>
+													<label>Compteur post-paie existe</label>
 													<div class="input-group" style="width: 100%;">
 
 														<select class='form-control select2' style='width: 100%;' name='post_paie_trouver' id='post_paie_trouver' required>
@@ -813,13 +813,13 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 													</div>
 												</div>
 												<div class="form-group">
-													<label>MARQUE COMPTEUR POST-PAIE</label>
+													<label>Marque compteur post-paie</label>
 													<div class="input-group" style="width: 100%;">
 														<input type="text" class="form-control pull-right" name="marque_cpteur_post_paie" id="marque_cpteur_post_paie">
 													</div>
 												</div>
 												<div class="form-group">
-													<label>NUMERO DE SERIE</label>
+													<label>Numéro de série</label>
 													<div class="input-group" style="width: 100%;">
 														<input type="text" class="form-control pull-right" name="num_serie_cpteur_post_paie" id="num_serie_cpteur_post_paie">
 													</div>
@@ -832,13 +832,13 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 											<div class="card-body">
 
 												<div class="form-group">
-													<label>INDEX OU CREDIT RESTANT</label>
+													<label>Index ou crédit restant</label>
 													<div class="input-group" style="width: 100%;">
 														<input type="text" class="form-control pull-right" name="index_credit_restant_cpteur_post_paie" id="index_credit_restant_cpteur_post_paie">
 													</div>
 												</div>
 												<div class="form-group">
-													<label>PHOTO COMPTEUR POST-PAIE</label>
+													<label>Photo compteur post-paie</label>
 													<?php if (Utils::IsWebView($_SERVER)) {  ?>
 														<div class="image-upload">
 															<label for="file-input_post_paie">
@@ -877,14 +877,14 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 						<!-- ============================================================== -->
 						<div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12" id="block_remplacement">
 							<div class="card">
-								<h5 class="card-header">INFORMATIONS DU COMPTEUR DEFECTUEUX</h5>
+								<h5 class="card-header">Compteur défectueux</h5>
 								<div class="row">
 
 									<div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">
 										<div class="card">
 											<div class="card-body">
 												<div class="form-group">
-													<label>MARQUE</label>
+													<label>Marque</label>
 													<div class="input-group" style="width: 100%;">
 														<select class='form-control select2' style='width: 100%;' name='marque_cpteur_replaced' id='marque_cpteur_replaced'>
 															<option selected='selected' disabled> </option>
@@ -898,13 +898,13 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 													</div>
 												</div>
 												<div class="form-group">
-													<label>NUMERO DE SERIE</label>
+													<label>Numéro de série</label>
 													<div class="input-group" style="width: 100%;">
 														<input type="text" class="form-control pull-right" name="num_serie_cpteur_replaced" id="num_serie_cpteur_replaced">
 													</div>
 												</div>
 												<div class="form-group" id="bloc_photo_cpteur_defectueux">
-													<label>PHOTO COMPTEUR DEFECTUEUX</label>
+													<label>Photo compteur défectueux</label>
 													<?php if (Utils::IsWebView($_SERVER)) { ?>
 
 														<div class="image-upload">
@@ -934,13 +934,13 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 											<div class="card-body">
 
 												<div class="form-group">
-													<label>INDEX OU CREDIT RESTANT</label>
+													<label>Index ou crédit restant</label>
 													<div class="input-group" style="width: 100%;">
 														<input type="text" class="form-control pull-right" name="index_credit_restant_cpteur_replaced" id="index_credit_restant_cpteur_replaced">
 													</div>
 												</div>
 												<div class="form-group">
-													<label>TYPE DEFAUT</label>
+													<label>Type défaut</label>
 													<div class="input-group" style="width: 100%;">
 														<select class='form-control select2' style='width: 100%;' name='type_defaut' id='type_defaut'>
 															<option selected='selected' disabled> </option>
@@ -967,14 +967,14 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 						<!-- ============================================================== -->
 						<div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
 							<div class="card">
-								<h5 class="card-header">NOUVEAU COMPTEUR</h5>
+								<h5 class="card-header">Nouveau compteur</h5>
 								<div class="row">
 
 									<div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">
 										<div class="card">
 											<div class="card-body">
 												<div class="form-group">
-													<label>MARQUE NOUVEAU COMPTEUR</label>
+													<label>Marque nouveau compteur</label>
 													<div class="input-group" style="width: 100%;">
 														<select class='form-control select2 allow-numeric' style='width: 100%;' name='marque_compteur' id='marque_compteur' required disabled>
 															<option selected='selected' disabled> </option>
@@ -988,7 +988,7 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 													</div>
 												</div>
 												<div class="form-group">
-													<label>NUMERO DE SERIE</label>
+													<label>Numéro de série</label>
 													<div class="input-group" style="width: 100%;">
 														<input type="text" class="form-control pull-right" name="numero_compteur" id="numero_compteur" required disabled>
 														<div class="input-group-text" id="add_on_du"><a id="verify_compteur" href="#" class="icon"><i class="fas fa-search"></i></a>
@@ -996,14 +996,14 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 													</div>
 												</div>
 												<div class="form-group">
-													<label>INDEX PAR DEFAUT</label>
+													<label>Index par défaut</label>
 													<div class="input-group" style="width: 100%;">
 														<input type="text" class="form-control pull-right" name="index_par_defaut" id="index_par_defaut" required>
 
 													</div>
 												</div>
 												<div class="form-group">
-													<label>TYPE COMPTEUR</label>
+													<label>Type compteur</label>
 													<select class='form-control select2' style='width: 100%;' name='type_new_cpteur' id='type_new_cpteur' required>
 														<option selected='selected' disabled>Veuillez préciser</option>
 														<?php
@@ -1016,7 +1016,7 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 												</div>
 
 												<!--			<div class="form-group">
-                                    <label>DISJONCTEUR</label>
+                                    <label>Disjoncteur</label>
                                     <div class="input-group"  style="width: 100%;" > 
                                         <input type="text" class="form-control pull-right allow-numeric" name="disjoncteur" id="disjoncteur" maxlength="3">
                                     </div>                
@@ -1029,14 +1029,14 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 												</div>
 
 												<div class="form-group">
-													<label>AMPERAGE DISJONCTEUR</label>
+													<label>Ampérage disjoncteur</label>
 													<div class="input-group" style="width: 100%;">
 														<input type="text" class="form-control pull-right" name="client_disjonct_amperage" id="client_disjonct_amperage" maxlength="3">
 													</div>
 												</div>
 
 												<div class="form-group">
-													<label>AUTOCOLLANT POSE</label>
+													<label>Autocollant posé</label>
 													<select class='form-control select2' style='width: 100%;' name='is_autocollant_posed' id='is_autocollant_posed'>
 														<option selected='selected' disabled>Veuillez préciser</option>
 														<?php
@@ -1056,7 +1056,7 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 									<div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12" id="bloc_photo_nouveau_cpteur">
 										<div class="card">
 											<div class="card-body">													<div class="form-group">
-														<label>PHOTO NOUVEAU COMPTEUR</label>
+														<label>Photo nouveau compteur</label>
 														<div class="multi-image-container" id="container_photo_compteur">
 															<div class="multi-image-slots">
 																<div class="image-slot" data-index="0">
@@ -1076,7 +1076,7 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 													</div>
 
 												<div class="form-group">
-													<label>ETAT REAFFECTATION</label>
+													<label>État réaffectation</label>
 													<select class='form-control select2' style='width: 100%;' name='etat_compteur_reaffected' id='etat_compteur_reaffected' required>
 														<option selected='selected' disabled>Veuillez préciser</option>
 														<?php
@@ -1094,7 +1094,7 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 									<div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12" id="bloc_photo_avant_install">
 										<div class="card">
 											<div class="card-body">													<div class="form-group">
-														<label>PHOTO AVANT INSTALLATION</label>
+														<label>Photo avant installation</label>
 														<div class="multi-image-container" id="container_photo_avant_install">
 															<div class="multi-image-slots">
 																<div class="image-slot" data-index="0">
@@ -1119,7 +1119,7 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 									<div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12" id="bloc_photo_apres_install">
 										<div class="card">
 											<div class="card-body">													<div class="form-group">
-														<label>PHOTO APRES INSTALLATION</label>
+														<label>Photo après installation</label>
 														<div class="multi-image-container" id="container_photo_apres_install">
 															<div class="multi-image-slots">
 																<div class="image-slot" data-index="0">
@@ -1144,7 +1144,7 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 									<div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12" id="bloc_photo_sceller_un">
 										<div class="card">
 											<div class="card-body">													<div class="form-group">
-														<label>PHOTO SCELLE 1</label>
+														<label>Photo scellé 1</label>
 														<div class="multi-image-container" id="container_photo_sceller_un">
 															<div class="multi-image-slots">
 																<div class="image-slot" data-index="0">
@@ -1169,7 +1169,7 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 									<div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12" id="bloc_photo_scelle_deux">
 										<div class="card">
 											<div class="card-body">													<div class="form-group">
-														<label>PHOTO SCELLE 2</label>
+														<label>Photo scellé 2</label>
 														<div class="multi-image-container" id="container_photo_sceller_deux">
 															<div class="multi-image-slots">
 																<div class="image-slot" data-index="0">
@@ -1190,7 +1190,7 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 												<?php
 												/*				<button type="button" class="btn btn-success  float-right" id="btn_demander_ticket"><span class="glyphicon glyphicon-ok-sign"></span>&nbsp;Demander Ticket</button>
 										<!-- 	<div class="form-group"> 
-									<label>STATUT INSTALLATION</label>
+									<label>Statut installation</label>
 									<div class="input-group"  style="width: 100%;" > 
 										<select class='form-control select2' style='width: 100%;' name='statut_installation'  id='statut_installation'  required >
 															<option selected='selected' disabled>Veuillez préciser</option> $stmt_tarif = $statut_installation->read();
@@ -1208,7 +1208,7 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 										<div class="card">
 											<div class="card-body">
 												<div class="form-group">
-													<label>SCELLE COMPTEUR</label>
+													<label>Scellé compteur</label>
 													<div class="input-group" style="width: 100%;">
 														<input type="text" class="form-control pull-right" name="scelle_un_cpteur" id="scelle_un_cpteur">
 													</div>
@@ -1221,7 +1221,7 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 										<div class="card">
 											<div class="card-body">
 												<div class="form-group">
-													<label>SCELLE COFFRET</label>
+													<label>Scellé coffret</label>
 													<div class="input-group" style="width: 100%;">
 														<input type="text" class="form-control pull-right" name="scelle_deux_coffret" id="scelle_deux_coffret">
 													</div>
@@ -1262,14 +1262,14 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 						<!-- ============================================================== -->
 						<div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
 							<div class="card">
-								<h5 class="card-header">COMMENTAIRE DE L'INSTALLATEUR</h5>
+								<h5 class="card-header">Commentaire de l'installateur</h5>
 								<div class="row">
 
 									<div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">
 										<div class="card">
 											<div class="card-body">
 												<div class="form-group">
-													<label>TYPE DE CLIENT</label>
+													<label>Type de client</label>
 													<select class='form-control select2' style='width: 100%;' name='usage_electricity' id='usage_electricity' required>
 														<option selected='selected' disabled>Veuillez préciser</option>
 														<?php
@@ -1289,7 +1289,7 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 											<div class="card-body">
 
 												<div class="form-group">
-													<label>ETAT POC</label>
+													<label>État POC</label>
 													<select class='form-control select2' style='width: 100%;' name='etat_poc' id='etat_poc' required>
 														<option selected='selected' disabled>Veuillez préciser</option>
 														<?php
@@ -1308,7 +1308,7 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 											<div class="card-body">
 
 												<div class="form-group">
-													<label>SOCIETE EN CHARGE DE L'INSTALLATION</label>
+													<label>Société en charge de l'installation</label>
 													<select class='form-control select2' style='width: 100%;' name='id_equipe' id='id_equipe' required>
 														<option selected='selected' disabled>Veuillez préciser</option>
 														<?php
@@ -1343,7 +1343,7 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 
 						<div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
 							<div class="form-group">
-								<label>COMMETAIRE INSTALLATEUR</label>
+								<label>Commentaire installateur</label>
 								<div class="input-group" style="width: 100%;">
 									<textarea class="form-control pull-right" name="commentaire_installateur" id="commentaire_installateur" required></textarea>
 								</div>
@@ -1351,7 +1351,7 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 						</div>
 						<!--      <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
                              <div class="form-group">
-                                    <label>COMMMNETAIRE CONTROLEUR BE</label>
+                                    <label>Commentaire contrôleur BE</label>
                                     <div class="input-group"  style="width: 100%;" > 
                                         <textarea class="form-control pull-right" name="commenteur_controle_blue" id="commenteur_controle_blue" ></textarea>
                                     </div>                
@@ -1364,7 +1364,7 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 								<div class="card">
 									<div class="card-body">
 										<div class="form-group">
-											<label>CHEF D'EQUIPE INSTALLATION*</label>
+											<label>Chef d'équipe installation*</label>
 											<div class="input-group" style="width: 100%;">
 												<input type="text" class="form-control pull-right" name="chef_equipe_view" id="chef_equipe_view" readOnly style="display:none" />
 												<!-- <select class='form-control select2' style='width: 100%;' name='chef_equipe_edit'  id='chef_equipe_edit' ></select> -->
@@ -1404,7 +1404,7 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 								<div class="card">
 									<div class="card-body">
 										<div class="form-group">
-											<label>INSTALLATEUR *</label>
+											<label>Installateur *</label>
 											<div class="input-group" style="width: 100%;">
 												<input type="text" class="form-control pull-right" name="identificateur_view" id="identificateur_view" readOnly style="display:none">
 												<select class='form-control select2' style='width: 100%;' name='installateur' id='installateur' required>
@@ -1442,7 +1442,7 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 										<div class="card">
 											<div class="card-body">
 												<div class="form-group">
-													<label >MOTIF EN COURS (un ou plusieurs motifs)*</label>
+													<label >Motif en cours (un ou plusieurs motifs)*</label>
 													<select class='form-control select2' style='width: 100%;' name='motif_en_cours[]' id='motif_en_cours'  multiple>
 														<option selected='selected' disabled>Veuillez préciser le(s) motif(s) en cours</option>
 														<?php
@@ -1532,7 +1532,7 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 		<div class="modal-dialog" role="document">
 			<div class="modal-content" style="width: 355px;">
 				<div class="modal-header">
-					<h4 id="item_titre_install" class="modal-title">CAPTURE PHOTO</h4>
+					<h4 id="item_titre_install" class="modal-title">Prendre une photo</h4>
 					<a href="#" class="close" data-dismiss="modal" aria-label="Close">
 						<span aria-hidden="true">×</span>
 					</a>
@@ -1556,7 +1556,7 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 
 
 	<div class="modal" id="dlg_main-control-assign" tabindex="-1" role="dialog" aria-labelledby="edit-control" aria-hidden="true" data-backdrop="static" style="overflow: scroll;">
-		<div class="modal-dialog modal-lg" style="background-color: #f4f8fc;">
+		<div class="modal-dialog modal-lg" style="background-color: var(--surface-2);">
 			<div class="modal-content">
 				<form id="client_lst" method="post" action="controller.php" enctype="multipart/form-data">
 					<div class="modal-header">
@@ -1640,7 +1640,7 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 		<div class="modal-dialog  modal-lg" role="document">
 			<div class="modal-content">
 				<div class="modal-header">
-					<h4 id="fiche_viewer_title" class="modal-title">VISUALISATION FICHE</h4>
+					<h4 id="fiche_viewer_title" class="modal-title">Fiche</h4>
 					<a href="#" class="close" data-dismiss="modal" aria-label="Close">
 						<span aria-hidden="true">&times;</span>
 					</a>
@@ -1719,7 +1719,7 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 							</div>
 						</div>
 						<div class="form-group mt-4 text-left">
-							<label class="text-dark text-left">COMMETAIRE</label>
+							<label class="text-dark text-left">Commentaire</label>
 							<div class="input-group" style="width: 100%;">
 								<textarea class="form-control pull-right" name="refus_commentaire" id="refus_commentaire"></textarea>
 							</div>
@@ -2585,7 +2585,7 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 
 
 			$("#add_line_install").click(function() {
-				$('#item_titre_install').html('AJOUT MATERIEL');
+				$('#item_titre_install').html("Ajouter un matériel");
 				$('#item-qte-install').val('');
 				$('#item_label_install').val('').change();
 				$('#ligne_form_install').show();
@@ -2674,7 +2674,7 @@ body { background: linear-gradient(to left, rgb(86, 171, 47), rgb(168, 224, 99))
 				var materiel_id = $(this).parents('tr.item-row-install').attr('materiel-id');
 				var label = $('tr.item-row-install[item-id="' + itemId + '"]').find('span.sn').html();
 				var qte = $('tr.item-row-install[item-id="' + itemId + '"]').find('span.qte').html();
-				$('#item_titre_install').html('MODIFICATION MATERIEL');
+				$('#item_titre_install').html("Modifier le matériel");
 				$('#ligne_form_install').show();
 				$('#item-id').val(itemId);
 				$('#item_label_install').val(materiel_id).change();
