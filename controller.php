@@ -2526,14 +2526,12 @@ exit();*/
 		$paginate_now->page_url = $page_url;
 
 		$result = "";
-		$date_identif = "";
-		$date_titre = "Date identification";
+		$date_debut_identif = "";
+		$date_fin_identif = "";
 
 		if ($utilisateur->HasDroits("10_40")) {
 			$num_line = 0;
 			foreach ($stmt as  $row_) {
-				$date_identif = "";
-				$date_titre = "Date identification";
 				$num_line++;
 				$result .= '<div class="control-row card bg-white border-top">
 					<div class="card-header d-flex">
@@ -2543,12 +2541,8 @@ exit();*/
                                             <div class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenuLink" x-placement="bottom-end" style="position: absolute; transform: translate3d(-160px, 23px, 0px); top: 0px; left: 0px; will-change: transform;">';
 
 
-				if ($row_["is_draft"] == '1') {
-					$date_identif = $row_["date_deb_fr"];
-					$date_titre = "Date debut identification";
-				} else {
-					$date_identif = $row_["date_fr"];
-				}
+				$date_debut_identif = $row_["date_deb_fr"] ?? '';
+				$date_fin_identif = $row_["date_fr"] ?? '';
 
 				if ($utilisateur->HasDroits("10_20") || $utilisateur->HasDroits("10_650")) {
 					if ($utilisateur->HasDroits("10_20")) {
@@ -2584,11 +2578,17 @@ exit();*/
                                         </div>
                                     </div><div class="card-body">
 				<div class="row">
-				<div class="col-sm-3">
+				<div class="col-sm-2">
 						<div class="text-dark">
-							' . $date_titre . '
+							Date début identification
 						</div>
-						<div class="font-medium text-primary control-date">' . $date_identif . '</div><span class="badge ' .  Utils::getAssign_Control_Badge($row_["est_installer"]) . '">' .  Utils::getStatut_IDentification($row_["est_installer"]) . '</span>';
+						<div class="font-medium text-primary control-date">' . $date_debut_identif . '</div>
+					</div>
+					<div class="col-sm-2">
+						<div class="text-dark">
+							Date fin identification
+						</div>
+						<div class="font-medium text-primary control-date">' . $date_fin_identif . '</div><span class="badge ' .  Utils::getAssign_Control_Badge($row_["est_installer"]) . '">' .  Utils::getStatut_IDentification($row_["est_installer"]) . '</span>';
 
 				if ($row_["is_draft"] == '1') {
 					$result .= ' <span class="badge badge-info">Brouillon</span>';
@@ -2606,7 +2606,7 @@ exit();*/
 						</div>
 						<div class="font-medium text-primary control-staff">' . $ctl_rw['nom_complet'] . '</div>
 					</div>				
-					<div class="col-sm-3 text-left">
+					<div class="col-sm-2 text-left">
 						<div class="text-dark">
 							Chef equipe
 						</div>
