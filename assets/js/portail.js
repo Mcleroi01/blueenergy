@@ -15,6 +15,41 @@ jQuery(function ($) {
 		if (e.key === 'Escape' && $('body').hasClass('menu-ouvert')) menu(false);
 	});
 
+	/* Menu latéral : mode complet ou icônes seules sur grand écran */
+	var $racine = $('html'), $reduire = $('[data-menu="reduire"]');
+	var bureau = window.matchMedia('(min-width: 992px)');
+	function detailsCompact(reduit) {
+		$('.pt-menu details').each(function () {
+			if (reduit) {
+				$(this).attr('data-menu-ouvert', this.open ? '1' : '0').prop('open', true);
+			} else {
+				var ouvert = $(this).attr('data-menu-ouvert');
+				if (ouvert !== undefined) {
+					this.open = ouvert === '1';
+					$(this).removeAttr('data-menu-ouvert');
+				}
+			}
+		});
+	}
+	function reduireMenu(reduit) {
+		$racine.toggleClass('menu-reduit', reduit);
+		if (bureau.matches) detailsCompact(reduit);
+		$reduire.attr({
+			'aria-expanded': !reduit,
+			'aria-label': reduit ? 'Développer le menu' : 'Réduire le menu',
+			'title': reduit ? 'Développer le menu' : 'Réduire le menu'
+		}).find('i').toggleClass('fa-chevron-left', !reduit).toggleClass('fa-chevron-right', reduit);
+		try { localStorage.setItem('menu-reduit', reduit ? '1' : '0'); } catch (e) {}
+	}
+	$reduire.on('click', function () { reduireMenu(!$racine.hasClass('menu-reduit')); });
+	reduireMenu($racine.hasClass('menu-reduit'));
+	function mediaMenu(e) {
+		if (e.matches) detailsCompact($racine.hasClass('menu-reduit'));
+		else detailsCompact(false);
+	}
+	if (bureau.addEventListener) bureau.addEventListener('change', mediaMenu);
+	else bureau.addListener(mediaMenu);
+
 	/* L'entrée active reste visible dans un menu long */
 	var liste = $('.pt-menu__liste')[0], actif = $('.pt-menu__liste .est-actif')[0];
 	if (liste && actif) {
@@ -22,31 +57,7 @@ jQuery(function ($) {
 		if (ecart > 0) liste.scrollTop += ecart + 80;
 	}
 
-	/* Recherche d'une page dans le menu (sans tenir compte des accents) */
 	function simple(t) { return t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
-	var $groupes = $('.pt-menu details');
-	$('#menu-recherche').on('input', function () {
-		var q = simple(this.value.trim()), trouves = 0;
-		$groupes.each(function () {
-			var titre = simple($(this).find('summary').text()), n = 0;
-			if ($(this).data('ouvert') === undefined) $(this).data('ouvert', this.open);
-			$(this).find('li').each(function () {
-				var ok = !q || (titre + ' ' + simple($(this).text())).indexOf(q) !== -1;
-				this.hidden = !ok;
-				if (ok) n++;
-			});
-			this.hidden = n === 0;
-			this.open = q ? n > 0 : $(this).data('ouvert');
-			if (!q) $(this).removeData('ouvert');
-			trouves += n;
-		});
-		$('.pt-menu__vide').prop('hidden', trouves > 0);
-	}).on('keydown', function (e) {
-		if (e.key === 'Enter' && this.value.trim()) {
-			var lien = $('.pt-menu li:not([hidden]) a')[0];
-			if (lien) window.location.href = lien.href;
-		}
-	});
 
 	/* Ancien bouton flottant « + » : ramené dans l'en-tête, avec un libellé.
 	   Le bloc est déplacé tel quel : ses identifiants et ses actions ne changent pas. */

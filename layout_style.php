@@ -2,6 +2,13 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <title><?php echo $page_title; ?> | <?php echo $APP_NAME ?? 'Blue App'; ?></title>
   <script>
+    /* Largeur du menu conservée entre les pages. */
+    (function (racine) {
+      try {
+        racine.classList.toggle('menu-reduit', localStorage.getItem('menu-reduit') === '1');
+      } catch (e) {}
+    })(document.documentElement);
+
     /* Thème choisi sur ce poste, posé avant l'affichage. Boutons : [data-theme-bouton] */
     (function (racine) {
       function poser(t) {
