@@ -72,7 +72,7 @@ class Menu
 				['10_160', 'users', 'users.php', 'user', 'Utilisateurs'],
 				['10_210', 'user_group', 'user_group.php', 'users', 'Groupes utilisateurs'],
 				[$u->estAdministration(), ['audit_activites', 'audit_imports'], 'audit_activites.php', 'history', "Journal d'audit"],
-				[['10_330', '10_350'], 'migration', 'migration.php', 'cloud-upload-alt', 'Importer les données'],
+				[$u->estAdministration(), 'migration', 'migration.php', 'cloud-upload-alt', 'Importer les fiches papier'],
 			]],
 			['titre' => 'Paramètres de base', 'ouvert' => false, 'droit' => '10_460', 'entrees' => [
 				['10_516', 'province', 'province.php', 'globe', 'Provinces'],

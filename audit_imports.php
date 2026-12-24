@@ -44,6 +44,11 @@ $libelles = [
 	'CONTROLEUR_AMBIGU' => 'Contrôleur ambigu',
 	'CONTROLEUR_MANQUANT' => 'Contrôleur manquant',
 	'FORMAT_INVALIDE' => 'Numéro invalide',
+	'INSTALLATION_REPRISE' => 'Installation reprise',
+	'IDENTIFICATION_REPRISE' => 'Identification reprise',
+	'DEJA_ENREGISTREE' => 'Déjà enregistrée',
+	'SANS_COMPTEUR_IGNOREE' => 'Sans compteur, non importée',
+	'A_CORRIGER' => 'À corriger',
 ];
 
 $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
@@ -164,7 +169,7 @@ $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_WARNING);
 								<p class="mb-2 text-muted">Par <strong><?php echo h($import['nom_complet'] ?: $import['n_user_create']); ?></strong>, le <?php echo h(date('d/m/Y H:i', strtotime($import['date_debut']))); ?> — statut : <?php echo h($import['statut']); ?></p>
 								<div class="audit-summary">
 									<span class="badge badge-secondary"><?php echo (int)$import['nb_lignes']; ?> lignes</span>
-									<span class="badge badge-success"><?php echo (int)$import['nb_succes']; ?> assignés</span>
+									<span class="badge badge-success"><?php echo (int)$import['nb_succes']; ?> enregistrés</span>
 									<span class="badge badge-warning"><?php echo (int)$import['nb_avertissements']; ?> avertissements</span>
 									<span class="badge badge-danger"><?php echo (int)$import['nb_erreurs']; ?> erreurs</span>
 								</div>
@@ -230,7 +235,7 @@ $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_WARNING);
 										<th>Utilisateur</th>
 										<th>Fichier</th>
 										<th class="col-num">Lignes</th>
-										<th>Résultat <small class="text-muted">(assignés / avert. / erreurs)</small></th>
+										<th>Résultat <small class="text-muted">(enregistrés / avert. / erreurs)</small></th>
 										<th>Statut</th>
 										<th class="col-act"></th>
 									</tr>
@@ -249,7 +254,7 @@ $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_WARNING);
 											<td><span class="audit-file" title="<?php echo h($i['nom_fichier']); ?>"><?php echo h($i['nom_fichier']); ?></span></td>
 											<td class="col-num"><?php echo (int)$i['nb_lignes']; ?></td>
 											<td class="audit-counts">
-												<span class="badge badge-success" title="Assignés"><?php echo (int)$i['nb_succes']; ?></span>
+												<span class="badge badge-success" title="Enregistrés"><?php echo (int)$i['nb_succes']; ?></span>
 												<span class="badge badge-warning" title="Avertissements"><?php echo (int)$i['nb_avertissements']; ?></span>
 												<span class="badge badge-danger" title="Erreurs"><?php echo (int)$i['nb_erreurs']; ?></span>
 											</td>

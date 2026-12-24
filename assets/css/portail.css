@@ -855,3 +855,18 @@ a.pt-indicateur:hover .pt-indicateur__tete > i { transform: translateX(3px); col
   .dashboard-wrapper { margin: 0; }
   .dashboard-main-wrapper { padding: 0; }
 }
+
+/* Import des fiches papier */
+.pt-import__aide { max-width: 75ch; color: var(--encre-2); }
+#apercu { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 16px; }
+#apercu > .card, #apercu > .alert { margin: 0; }
+.pt-import__chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+.pt-import__attente, .pt-import__valider { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.pt-import__valider label { margin: 0 auto 0 0; }
+.pt-import__filtres { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.pt-import__filtres [aria-pressed="true"] { border-color: var(--m); box-shadow: inset 0 0 0 1px var(--m); }
+.pt-import__avenues summary { cursor: pointer; font-weight: 600; color: var(--encre); }
+.pt-import__avenues ul { columns: 260px; margin: 0; padding-left: 18px; }
+.pt-import__avenues li span { color: var(--encre-3); }
+.pt-import__avenues li .badge { color: inherit; }
+#apercu .table .badge, #apercu .table td:nth-child(4), #apercu .table td:nth-child(5) { white-space: nowrap; }

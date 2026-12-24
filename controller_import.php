@@ -101,6 +101,71 @@ function extractionCompteurControlXLS($user)
 }
 
 
+/** Fiches papier saisies dans Excel : aperçu (etape=analyser) ou enregistrement (etape=enregistrer) */
+function importerFichesPapier($user)
+{
+	global $db;
+	$refuser = function ($message, $code = 400) {
+		http_response_code($code);
+		die(json_encode(['error' => 1, 'message' => $message], JSON_UNESCAPED_UNICODE));
+	};
+	header('Content-Type: application/json; charset=utf-8');
+	if (!$user->estAdministration()) {
+		$refuser("L'import des fiches papier est réservé à l'administration.", 403);
+	}
+	$recu = $_FILES['file'] ?? null;
+	if (!$recu || $recu['error'] !== UPLOAD_ERR_OK || !is_uploaded_file($recu['tmp_name'])) {
+		$refuser(in_array($recu['error'] ?? 0, [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true) ? 'Fichier trop lourd : ' . ini_get('upload_max_filesize') . ' au maximum.' : 'Aucun fichier reçu.');
+	}
+	if (!in_array(strtolower(pathinfo($recu['name'], PATHINFO_EXTENSION)), ['xlsx', 'xls'], true)) {
+		$refuser('Format non accepté : choisissez un fichier Excel (.xlsx ou .xls).');
+	}
+	set_time_limit(600);
+	ini_set('memory_limit', '1G');
+	session_write_close(); // l'utilisateur peut continuer à naviguer
+	$db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+	try {
+		$import = new ImportInstallations($db, $user);
+		$res = ($_POST['etape'] ?? '') === 'enregistrer'
+			? $import->enregistrer($recu['tmp_name'], basename($recu['name']), ($_POST['sans_compteur'] ?? '1') === '1')
+			: $import->analyser($recu['tmp_name']);
+	} catch (InvalidArgumentException $e) {
+		$refuser($e->getMessage());
+	} catch (Throwable $e) {
+		error_log('Import des fiches papier : ' . $e->getMessage());
+		$refuser("L'import n'a pas abouti. Rien n'a été enregistré.", 500);
+	}
+	$res['lignes'] = array_map(function ($f) {
+		return ['ligne' => $f['ligne'], 'action' => $f['action'], 'compteur' => $f['compteur'], 'pa' => $f['pa'], 'client' => $f['proprietaire'], 'adresse' => $f['adresse'], 'cvs' => $f['cvs'],
+			'date' => $f['date_installation'] ?: $f['date_saisie'], 'erreurs' => $f['erreurs'], 'alertes' => $f['alertes']];
+	}, $res['lignes']);
+	echo json_encode(['error' => 0] + $res, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
+}
+
+/** Fichier Excel vide avec les colonnes attendues */
+function modeleFichesPapier($user)
+{
+	if (!$user->estAdministration()) {
+		http_response_code(403);
+		die("L'import des fiches papier est réservé à l'administration.");
+	}
+	$classeur = new Spreadsheet();
+	$feuille = $classeur->getActiveSheet()->setTitle('Fiches');
+	$titres = array_merge(array_column(ImportInstallations::COLONNES, 0), ['Kit de comptage mono', 'Kit de comptage Tri']);
+	$feuille->fromArray($titres, null, 'A1');
+	$fin = $feuille->getHighestColumn();
+	$feuille->getStyle("A1:{$fin}1")->getFont()->setBold(true);
+	$feuille->getStyle("A2:{$fin}2000")->getNumberFormat()->setFormatCode('@'); // garde les zéros devant les numéros
+	$feuille->freezePane('A2');
+	foreach (range(1, count($titres)) as $c) {
+		$feuille->getColumnDimensionByColumn($c)->setWidth(24);
+	}
+	header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+	header('Content-Disposition: attachment; filename="modele_fiches_papier.xlsx"');
+	IOFactory::createWriter($classeur, 'Xlsx')->save('php://output');
+}
+
+
 $view = "";
 $result_array = array();
 $database = new Database();
@@ -177,45 +242,12 @@ switch ($view) {
 		extractionCompteurControlXLS($utilisateur);
 		break;
 
-	case "migrate_data":
-		try {
-			$result["error"] = 1;
-			$result['message'] = "🚧 Ce module est indisponible";
-			http_response_code(500);
-			die(json_encode($result));
+	case "import-fiches":
+		importerFichesPapier($utilisateur);
+		break;
 
-			if (isset($_FILES['file']) && $_FILES['file']['error'] == 0) {
-				$filePath = $_FILES['file']['tmp_name'];
-				$fileExtension = strtolower(pathinfo($filePath, PATHINFO_EXTENSION));
-				$allowedExtensions = ["xlsx"];
-
-				if (in_array($fileExtension, $allowedExtensions)) {
-					$reader = new Xlsx();
-					$spreadsheet = $reader->load($filePath);
-					$sheet = $spreadsheet->getActiveSheet();
-
-					$highestRow = $sheet->getHighestRow();
-					$highestColumn = $sheet->getHighestColumn();
-					$highestColumnIndex = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::columnIndexFromString($highestColumn);
-
-					echo "Nombre de lignes: " . $highestRow . "<br>";
-					echo "Dernière colonne: " . $highestColumn . "<br>";
-
-					for ($row = 1; $row <= $highestRow; $row++) {
-						$rowData = [];
-						for ($col = 1; $col <= $highestColumnIndex; $col++) {
-							$cellValue = $sheet->getCellByColumnAndRow($col, $row)->getValue();
-							$rowData[] = $cellValue;
-						}
-						echo implode(', ', $rowData) . "\n";
-					}
-				} else {
-					echo "Le format du fichier n'est pas correct ! ";
-				}
-			}
-		} catch (Exception $e) {
-			echo 'Erreur lors de la lecture du fichier Excel : ', $e->getMessage(), "\n";
-		}
+	case "modele-fiches":
+		modeleFichesPapier($utilisateur);
 		break;
 
 	default:

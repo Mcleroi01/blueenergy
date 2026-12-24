@@ -36,7 +36,11 @@ class Autoloader
                 function ($file) {
                     $file = str_replace('\\', DIRECTORY_SEPARATOR, $file);
 
-                    require_once Autoloader::$path.$file.Autoloader::$extension;
+                    // Une bibliothèque peut demander si une classe facultative existe (class_exists)
+                    $file = Autoloader::$path.$file.Autoloader::$extension;
+                    if (is_file($file)) {
+                        require_once $file;
+                    }
                 }
             );
         } else {
