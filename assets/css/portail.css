@@ -860,6 +860,12 @@ a.pt-indicateur:hover .pt-indicateur__tete > i { transform: translateX(3px); col
 .pt-import__aide { max-width: 75ch; color: var(--encre-2); }
 #apercu { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 16px; }
 #apercu > .card, #apercu > .alert { margin: 0; }
+.pt-import__modele { margin-top: 16px; }
+.pt-import__modele .table-responsive { margin-top: 16px; }
+.pt-import__modele td:nth-child(2) { white-space: nowrap; }
+.pt-import__modele td:nth-child(3) { min-width: 280px; }
+.pt-import__modele summary { margin-top: 16px; cursor: pointer; font-weight: 600; color: var(--encre); }
+.pt-import__modele details .pt-import__aide { margin-top: 14px; }
 .pt-import__chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
 .pt-import__attente, .pt-import__valider { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
 .pt-import__valider label { margin: 0 auto 0 0; }

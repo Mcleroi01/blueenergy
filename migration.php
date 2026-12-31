@@ -87,11 +87,49 @@ if (!$utilisateur->estAdministration()) {
                                     <input class="form-control" id="fichier" type="file" name="file" accept=".xlsx,.xls" required>
                                 </div>
                                 <button type="submit" class="btn btn-primary"><?php echo Ui::icone('search'); ?>Vérifier le fichier</button>
-                                <a class="btn btn-secondary" href="<?php echo $fichier_base; ?>?view=modele-fiches"><?php echo Ui::icone('download'); ?>Modèle Excel</a>
                             </form>
                         </div>
                     </div>
                     <div id="apercu" aria-live="polite"></div>
+
+                    <div class="card pt-import__modele">
+                        <div class="card-body">
+                            <div class="pt-bloc-titre"><?php echo Ui::pastille('download'); ?>Modèle Excel à remplir</div>
+                            <p class="pt-import__aide">Une ligne par fiche papier. Gardez les titres des colonnes tels quels. Le fichier contient aussi une feuille « Explications » et une feuille « Listes » avec les valeurs acceptées.</p>
+                            <a class="btn btn-secondary" href="<?php echo $fichier_base; ?>?view=modele-fiches"><?php echo Ui::icone('download'); ?>Télécharger le modèle</a>
+                            <?php
+                            $colonnes = array_filter(ModeleFichesPapier::colonnes(), function ($c) {
+                                return !in_array($c['titre'], ModeleFichesPapier::MATERIELS, true);
+                            });
+                            $utiles = array_filter($colonnes, function ($c) {
+                                return $c['quand'] !== ModeleFichesPapier::FACULTATIF;
+                            });
+                            $tableau = function ($liste) { ?>
+                                <div class="table-responsive">
+                                    <table class="table">
+                                        <thead><tr><th>Colonne</th><th>À remplir</th><th>Quoi écrire</th><th>Exemple</th></tr></thead>
+                                        <tbody>
+                                            <?php foreach ($liste as $c) { ?>
+                                                <tr>
+                                                    <td><b><?php echo Ui::e($c['titre']); ?></b></td>
+                                                    <td><?php echo Ui::e($c['quand']); ?></td>
+                                                    <td><?php echo Ui::e($c['aide']); ?></td>
+                                                    <td><?php echo Ui::e($c['exemple']); ?></td>
+                                                </tr>
+                                            <?php } ?>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            <?php };
+                            $tableau($utiles);
+                            ?>
+                            <details>
+                                <summary>Voir les colonnes facultatives</summary>
+                                <?php $tableau(array_diff_key($colonnes, $utiles)); ?>
+                                <p class="pt-import__aide">Matériels, en quantité : <?php echo Ui::e(implode(', ', ModeleFichesPapier::MATERIELS)); ?>.</p>
+                            </details>
+                        </div>
+                    </div>
 
 
 

@@ -5,7 +5,6 @@ Autoloader::Load('classes');
 include_once "core.php";
 
 use PhpOffice\PhpSpreadsheet\IOFactory;
-use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Reader\Xlsx;
 
 function user_agent_matches_session()
@@ -142,24 +141,15 @@ function importerFichesPapier($user)
 	echo json_encode(['error' => 0] + $res, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
 }
 
-/** Fichier Excel vide avec les colonnes attendues */
+/** Modèle Excel : feuille à remplir, explications et valeurs acceptées */
 function modeleFichesPapier($user)
 {
+	global $db;
 	if (!$user->estAdministration()) {
 		http_response_code(403);
 		die("L'import des fiches papier est réservé à l'administration.");
 	}
-	$classeur = new Spreadsheet();
-	$feuille = $classeur->getActiveSheet()->setTitle('Fiches');
-	$titres = array_merge(array_column(ImportInstallations::COLONNES, 0), ['Kit de comptage mono', 'Kit de comptage Tri']);
-	$feuille->fromArray($titres, null, 'A1');
-	$fin = $feuille->getHighestColumn();
-	$feuille->getStyle("A1:{$fin}1")->getFont()->setBold(true);
-	$feuille->getStyle("A2:{$fin}2000")->getNumberFormat()->setFormatCode('@'); // garde les zéros devant les numéros
-	$feuille->freezePane('A2');
-	foreach (range(1, count($titres)) as $c) {
-		$feuille->getColumnDimensionByColumn($c)->setWidth(24);
-	}
+	$classeur = ModeleFichesPapier::classeur($db, $user);
 	header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
 	header('Content-Disposition: attachment; filename="modele_fiches_papier.xlsx"');
 	IOFactory::createWriter($classeur, 'Xlsx')->save('php://output');
